@@ -1,5 +1,5 @@
 /* Shared blue app header (Project Polaris): brand, Executive / RS / NAS tabs, Fiscal Period button, cycle + user.
-   Mirrors the header on Rs_Dashboord_3_Simple.html. Selectors are prefixed with "header.chrome" so they win over
+   Mirrors the header on Rs_Dashboord_3_v3.html. Selectors are prefixed with "header.chrome" so they win over
    the older white .chrome rules still defined inline on some pages. Needs figma_tokens.css for the variables. */
 header.chrome { display: flex; align-items: center; justify-content: space-between; height: 48px; background: var(--appbar); border-bottom: 0; padding: 0 16px; flex: none; }
 header.chrome .chrome-l { display: flex; align-items: center; align-self: stretch; gap: 8px; font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-inverse); }

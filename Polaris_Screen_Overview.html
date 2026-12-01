@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADP Project Polaris — Full Screen Overview</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ── Screen view ── */
+  body { background: #0d1117; font-family: -apple-system, "Segoe UI", system-ui, sans-serif; }
+
+  .print-hint {
+    background: #1a2744; color: #cdc7c2; text-align: center;
+    padding: 10px 20px; font-size: 12px; border-bottom: 1px solid #2a3a60;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .print-hint strong { color: #7dd3fc; }
+
+  /*
+   * Each .pg-block is exactly one PDF page.
+   * @page declares 1440 × 5400px so a full-scroll page always fits.
+   * The label bar (36px) + iframe fills the rest.
+   * JavaScript measures the real scroll height and updates both the
+   * iframe and the block so the page break lands right after the content.
+   */
+  .pg-block {
+    width: 1440px;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    /* default height; JS overrides this after each iframe loads */
+    height: auto;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: page;
+    page-break-after: always;
+  }
+  .pg-block:last-child { break-after: avoid; page-break-after: avoid; }
+
+  .pg-label {
+    flex: none;
+    display: flex; align-items: center; gap: 12px;
+    padding: 7px 14px; height: 36px;
+    background: #121c4e;
+    border-radius: 6px 6px 0 0;
+    border-bottom: 2px solid #476bc3;
+  }
+  .pg-num  { background: #476bc3; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; }
+  .pg-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .pg-file { font-size: 11px; color: #726c66; margin-left: auto; font-family: monospace; }
+
+  .pg-frame {
+    flex: 1;
+    display: block;
+    width: 1440px;
+    border: none;
+    background: #fff;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+    /* height driven by JS */
+    min-height: 800px;
+  }
+
+  /* ── Print ── */
+  /*
+   * Each page is 1440px wide × exact content height.
+   * We use `size: 1440px <frameHeight>px` set dynamically by JS just
+   * before the user prints (via a beforeprint listener that injects a
+   * <style> tag with the right @page size for each block).
+   *
+   * Fallback for browsers that ignore dynamic @page: 1440 × 5400px
+   * landscape gives enough room for even the tallest page.
+   */
+  @page { size: 1440px 5400px; margin: 0; }
+
+  @media print {
+    html, body { background: #fff !important; width: 1440px; }
+    .print-hint { display: none !important; }
+
+    .pg-block {
+      margin: 0 !important;
+      width: 1440px !important;
+      /* each block fills exactly its content height — no gaps, no splits */
+      break-after: page !important;
+      page-break-after: always !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .pg-block:last-child { break-after: avoid !important; page-break-after: avoid !important; }
+
+    .pg-label { border-radius: 0; }
+    .pg-frame  { border-radius: 0; box-shadow: none; width: 1440px !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-hint">
+  Wait for all pages to load below, then: <strong>⌘ P</strong> → Save as PDF · Paper: Custom (1440 × 5400 px) · Margins: None · ☑ Background graphics · Scale: 100%
+</div>
+
+<!-- 1 -->
+<div class="pg-block" id="pg1">
+  <div class="pg-label"><span class="pg-num">1 / 9</span><span class="pg-name">Executive CFO Dashboard</span><span class="pg-file">index.html</span></div>
+  <iframe class="pg-frame" src="index.html" scrolling="no"></iframe>
+</div>
+
+<!-- 2 -->
+<div class="pg-block" id="pg2">
+  <div class="pg-label"><span class="pg-num">2 / 9</span><span class="pg-name">Retirement Services (RS)</span><span class="pg-file">Rs_Dashboord_3_v3.html</span></div>
+  <iframe class="pg-frame" src="Rs_Dashboord_3_v3.html" scrolling="no"></iframe>
+</div>
+
+<!-- 3 -->
+<div class="pg-block" id="pg3">
+  <div class="pg-label"><span class="pg-num">3 / 9</span><span class="pg-name">Retirement Services (RS) — Brand Option</span><span class="pg-file">Rs_Dashboord_3_Brand.html</span></div>
+  <iframe class="pg-frame" src="Rs_Dashboord_3_Brand.html" scrolling="no"></iframe>
+</div>
+
+<!-- 4 -->
+<div class="pg-block" id="pg4">
+  <div class="pg-label"><span class="pg-num">4 / 9</span><span class="pg-name">RS Revenue Analysis</span><span class="pg-file">revenue_analysis_RS_2.html</span></div>
+  <iframe class="pg-frame" src="revenue_analysis_RS_2.html" scrolling="no"></iframe>
+</div>
+
+<!-- 5 -->
+<div class="pg-block" id="pg5">
+  <div class="pg-label"><span class="pg-num">5 / 9</span><span class="pg-name">RS Expense P&amp;L</span><span class="pg-file">expense_pl_RS_2.html</span></div>
+  <iframe class="pg-frame" src="expense_pl_RS_2.html" scrolling="no"></iframe>
+</div>
+
+<!-- 6 -->
+<div class="pg-block" id="pg6">
+  <div class="pg-label"><span class="pg-num">6 / 9</span><span class="pg-name">RS Revenue Transaction Detail</span><span class="pg-file">rs_transaction_detail_2.html</span></div>
+  <iframe class="pg-frame" src="rs_transaction_detail_2.html" scrolling="no"></iframe>
+</div>
+
+<!-- 7 -->
+<div class="pg-block" id="pg7">
+  <div class="pg-label"><span class="pg-num">7 / 9</span><span class="pg-name">National Accounts (NAS)</span><span class="pg-file">nas_dashboard_2.html</span></div>
+  <iframe class="pg-frame" src="nas_dashboard_2.html" scrolling="no"></iframe>
+</div>
+
+<!-- 8 -->
+<div class="pg-block" id="pg8">
+  <div class="pg-label"><span class="pg-num">8 / 9</span><span class="pg-name">NAS Revenue Analysis</span><span class="pg-file">revenue_analysis_NAS_2.html</span></div>
+  <iframe class="pg-frame" src="revenue_analysis_NAS_2.html" scrolling="no"></iframe>
+</div>
+
+<!-- 9 -->
+<div class="pg-block" id="pg9">
+  <div class="pg-label"><span class="pg-num">9 / 9</span><span class="pg-name">NAS Expense P&amp;L</span><span class="pg-file">expense_pl_NAS_2.html</span></div>
+  <iframe class="pg-frame" src="expense_pl_NAS_2.html" scrolling="no"></iframe>
+</div>
+
+<script>
+(function () {
+  var LABEL_H = 36;
+  var loaded  = 0;
+  var total   = document.querySelectorAll('.pg-frame').length;
+
+  function collapseAndMeasure(frame) {
+    try {
+      var doc = frame.contentDocument || frame.contentWindow.document;
+
+      // 1. Kill any min-height on html/body/.shell/.main so the page
+      //    shrinks to exactly its content height
+      var kill = doc.createElement('style');
+      kill.id  = 'pov-collapse';
+      kill.textContent = [
+        'html, body { min-height: 0 !important; height: auto !important; }',
+        '.shell { min-height: 0 !important; height: auto !important; overflow: visible !important; }',
+        '.main  { min-height: 0 !important; height: auto !important; overflow: visible !important; }',
+        '.sidebar { min-height: 0 !important; height: auto !important; overflow: visible !important; }',
+        /* hide sticky/fixed chrome bars that pad the top — they re-render in-flow */
+        '.epm-topbar, .epm-filter-strip, .epm-tabstrip { position: static !important; }',
+        '.ctx { position: static !important; }'
+      ].join('\n');
+      doc.head.appendChild(kill);
+
+      // 2. Wait one frame for the reflow, then measure the true height
+      setTimeout(function () {
+        // Use the last element's bottom edge for the tightest fit
+        var allEls = doc.body.querySelectorAll('*');
+        var maxBottom = 0;
+        for (var i = 0; i < allEls.length; i++) {
+          var el = allEls[i];
+          var style = doc.defaultView.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') continue;
+          var rect = el.getBoundingClientRect();
+          if (rect.bottom > maxBottom) maxBottom = rect.bottom;
+        }
+        // scrollHeight as a fallback if getBoundingClientRect gave nothing useful
+        var h = Math.max(
+          maxBottom + 20,                       // 20px breathing room
+          doc.body.scrollHeight,
+          200
+        );
+        h = Math.ceil(h);
+        frame.style.height = h + 'px';
+        frame.closest('.pg-block').style.height = (h + LABEL_H) + 'px';
+
+        loaded++;
+        var hint = document.querySelector('.print-hint');
+        if (loaded === total) {
+          hint.textContent = '✓ All ' + total + ' pages loaded — ready to print. ⌘ P → Save as PDF · Margins: None · ☑ Background graphics';
+        } else {
+          hint.textContent = 'Loading ' + loaded + ' / ' + total + ' pages…';
+        }
+      }, 600);
+
+    } catch (e) {
+      // Same-origin pages shouldn't throw; fallback just in case
+      frame.style.height = '3000px';
+      frame.closest('.pg-block').style.height = (3000 + LABEL_H) + 'px';
+    }
+  }
+
+  document.querySelectorAll('.pg-frame').forEach(function (frame) {
+    frame.addEventListener('load', function () { collapseAndMeasure(frame); });
+  });
+
+  window.addEventListener('beforeprint', function () {
+    document.querySelectorAll('.pg-frame').forEach(function (frame) {
+      var h = parseInt(frame.style.height) || 3000;
+      var block = frame.closest('.pg-block');
+      block.style.minHeight = (h + LABEL_H) + 'px';
+      block.style.maxHeight = (h + LABEL_H) + 'px';
+      block.style.overflow  = 'hidden';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

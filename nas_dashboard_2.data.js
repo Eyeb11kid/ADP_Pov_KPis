@@ -6,11 +6,10 @@ window.NAS_DATA = {
       "id": "hkpi-rev",
       "href": "revenue_analysis_NAS_2.html",
       "link": "Revenue Analysis",
-      "tip": "<b>Revenue</b><br>Act: $107,300.0K vs Plan $103,723.3K · Var +$3,576.7K / +3.4% favorable<br>YoY: +5.9%<br>Recurring $87,628.3K · Setup $11,445.3K · Other $8,226.3K<br>Select to open Revenue Analysis",
+      "tip": "<b>Revenue</b><br><b>How it's calculated</b><br>Recurring service revenue + Setup revenue + Other revenue. Var = Actual − Plan; Var % = Var ÷ Plan; YoY = (Actual ÷ same month last year) − 1",
       "val": "$107.3M",
       "planVal": "$103.7M",
       "label": "Revenue",
-      "desc": "Total NAS Revenue ($107,300.0K)",
       "var": [
         "+$3.6M / +3.4%",
         "fav"
@@ -23,46 +22,16 @@ window.NAS_DATA = {
       "yoyPlan": [
         "+3.7%",
         "fav"
-      ],
-      "secs": [
-        {
-          "label": "Recurring revenue",
-          "val": "$87.6M",
-          "var": [
-            "+$3.0M / +3.6%",
-            "fav"
-          ],
-          "planVal": "$84.6M"
-        },
-        {
-          "label": "Setup revenue",
-          "val": "$11.4M",
-          "var": [
-            "+$0.8M / +7.6%",
-            "fav"
-          ],
-          "planVal": "$10.6M"
-        },
-        {
-          "label": "Other revenue",
-          "val": "$8.2M",
-          "var": [
-            "($0.3M) / −3.2%",
-            "unf"
-          ],
-          "planVal": "$8.5M"
-        }
       ]
     },
     {
       "id": "hkpi-noi",
       "href": "expense_pl_NAS_2.html",
       "link": "Expense P&amp;L",
-      "tip": "<b>NOI (EBIT)</b><br>Act: $25,036.7K vs Plan $21,907.1K · Var +$3,129.6K / +14.3% favorable<br>Margin: 23.3% vs 21.1% · Var +220 bps favorable<br>Field expense $55,438.3K · NDE $7,153.3K · Shared service allocations $19,671.7K<br>Select to open Expense P&amp;L",
+      "tip": "<b>NOI (EBIT)</b><br><b>How it's calculated</b><br>Total revenue − (Field expense + NDE + Shared service allocations). Margin = NOI ÷ Total revenue; margin Var in bps",
       "val": "$25.0M",
       "planVal": "$21.9M",
       "label": "NOI",
-      "desc": "NOI (EBIT) ($25,036.7K)",
       "var": [
         "+$3.1M / +14.3%",
         "fav"
@@ -71,55 +40,16 @@ window.NAS_DATA = {
       "yoyPlan": [
         "+150 bps",
         "fav"
-      ],
-      "secs": [
-        {
-          "label": "NOI margin",
-          "val": "23.3%",
-          "var": [
-            "+220 bps",
-            "fav"
-          ],
-          "planVal": "21.1%"
-        },
-        {
-          "label": "Field expense",
-          "val": "$55.4M",
-          "var": [
-            "($1.3M) / −2.5%",
-            "unf"
-          ],
-          "planVal": "$54.1M"
-        },
-        {
-          "label": "NDE",
-          "val": "$7.2M",
-          "var": [
-            "($0.2M) / −2.6%",
-            "unf"
-          ],
-          "planVal": "$7.0M"
-        },
-        {
-          "label": "Shared service allocations",
-          "val": "$19.7M",
-          "var": [
-            "+$1.1M / +5.2%",
-            "fav"
-          ],
-          "planVal": "$20.7M"
-        }
       ]
     },
     {
       "id": "hkpi-sales",
-      "href": "revenue_analysis_NAS_2.html",
-      "link": "Revenue Analysis",
-      "tip": "<b>Sales (Bookings)</b><br>Act: $16,631.5K vs Plan $16,095.0K · Var +$536.5K / +3.3% favorable<br>Starts $13,591.3K · No-starts $1,081.0K<br>Select to open Revenue Analysis",
+      "href": "sales_analysis_NAS_2.html",
+      "link": "Sales Analysis",
+      "tip": "<b>Sales (Bookings)</b><br><b>How it's calculated</b><br>Sum of the five NAS sales channels. Var = Actual − Plan; Var % = Var ÷ Plan",
       "val": "$16.6M",
       "planVal": "$16.1M",
       "label": "Sales",
-      "desc": "New Business Bookings ($16,631.5K)",
       "var": [
         "+$0.5M / +3.3%",
         "fav"
@@ -132,37 +62,16 @@ window.NAS_DATA = {
       "yoyPlan": [
         "+2.5%",
         "fav"
-      ],
-      "secs": [
-        {
-          "label": "Start dollars",
-          "val": "$13.6M",
-          "var": [
-            "+$0.5M / +4.1%",
-            "fav"
-          ],
-          "planVal": "$13.1M"
-        },
-        {
-          "label": "No-starts",
-          "val": "$1.1M",
-          "var": [
-            "+$0.1M / +10.4%",
-            "fav"
-          ],
-          "planVal": "$1.2M"
-        }
       ]
     },
     {
       "id": "hkpi-ret",
       "href": "revenue_analysis_NAS_2.html",
       "link": "Revenue Analysis",
-      "tip": "<b>Retention %</b><br>Act: 92.4% vs Plan 92.0% · Var +40 bps favorable<br>YoY: +20 bps<br>Losses ($8,762.8K)<br>Select to open Revenue Analysis",
+      "tip": "<b>Retention %</b><br><b>How it's calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %",
       "val": "92.4%",
       "planVal": "92.0%",
       "label": "Retention %",
-      "desc": "Annualized Plan Retention",
       "var": [
         "+40 bps",
         "fav"
@@ -175,17 +84,6 @@ window.NAS_DATA = {
       "yoyPlan": [
         "+10 bps",
         "fav"
-      ],
-      "secs": [
-        {
-          "label": "Loss dollars",
-          "val": "($8.8M)",
-          "var": [
-            "($0.2M) / −2.1%",
-            "unf"
-          ],
-          "planVal": "($8.6M)"
-        }
       ]
     },
     {
@@ -193,11 +91,10 @@ window.NAS_DATA = {
       "href": "revenue_analysis_NAS_2.html#sec-summary",
       "attrs": "data-pf-unsupported=\"product\"",
       "link": "Revenue Analysis",
-      "tip": "<b>Clients</b><br>Act: 61,500 vs Plan 61,200 · Var +300 / +0.5% favorable<br>YoY: +2.1%<br>Select to open Revenue Analysis",
+      "tip": "<b>Clients</b><br><b>How it's calculated</b><br>Average of month-start and month-end active clients. Var = Actual − Plan",
       "val": "61.5K",
       "planVal": "61.2K",
       "label": "Clients",
-      "desc": "Active clients",
       "var": [
         "+300 / +0.5%",
         "fav"
@@ -210,9 +107,6 @@ window.NAS_DATA = {
       "yoyPlan": [
         "+1.6%",
         "fav"
-      ],
-      "secs": [
-
       ]
     },
     {
@@ -220,11 +114,10 @@ window.NAS_DATA = {
       "href": "expense_pl_NAS_2.html#sec-expense-lines",
       "attrs": "data-pf-unsupported=\"product\"",
       "link": "Expense P&amp;L",
-      "tip": "<b>Headcount / FTE</b><br>Ending headcount: 860 vs Plan 850 · +10 / +1.2% higher than plan<br>Average FTE: 857.5 vs Plan 850.0 · +7.5 higher<br>Onshore 575 · Offshore GBS 285 (33.1% shoring mix)<br>Select to open Expense P&amp;L",
+      "tip": "<b>Headcount / FTE</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable",
       "val": "860",
       "planVal": "850",
       "label": "Headcount / FTE",
-      "desc": "Ending headcount (857.5 Avg FTE)",
       "var": [
         "+10 / +1.2% higher",
         "neu up"
@@ -237,26 +130,6 @@ window.NAS_DATA = {
       "yoyPlan": [
         "+1.5% higher",
         "neu up"
-      ],
-      "secs": [
-        {
-          "label": "Average FTE",
-          "val": "857.5",
-          "var": [
-            "+7.5 higher",
-            "neu up"
-          ],
-          "planVal": "850.0"
-        },
-        {
-          "label": "Revenue per FTE",
-          "val": "$139.5K",
-          "var": [
-            "+$3.0K / +2.2%",
-            "fav"
-          ],
-          "planVal": "$136.5K"
-        }
       ]
     }
   ],

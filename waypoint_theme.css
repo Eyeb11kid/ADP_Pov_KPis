@@ -59,7 +59,7 @@ img.chrome-logo { display: block; height: 26px; width: auto; flex: none; filter:
 .charts-row { gap: 20px; align-items: stretch; }
 .charts-row .epm-box { border: 1px solid #f2f0ed; border-radius: 8px; box-shadow: 0 2px 4px rgba(38,35,33,0.16), 0 0 2px rgba(38,35,33,0.08); display: flex; flex-direction: column; }
 .charts-row .epm-box-hdr.light { background: #fff; border-bottom: 0; padding: 16px 18px 4px; font-size: 16px; font-weight: 700; letter-spacing: 0; color: #262321; gap: 8px; text-transform: none; }
-.charts-row .epm-box-hdr .chart-comment-btn { margin-left: 0; }
+.charts-row .epm-box-hdr .chart-star + .chart-comment-btn { margin-left: 0; }
 .charts-row .epm-box-hdr .t-sub { font-weight: 400; }
 .charts-row .epm-box-hdr .chart-star { margin-left: auto; width: 18px; height: 18px; flex: none; fill: none; stroke: #3b4ba0; stroke-width: 1.6; stroke-linejoin: round; }
 .charts-row .epm-box-body { display: flex; flex-direction: column; padding: 6px 18px 16px; flex: 1; }

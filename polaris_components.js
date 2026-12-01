@@ -6,9 +6,7 @@
 (function (root) {
   'use strict';
 
-  var VAR_NOTE = '<div class="var-note" role="note"><b>Variance key</b> <span class="fav">+1,000 / +5.0%</span> favorable ' +
-    '<span class="unf">(1,000) / \u22125.0%</span> unfavorable ' +
-    '<span class="var-note-t">Positive variance = favorable. $ and % are always shown together.</span></div>';
+  var VAR_NOTE = "";
 
   function attr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'); }
   function span(v) { return v instanceof Array ? '<span class="' + v[1] + '">' + v[0] + '</span>' : v; }
@@ -35,7 +33,7 @@
     var h = '<a class="kpi nd" id="' + k.id + '" href="' + k.href + '"' + (k.attrs ? ' ' + k.attrs : '') +
       ' data-tip="' + attr(k.tip) + '">';
     h += '<div class="kpi-val"><span class="m-pva">' + k.val + '</span><span class="m-plan">' + k.planVal + '</span></div>';
-    h += '<div class="kpi-label">' + k.label + '</div><div class="kpi-desc">' + k.desc + '</div>';
+    h += '<div class="kpi-label">' + k.label + '</div>' + (k.desc ? '<div class="kpi-desc">' + k.desc + '</div>' : '');
     h += '<div class="kpi-var m-pva"><span class="' + k['var'][1] + '">' + k['var'][0] + '</span> vs plan</div>';
     h += '<div class="kpi-var m-plan">Plan \u00b7 September</div>';
     h += '<div class="kpi-row m-pva"><span>Plan</span><b>' + k.plan + '</b></div>';
@@ -66,7 +64,7 @@
 
   /* Time-view table with expand/collapse column groups: { title, tag, tools, groups[], rows[], cap } */
   function timeViewCard(d) {
-    var closed = '', r1 = '<th rowspan="2">Line</th>', r2 = '';
+    var r1 = '<th rowspan="2">Line</th>', r2 = '';
     d.groups.forEach(function (g, i) {
       var n = i + 1, open = !!g.open;
       if (!open) closed += ' c' + n;
@@ -110,15 +108,46 @@
   /* Waypoint time-view grid (same markup, classes and behaviour as the RS dashboard P&L SUMMARY BY TIME VIEW ($K) table):
      { title, groups[{label,title,open,cols[{t,c,tip}]}], rows[{id,parent,kind,lvl,label,btn,open,hidden,cells}] } */
   function wpTimeViewCard(d) {
-    var closed = '', r1 = '<th rowspan="2">Line</th><th rowspan="2" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>', r2 = '';
+    var ORDER = ['act', 'plan', 'fcst', 'py', 'vpl_d', 'vpl_p', 'vfc_d', 'vfc_p', 'pct', 'still', 'growth', 'yoy_d', 'yoy_p'];
+    function colKey(c) {
+      var cl = ' ' + (c.c || '') + ' ';
+      if (cl.indexOf(' gk ') > -1) return 'act';
+      if (cl.indexOf(' gp ') > -1) return 'plan';
+      if (c.t === 'Fcst') return 'fcst';
+      if (/^Prior Year/.test(c.t)) return 'py';
+      if (/% of FY plan/.test(c.t)) return 'pct';
+      if (/^Still to deliver/.test(c.t)) return 'still';
+      if (/^Growth needed/.test(c.t)) return 'growth';
+      if (/^YoY \$/.test(c.t)) return 'yoy_d';
+      if (/^YoY/.test(c.t)) return 'yoy_p';
+      if (cl.indexOf(' gv ') > -1) return cl.indexOf(' gz ') > -1 ? 'vpl_p' : 'vpl_d';
+      return /^Var \$/.test(c.t) ? 'vfc_d' : 'vfc_p';
+    }
+    /* RS column order inside each period; perm[g][k] = original index of the k-th displayed column */
+    var perm = d.groups.map(function (g) {
+      return g.cols.map(function (c, i) { return i; }).sort(function (x, y) {
+        return (ORDER.indexOf(colKey(g.cols[x])) - ORDER.indexOf(colKey(g.cols[y]))) || (x - y);
+      });
+    });
+    var r1 = '<th rowspan="3">Line</th><th rowspan="3" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>', rb = '', r2 = '';
     d.groups.forEach(function (g, i) {
-      var n = i + 1, open = !!g.open;
-      if (!open) closed += ' c' + n;
-      r1 += '<th colspan="' + (open ? g.cols.length : 4) + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '">' +
-        '<button type="button" class="wp-gt"' + (g.title ? ' title="' + attr(g.title) + '"' : '') + ' aria-expanded="' + open + '">' +
-        '<span class="wp-chev" aria-hidden="true"></span>' + g.label + '</button></th>';
-      g.cols.forEach(function (c) {
-        r2 += '<th class="g' + n + (c.c ? ' ' + c.c : '') + '"' + (c.tip ? ' title="' + attr(c.tip) + '"' : '') + '>' + c.t + '</th>';
+      var n = i + 1, keys = perm[i].map(function (k) { return colKey(g.cols[k]); });
+      r1 += '<th colspan="' + g.cols.length + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '">' +
+        '<span class="wp-gt-t"' + (g.title ? ' title="' + attr(g.title) + '"' : '') + '>' + g.label + '</span></th>';
+      var nAct = keys.filter(function (k) { return k === 'act'; }).length;
+      var nCmp = keys.filter(function (k) { return k === 'plan' || k === 'fcst' || k === 'py'; }).length;
+      [[n >= 4 ? 'Forecast' : 'Actual', nAct, ''], ['Comparison', nCmp, ''], ['Variance', keys.length - nAct - nCmp, ' wend']].forEach(function (b) {
+        if (b[1]) rb += '<th class="wp-band' + b[2] + '" data-grp="' + n + '" data-full="' + b[1] + '" colspan="' + b[1] + '">' + b[0] + '</th>';
+      });
+      perm[i].forEach(function (k, p) {
+        var c = g.cols[k], key = keys[p], cls = 'g' + n;
+        if (key === 'act') cls += ' gk';
+        if (key === 'plan') cls += ' gp';
+        if (key === 'vpl_d' || key === 'vpl_p') cls += ' gv';
+        if (key === 'vpl_p') cls += ' gz';
+        if (key === 'yoy_p') cls += ' ge';
+        if (p === nAct || p === nAct + nCmp) cls += ' bs';
+        r2 += '<th class="' + cls + '"' + (c.tip ? ' title="' + attr(c.tip) + '"' : '') + '>' + c.t + '</th>';
       });
     });
     var sizes = d.groups.map(function (g) { return g.cols.length; });
@@ -127,44 +156,39 @@
       var ctl = r.btn
         ? '<button type="button" class="wp-xt" aria-expanded="' + open + '" aria-label="Expand or collapse ' + attr(r.label) + '">' + (open ? '\u2212' : '+') + '</button>'
         : '<span class="wp-sp"></span>';
-      var gi = 0, left = sizes[0], pos = 0;
-      var tds = r.cells.map(function (c) {
-        if (pos === left) { gi++; left += sizes[gi]; }
-        var col = d.groups[gi].cols[pos - (left - sizes[gi])];
-        pos++;
-        var cls = 'g' + (gi + 1) + (col.c ? ' ' + col.c : '') + (c instanceof Array && c[1] ? ' ' + c[1] : '');
-        return '<td class="' + cls + '">' + (c instanceof Array ? c[0] : c) + '</td>';
-      }).join('');
+      var tds = '', off = 0;
+      d.groups.forEach(function (g, gi) {
+        var keys = perm[gi].map(function (k) { return colKey(g.cols[k]); });
+        var nAct = keys.filter(function (k) { return k === 'act'; }).length;
+        var nCmp = keys.filter(function (k) { return k === 'plan' || k === 'fcst' || k === 'py'; }).length;
+        perm[gi].forEach(function (k, p) {
+          var c = r.cells[off + k], col = g.cols[k], key = keys[p], cls = 'g' + (gi + 1);
+          if (key === 'act') cls += ' gk';
+          if (key === 'plan') cls += ' gp';
+          if (key === 'vpl_d' || key === 'vpl_p') cls += ' gv';
+          if (key === 'vpl_p') cls += ' gz';
+          if (key === 'yoy_p') cls += ' ge';
+          if (c instanceof Array && c[1]) cls += ' ' + c[1];
+          if (p === nAct || p === nAct + nCmp) cls += ' bs';
+          tds += '<td class="' + cls + '">' + (c instanceof Array ? c[0] : c) + '</td>';
+        });
+        off += sizes[gi];
+      });
       return '<tr class="xr ' + r.kind + ' xl' + r.lvl + (r.hidden ? ' xh' : '') + '" data-id="' + r.id + '" data-parent="' + r.parent + '"><td><span class="wp-lab">' +
         ctl + r.label + '</span></td><td class="wp-cc"></td>' + tds + '</tr>';
     }).join('');
-    var t = '<table class="wp-grid' + closed + '" id="wp-pl3-table"><thead><tr>' + r1 + '</tr><tr>' + r2 + '</tr></thead><tbody>' + body + '</tbody></table>';
+    var t = '<table class="wp-grid" id="wp-pl3-table"><thead><tr>' + r1 + '</tr><tr class="wp-band-row">' + rb + '</tr><tr class="wp-col-row">' + r2 + '</tr></thead><tbody>' + body + '</tbody></table>';
     return '<div class="wp-card" id="wp-pl3-box"><div class="wp-card-hdr"><span class="wp-card-title">' + d.title + '</span><span class="wp-card-sub"></span>' +
-      '<button type="button" class="wp-link" id="wpPl3HowTo" aria-haspopup="dialog">How to read</button>' +
       '<button type="button" class="wp-link" id="wpPl3Download" title="Download the full table (all columns and rows expanded) as an Excel file">Download .xls</button>' +
       '<button type="button" class="wp-link" id="wpPl3ToggleAll">Expand / Collapse All</button></div>' +
-      '<div class="wp-note" role="note"><b>Variance key</b> <span class="fav">+1,000 / +5.0%</span> favorable <span class="unf">(1,000) / \u22125.0%</span> unfavorable ' +
-      '<span class="wp-note-t">Positive variance = favorable. $ and % are always shown together.</span></div>' +
-      '<div class="wp-scroll">' + t + '</div></div>' + wpHowTo();
-  }
-
-  function wpHowTo() {
-    return '<div id="wpPl3HowToBackdrop" class="sc-modal-backdrop" hidden><div class="sc-modal-card wp-howto-card" id="wpPl3HowToModal" role="dialog" aria-modal="true" aria-labelledby="wpPl3HowToTitle">' +
-      '<div class="sc-modal-hdr"><div class="sc-modal-hdr-l"><div class="sc-modal-title" id="wpPl3HowToTitle">How to read</div><div class="sc-modal-subtitle">P&amp;L SUMMARY BY TIME VIEW ($K)</div></div>' +
-      '<button type="button" class="sc-modal-close" id="wpPl3HowToClose" aria-label="Close dialog"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>' +
-      '<div class="sc-modal-body"><dl class="wp-howto">' +
-      '<dt>$K</dt><dd>Figures are in thousands of US dollars. Month is shown against plan and against forecast; QTD, YTD and ROY against plan; FY is the latest forecast against plan. All periods are read together in one table.</dd>' +
-      '<dt>PL, FC</dt><dd><b>PL</b> = Plan, <b>FC</b> = Forecast. <b>Var $ / Var % vs PL</b> is variance to plan and <b>vs FC</b> is variance to forecast.</dd>' +
-      '<dt>YoY $ / YoY %</dt><dd>Change versus the same period last year (Month vs same month, QTD, YTD and ROY vs the same period, FY vs last year actual). $ is derived from the YoY % and shown for dollar and count lines only.</dd>' +
-      '<dt>% of FY plan achieved</dt><dd>YTD actual &divide; full-year plan (25% achieved means 75% still to deliver).</dd>' +
-      '<dt>ROY</dt><dd>Full year less YTD, measured against the full-year forecast submitted to corporate, not the Hyperion rest-of-year member (which follows the working forecast and changes each month).</dd>' +
-      '</dl></div><div class="sc-modal-footer"><button type="button" class="btn-sm" id="wpPl3HowToDone">Close</button></div></div></div>';
+      '<div class="wp-scroll">' + t + '</div></div>';
   }
 
   function initWpGroups(tbl) {
     if (!tbl) return;
     tbl.querySelectorAll('th.wp-grp[data-grp]').forEach(function (th) {
       var btn = th.querySelector('.wp-gt'), g = th.getAttribute('data-grp'), n = parseInt(th.getAttribute('data-cols'), 10);
+      if (!btn) return;
       btn.addEventListener('click', function () {
         var open = btn.getAttribute('aria-expanded') !== 'true';
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -202,19 +226,6 @@
     });
   }
 
-  function initWpHowTo() {
-    var open = document.getElementById('wpPl3HowTo'), bd = document.getElementById('wpPl3HowToBackdrop');
-    if (!open || !bd) return;
-    var x = document.getElementById('wpPl3HowToClose'), done = document.getElementById('wpPl3HowToDone');
-    function show() { bd.hidden = false; done.focus(); }
-    function hide() { bd.hidden = true; open.focus(); }
-    open.addEventListener('click', show);
-    x.addEventListener('click', hide);
-    done.addEventListener('click', hide);
-    bd.addEventListener('click', function (e) { if (e.target === bd) hide(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bd.hidden) hide(); });
-  }
-
   function initWpDownload(fileName) {
     var btn = document.getElementById('wpPl3Download'), tbl = document.getElementById('wp-pl3-table');
     if (!btn || !tbl) return;
@@ -225,7 +236,7 @@
       return c.textContent.replace(/\s+/g, ' ').trim();
     }
     btn.addEventListener('click', function () {
-      var sub = Array.prototype.slice.call(tbl.querySelectorAll('thead tr:nth-child(2) th'));
+      var sub = Array.prototype.slice.call(tbl.querySelectorAll('thead tr.wp-col-row th'));
       var head1 = '<tr><th rowspan="2" style="text-align:left">Line</th>';
       Array.prototype.forEach.call(tbl.querySelectorAll('thead tr:first-child th.wp-grp'), function (th) {
         var g = th.getAttribute('data-grp');
@@ -261,10 +272,9 @@
   var C = { plan: '#BDB4DC', actual: '#7967ae', blue: '#476bc3', fav: '#529c42', unf: '#f25d71', favTx: '#14562a', unfTx: '#9f1d17' };
 
   function legendItem(color, label) { return '<span><i style="background:' + color + '"></i> ' + label + '</span>'; }
-  var STAR = '<svg class="chart-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>';
   function chartCard(d, legend, svg) {
     return panel({
-      title: d.title, star: STAR, light: true,
+      title: d.title, light: true,
       body: '<div class="epm-box-body"><div class="chart-sub">' + d.sub + '</div><div class="chart-legend">' + legend + '</div>' +
         svg + (d.cap ? '<div class="chart-cap">' + d.cap + '</div>' : '') + '</div>'
     });
@@ -424,9 +434,7 @@
     initColumnGroups(document.getElementById('pl-draft-table'));
     initRowHierarchy(document.getElementById('pl-draft-table'), document.getElementById('plToggleAll'));
     var wp = document.getElementById('wp-pl3-table');
-    initWpGroups(wp);
     initWpRows(wp, document.getElementById('wpPl3ToggleAll'));
-    initWpHowTo();
     initWpDownload(data.wpDownloadName || 'PL_Summary_by_Time_View.xls');
     initTooltips();
   }

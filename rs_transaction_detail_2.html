@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RS Revenue Transaction Detail 2 — Oracle GL Journal Lines — ADP Project Polaris</title>
+<title>RS Revenue Transaction Detail — Oracle GL Journal Lines — ADP Project Polaris</title>
 <link rel="stylesheet" href="figma_tokens.css">
 <style>
   :root {
@@ -97,7 +97,6 @@
   
   /* Metric Strip */
   .metric-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }
-  .metric-note { font-size: 12px; color: #544e4a; margin: -4px 0 14px; line-height: 1.4; }
   /* Waypoint Card + Quick Stat */
   .m-card { background: var(--surface, #fff); border: 1px solid #f2f0ed; border-radius: 8px; padding: 16px; box-shadow: var(--elevation-2, 0 2px 4px rgba(38,35,33,.16), 0 0 2px rgba(38,35,33,.08)); display: flex; flex-direction: column; gap: 4px; }
   .m-label { font-size: 14px; font-weight: 500; color: #262321; line-height: 1.3; }
@@ -146,9 +145,9 @@
 <link rel="stylesheet" href="gl_table.css">
 <link rel="stylesheet" href="waypoint_theme.css">
 <link rel="stylesheet" href="side_nav.css">
-<link rel="stylesheet" href="rs_pagelinks.css">
 <script src="side_nav.js"></script>
 <link rel="stylesheet" href="rs_filter_select.css">
+<link rel="stylesheet" href="rs_close_panel.css">
 </head>
 <body data-pf-page="P07" data-pf-bu="RS">
 
@@ -158,7 +157,7 @@
     <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
     <nav class="chrome-tabs" aria-label="Dashboards">
       <a class="chrome-tab" href="index.html">Executive</a>
-      <a class="chrome-tab" href="Rs_Dashboord_3_Simple.html" aria-current="true">RS</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html" aria-current="true">RS</a>
       <a class="chrome-tab" href="nas_dashboard_2.html">NAS</a>
     </nav>
     <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
@@ -184,12 +183,11 @@
     <div class="sn-divider"></div>
     <div class="sn-section">BU Close Review</div>
     <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
-    <a class="sn-item sn-bu is-branch" href="Rs_Dashboord_3_Simple.html">RS Dashboard</a>
+    <a class="sn-item sn-bu is-branch" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
     <a class="sn-item sn-sub" href="revenue_analysis_RS_2.html">Revenue Analysis</a>
     <a class="sn-item sn-sub2 is-selected" href="rs_transaction_detail_2.html" aria-current="page">RS Transaction Detail</a>
     <a class="sn-item sn-sub" href="expense_pl_RS_2.html">Expense P&amp;L</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_Brand.html">RS Option 2 (temp)</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard v3</a>
+    <a class="sn-item sn-sub" href="sales_analysis_RS_2.html">Sales Analysis</a>
     <div class="sn-divider"></div>
   </nav>
 
@@ -231,12 +229,6 @@
           <option value="OTC_Credit_Reclass">OTC Credit Reclass</option>
         </select>
       </div>
-      <div>
-        <button class="btn btn-secondary" onclick="exportCSV()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Export GL Ledger (.CSV)
-        </button>
-      </div>
     </div>
 
     <div class="content">
@@ -273,12 +265,11 @@
           <div class="m-sub">Credit Balance (P&amp;L)</div>
         </div>
       </div>
-      <div class="metric-note" role="note">Reported values can include amounts loaded to Hyperion without a GL transaction, so listed transactions may not add up to the reported value.</div>
 
       <!-- Oracle GL Revenue Transactions Table -->
       <div class="epm-box">
         <div class="epm-box-hdr">
-          <span>ORACLE GL REVENUE TRANSACTIONS LEDGER (19 ATTRIBUTES)<span id="tableLineTag"></span></span>
+          <span>TRANSACTIONS<span id="tableLineTag"></span></span>
           <div class="tools"><span id="tableMatchLabel">Showing 20 of 20 journal records</span></div>
         </div>
         <div style="overflow-x:auto;">
@@ -735,28 +726,12 @@
 
     </div>
 
-    <!-- Related pages: Waypoint link cards -->
-    <nav class="wp-linkcards" aria-label="Related RS pages">
-<a class="wp-linkcard" href="revenue_analysis_RS_2.html">
-  <span class="wp-linkcard-eyebrow">RS · September Close</span>
-  <span class="wp-linkcard-title">REVENUE ANALYSIS</span>
-  <span class="wp-linkcard-desc">RS revenue lines against plan, forecast and prior year.</span>
-  <span class="wp-linkcard-go">Open Revenue Analysis</span>
-</a>
-<a class="wp-linkcard" href="expense_pl_RS_2.html">
-  <span class="wp-linkcard-eyebrow">RS · September Close</span>
-  <span class="wp-linkcard-title">EXPENSE P&amp;L</span>
-  <span class="wp-linkcard-desc">RS expense lines and allocations through to NOI.</span>
-  <span class="wp-linkcard-go">Open Expense P&amp;L</span>
-</a>
-    </nav>
-
   </main>
 </div>
 
 <!-- Footer -->
 <footer class="site-footer">
-  <div><b>ADP Project Polaris</b> · Level-3 Oracle GL Transaction Ledger (Dashboard 2) · September Close Review</div>
+  <div><b>ADP Project Polaris</b> · Level-3 Oracle GL Transaction Ledger · September Close Review</div>
 </footer>
 
 <script src="gl_table.js"></script>
@@ -855,29 +830,14 @@
 
   if (lineCats) filterTable();
 
-  function exportCSV() {
-    var rows = document.querySelectorAll('#glTable tr');
-    var csv = [];
-    rows.forEach(function(r) {
-      if (!r.classList.contains('gl-f')) {
-        var rowData = [];
-        r.querySelectorAll('th, td').forEach(function(c) {
-          var t = c.textContent.trim().replace(/"/g, '""');
-          rowData.push('"' + t + '"');
-        });
-        csv.push(rowData.join(','));
-      }
-    });
-    var blob = new Blob([csv.join('\n')], { type: 'text/csv' });
-    var url = window.URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.setAttribute('href', url);
-    a.setAttribute('download', 'RS_Oracle_GL_Transactions_September_Close.csv');
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }
 </script>
+<script>
+window.RS_TABLE_TOOLS = {
+  card: '.epm-box', title: 'ORACLE GL REVENUE TRANSACTIONS LEDGER', file: 'RS_Oracle_GL_Transactions_Sep2026'
+};
+</script>
+<script src="rs_table_tools.js"></script>
+<script src="rs_close_panel.js"></script>
 <script src="polaris_header.js"></script>
 </body>
 </html>

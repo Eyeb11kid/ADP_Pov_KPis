@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NAS Dashboard 2 — National Account Services Monthly Close Dashboard — ADP Project Polaris</title>
+<title>NAS Dashboard — National Account Services Monthly Close Dashboard — ADP Project Polaris</title>
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
 
@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
 <link rel="stylesheet" href="side_nav.css">
-<link rel="stylesheet" href="rs_pagelinks.css">
 <script src="side_nav.js"></script>
 <link rel="stylesheet" href="wp_grid.css">
 <link rel="stylesheet" href="rs_filter_select.css">
+<link rel="stylesheet" href="rs_close_panel.css">
 </head>
 <body data-pf-page="P03" data-pf-bu="NAS">
 
@@ -27,7 +27,7 @@
     <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
     <nav class="chrome-tabs" aria-label="Dashboards">
       <a class="chrome-tab" href="index.html">Executive</a>
-      <a class="chrome-tab" href="Rs_Dashboord_3_Simple.html">RS</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html">RS</a>
       <a class="chrome-tab" href="nas_dashboard_2.html" aria-current="page">NAS</a>
     </nav>
     <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
@@ -56,9 +56,8 @@
     <a class="sn-item sn-sub" href="revenue_analysis_NAS_2.html">Revenue Analysis</a>
     <a class="sn-item sn-sub2" href="NAS_transaction_detail_2.html">NAS Transaction Detail</a>
     <a class="sn-item sn-sub" href="expense_pl_NAS_2.html">Expense P&amp;L</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_Simple.html">RS Dashboard</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_Brand.html">RS Option 2 (temp)</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard v3</a>
+    <a class="sn-item sn-sub" href="sales_analysis_NAS_2.html">Sales Analysis</a>
+    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
     <div class="sn-divider"></div>
   </nav>
 
@@ -103,28 +102,13 @@
       </div>
     </div>
 
-    <!-- Related pages: Waypoint link cards -->
-    <nav class="wp-linkcards" aria-label="Related NAS pages">
-<a class="wp-linkcard" href="revenue_analysis_NAS_2.html">
-  <span class="wp-linkcard-eyebrow">NAS · September Close</span>
-  <span class="wp-linkcard-title">REVENUE ANALYSIS</span>
-  <span class="wp-linkcard-desc">NAS revenue lines against plan, forecast and prior year.</span>
-  <span class="wp-linkcard-go">Open Revenue Analysis</span>
-</a>
-<a class="wp-linkcard" href="expense_pl_NAS_2.html">
-  <span class="wp-linkcard-eyebrow">NAS · September Close</span>
-  <span class="wp-linkcard-title">EXPENSE P&amp;L</span>
-  <span class="wp-linkcard-desc">NAS expense lines and allocations through to NOI.</span>
-  <span class="wp-linkcard-go">Open Expense P&amp;L</span>
-</a>
-    </nav>
 
   </main>
 </div>
 
 <!-- Site Footer -->
 <footer class="site-footer">
-  <div><b>ADP Project Polaris</b> · National Account Services (NAS) Executive Dashboard (Dashboard 2) · September Close Review</div>
+  <div><b>ADP Project Polaris</b> · National Account Services (NAS) Executive Dashboard · September Close Review</div>
 </footer>
 
 <!-- Standard Tooltip Container -->
@@ -133,6 +117,10 @@
 <script src="nas_dashboard_2.data.js"></script>
 <script src="polaris_components.js"></script>
 <script>Polaris.mount(window.NAS_DATA);</script>
+<script>window.RS_PANEL_BU = 'NAS';</script>
+<script src="rs_close_panel.js"></script>
+<script>window.RS_TABLE_TOOLS = { card: '#wp-pl3-box' };</script>
+<script src="rs_table_tools.js"></script>
 <script src="polaris_header.js"></script>
 </body>
 </html>

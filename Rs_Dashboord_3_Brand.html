@@ -1148,7 +1148,7 @@
     <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
     <nav class="chrome-tabs" aria-label="Dashboards">
       <a class="chrome-tab" href="index.html">Executive</a>
-      <a class="chrome-tab" href="Rs_Dashboord_3_Simple.html" aria-current="true">RS</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html" aria-current="true">RS</a>
       <a class="chrome-tab" href="nas_dashboard_2.html">NAS</a>
     </nav>
     <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
@@ -1174,12 +1174,11 @@
     <div class="sn-divider"></div>
     <div class="sn-section">BU Close Review</div>
     <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_Simple.html">RS Dashboard</a>
+    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
     <a class="sn-item sn-sub" href="revenue_analysis_RS_2.html">Revenue Analysis</a>
     <a class="sn-item sn-sub2" href="rs_transaction_detail_2.html">RS Transaction Detail</a>
     <a class="sn-item sn-sub" href="expense_pl_RS_2.html">Expense P&amp;L</a>
-    <a class="sn-item sn-bu is-selected" href="Rs_Dashboord_3_Brand.html" aria-current="page">RS Option 2 (temp)</a>
-    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard v3</a>
+    <a class="sn-item sn-sub" href="sales_analysis_RS_2.html">Sales Analysis</a>
     <div class="sn-divider"></div>
   </nav>
 
@@ -1533,7 +1532,6 @@
             <div class="wp-card-hdr">
               <span class="wp-card-title">P&amp;L SUMMARY BY TIME VIEW ($K)</span>
               <span class="wp-card-sub"></span>
-              <button type="button" class="wp-link" id="wpPl3HowTo" aria-haspopup="dialog">How to read</button>
               <button type="button" class="wp-link" id="wpPl3Download" title="Download the full table (all columns and rows expanded) as an Excel file">Download .xls</button>
               <button type="button" class="wp-link" id="wpPl3ToggleAll">Expand / Collapse All</button>
             </div>
@@ -1762,7 +1760,7 @@
 
 <!-- Site Footer -->
 <footer class="site-footer">
-  <div><b>ADP Project Polaris</b> · Retirement Services (RS) Executive Dashboard (Dashboard 2) · September Close Review</div>
+  <div><b>ADP Project Polaris</b> · Retirement Services (RS) Executive Dashboard · September Close Review</div>
 </footer>
 
 <!-- ── Variance Explain Rollover Hover Button ── -->
@@ -2036,37 +2034,6 @@
 </div><!-- /drawer -->
 
 
-<!-- P&L SUMMARY BY TIME VIEW ($K) table 3: How to read dialog -->
-<div id="wpPl3HowToBackdrop" class="sc-modal-backdrop" hidden>
-  <div class="sc-modal-card wp-howto-card" id="wpPl3HowToModal" role="dialog" aria-modal="true" aria-labelledby="wpPl3HowToTitle">
-    <div class="sc-modal-hdr">
-      <div class="sc-modal-hdr-l">
-        <div class="sc-modal-title" id="wpPl3HowToTitle">How to read</div>
-        <div class="sc-modal-subtitle">P&amp;L SUMMARY BY TIME VIEW ($K)</div>
-      </div>
-      <button type="button" class="sc-modal-close" id="wpPl3HowToClose" aria-label="Close dialog">
-        <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 3l8 8M11 3l-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
-    </div>
-    <div class="sc-modal-body">
-      <dl class="wp-howto">
-        <dt>$K</dt>
-        <dd>Figures are in thousands of US dollars. Month is shown against plan and against forecast; QTD, YTD and ROY against plan; FY is the latest forecast against plan. All periods are read together in one table.</dd>
-        <dt>PL, FC</dt>
-        <dd><b>PL</b> = Plan, <b>FC</b> = Forecast. <b>Var $ / Var % vs PL</b> is variance to plan and <b>vs FC</b> is variance to forecast.</dd>
-        <dt>YoY $ / YoY %</dt>
-        <dd>Change versus the same period last year (Month vs same month, QTD, YTD and ROY vs the same period, FY vs last year actual). $ is derived from the YoY % and shown for dollar and count lines only.</dd>
-        <dt>% of FY plan achieved</dt>
-        <dd>YTD actual &divide; full-year plan (25% achieved means 75% still to deliver).</dd>
-        <dt>ROY</dt>
-        <dd>Full year less YTD, measured against the full-year forecast submitted to corporate, not the Hyperion rest-of-year member (which follows the working forecast and changes each month).</dd>
-      </dl>
-    </div>
-    <div class="sc-modal-footer">
-      <button type="button" class="btn-sm" id="wpPl3HowToDone">Close</button>
-    </div>
-  </div>
-</div>
 
 <!-- Row Commentary In-Page Modal Dialog -->
 <div id="sc-modal-backdrop" class="sc-modal-backdrop" hidden>
@@ -2476,19 +2443,6 @@
     });
   });
 
-  // P&L SUMMARY BY TIME VIEW ($K) table 3: How to read dialog open / close (Esc, backdrop click, Close button). Display only.
-  (function initWpPl3HowTo() {
-    var open = document.getElementById('wpPl3HowTo'), bd = document.getElementById('wpPl3HowToBackdrop');
-    if (!open || !bd) return;
-    var x = document.getElementById('wpPl3HowToClose'), done = document.getElementById('wpPl3HowToDone');
-    function show() { bd.hidden = false; (done || x).focus(); }
-    function hide() { bd.hidden = true; open.focus(); }
-    open.addEventListener('click', show);
-    x.addEventListener('click', hide);
-    done.addEventListener('click', hide);
-    bd.addEventListener('click', function (e) { if (e.target === bd) hide(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !bd.hidden) hide(); });
-  })();
 
   // P&L SUMMARY BY TIME VIEW ($K) table 3: Download .xls. Exports every header, row and column (all period groups expanded,
   // all rows included whether or not collapsed on screen), values exactly as displayed. Excel opens the HTML table as a worksheet.
