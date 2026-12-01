@@ -128,13 +128,6 @@
   .tip.on { opacity: 1; }
   .nd { cursor: pointer; }
   /* Drill-in context (arrives from a revenue line on RS Revenue Analysis 2) */
-  .line-ctx { background: var(--surface-info); border: 1px solid var(--border-info); border-radius: 8px; padding: 8px 14px; margin-bottom: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-primary); }
-  .line-ctx[hidden] { display: none; }
-  .line-ctx .lc-k { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #544e4a; margin-right: 4px; }
-  .line-ctx .lc-line { font-weight: 700; }
-  .line-ctx .lc-note { color: #544e4a; }
-  .line-ctx a { margin-left: auto; color: var(--link); font-weight: 500; text-decoration: none; }
-  .line-ctx a:hover { text-decoration: underline; }
   .empty-row td { text-align: center; color: #544e4a; padding: 18px; white-space: normal; }
   .tag-alloc { background: #ede9fe; color: #5b21b6; }
   .tag-exp { background: #fee2e2; color: #991b1b; }
@@ -242,16 +235,6 @@
     </div>
 
     <div class="content">
-
-      <!-- Summary-line context (set when opened from a line on NAS Revenue Analysis 2) -->
-      <div class="line-ctx" id="lineCtx" hidden>
-        <span><span class="lc-k">Summary line</span><span class="lc-line" id="lcLine"></span></span>
-        <span><span class="lc-k">Period</span><span id="lcPer"></span></span>
-        <span><span class="lc-k">Time view</span><span id="lcTv"></span></span>
-        <span><span class="lc-k">GL categories</span><span id="lcCats"></span></span>
-        <span class="lc-note" id="lcNote"></span>
-        <a href="NAS_transaction_detail_2.html" id="lcClear" data-pf-skip>Show all NAS lines</a>
-      </div>
 
       <!-- Metric Strip -->
       <div class="metric-strip">
@@ -857,21 +840,9 @@
   (function initLineContext() {
     var q = new URLSearchParams(location.search), id = q.get('line');
     if (!id || !Object.prototype.hasOwnProperty.call(LINES, id)) return;
-    var ln = LINES[id], MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-    var TV = { month: 'Month', qtd: 'QTD', ytd: 'YTD', roy: 'ROY', fy: 'FY' };
-    var per = q.get('per') || '', tv = q.get('tv') || 'month', pl = '';
-    if (/^\d{4}-(0[1-9]|1[0-2])$/.test(per)) {
-      var y = +per.slice(0, 4), m = +per.slice(5, 7);
-      pl = MN[m - 1] + ' ' + y + ' (FY' + String(m >= 7 ? y + 1 : y).slice(2) + ')';
-    }
+    var ln = LINES[id];
     lineCats = ln.cats;
-    document.getElementById('lcLine').textContent = ln.label;
-    document.getElementById('lcPer').textContent = pl || 'September 2026 (FY27)';
-    document.getElementById('lcTv').textContent = TV[tv] || 'Month';
-    document.getElementById('lcCats').textContent = ln.cats.join(', ');
-    document.getElementById('lcNote').textContent = 'Ledger rows are sample data and are not yet filtered by period.';
     document.getElementById('tableLineTag').textContent = ' \u00B7 ' + ln.label;
-    document.getElementById('lineCtx').hidden = false;
   })();
 
   function fmt(n) { return n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
