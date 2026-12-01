@@ -38,9 +38,12 @@
 .pf-cell[aria-selected="true"] { background: var(--action); border-color: var(--action); color: var(--text-inverse); }
 .pf-cell[aria-selected="true"] .pf-y, .pf-cell[aria-selected="true"] .pf-wk, .pf-cell[aria-selected="true"] .pf-tag { color: var(--text-inverse); }
 .pf-cell[aria-disabled="true"] { background: var(--surface-accent); border-style: solid; color: var(--text-quaternary); }
-.pf-panel .pf-sel { box-sizing: border-box; height: 32px; padding: 0 8px; font-family: inherit; font-size: var(--fs-14); font-weight: var(--fw-regular); color: var(--text-primary); background: var(--surface); border: 2px solid var(--text-quaternary); border-radius: 8px; }
+/* Fiscal year select in the Fiscal Period picker: Waypoint "Select Simple" (Figma 533:91872): 40px, 2px --text-quaternary stroke, radius 8, 8/12px padding, Body 02 value, filled --link caret; hover stroke --action; focus ring. Label Medium 14/21 */
+.pf-panel .pf-sel { -webkit-appearance: none; appearance: none; box-sizing: border-box; height: 40px; min-width: 96px; margin-left: 8px; padding: 8px 40px 8px 12px; font-family: inherit; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); color: var(--text-primary); background-color: var(--surface); border: 2px solid var(--text-quaternary); border-radius: 8px; cursor: pointer; background-repeat: no-repeat; background-position: right 10px center; background-size: 20px 20px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.83333 8.33333L10 12.5L14.1667 8.33333H5.83333Z' fill='%23324FA5'/%3E%3C/svg%3E"); }
 .pf-panel .pf-sel:hover { border-color: var(--action); }
-.pf-panel .pf-sel:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.pf-panel .pf-sel:focus { outline: none; }
+.pf-panel .pf-sel:focus-visible { border-color: var(--text-quaternary); box-shadow: var(--focus-ring); }
+.pf-panel .pf-fy-lbl { display: inline-flex; align-items: center; font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-primary); }
 
 /* ── Transaction detail control bar: same Waypoint "Select Simple" / text-input spec as the filter row above ──
    Field   40px, 2px --text-quaternary stroke, radius 8, 8/12px padding, Body 02 (16/24 regular), --surface fill

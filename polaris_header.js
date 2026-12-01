@@ -487,7 +487,7 @@
       else return;
       e.preventDefault(); cells[n].focus();
     });
-    var wrap = h('div', null, [h('div', { class: 'pf-panel-hdr', style: 'border-radius:0;text-transform:none;letter-spacing:0' }, [h('span', null, ['Fiscal year ', sel]), h('small', { text: 'Jul\u2013Jun \u00B7 4-5-4' })]), grid]);
+    var wrap = h('div', null, [h('div', { class: 'pf-panel-hdr', style: 'border-radius:0;text-transform:none;letter-spacing:0' }, [h('span', { class: 'pf-fy-lbl' }, ['Fiscal year', sel]), h('small', { text: 'Jul\u2013Jun \u00B7 4-5-4' })]), grid]);
     openPanel(anchor, 'Fiscal period', wrap, { hideTitle: true, focus: function () {
       var f = null; cells.forEach(function (c) { if (c._key === state.per) f = c; }); return f || cells.filter(function (c) { return c._ok; })[0];
     } });
