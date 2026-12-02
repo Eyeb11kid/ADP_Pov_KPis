@@ -61,7 +61,7 @@
     display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start;
     padding: 16px; border-radius: 12px; position: relative;
   }
-  .ai-alert.critical, .ai-alert.moderate { background: var(--surface-info); }
+  .ai-alert.critical, .ai-alert.moderate { background: var(--surface-info); border: 1px solid var(--border); box-shadow: 0 1px 3px var(--shadow-inner); }
   .ai-alert-content { display: flex; flex: 1 0 0; gap: 8px; align-items: baseline; min-width: 0; }
   .ai-alert-icon {
     flex: none; width: 24px; height: 24px;
@@ -655,13 +655,13 @@
           <span class="kpi-link">Revenue Analysis &rarr;</span>
         </a>
 
-        <!-- 6. Headcount / FTE -->
-        <a class="kpi nd" id="hkpi-hc" href="expense_pl_RS_2.html#sec-expense-lines" data-pf-unsupported="product" data-tip="<b>Headcount / FTE</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable">
-          <div class="kpi-val"><span class="m-pva">1,513</span><span class="m-plan">1,505</span></div>
-          <div class="kpi-label">Headcount / FTE</div>
-          <div class="kpi-var m-pva"><span class="neu up">+8 / +0.5% higher</span> than plan</div>
+        <!-- 6. FTEs -->
+        <a class="kpi nd" id="hkpi-hc" href="expense_pl_RS_2.html#sec-expense-lines" data-pf-unsupported="product" data-tip="<b>FTEs</b><br><b>How it's calculated</b><br>Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable">
+          <div class="kpi-val"><span class="m-pva">1,503</span><span class="m-plan">1,495</span></div>
+          <div class="kpi-label">FTEs</div>
+          <div class="kpi-var m-pva"><span class="neu up">+8.3 / +0.6% higher</span> than plan</div>
           <div class="kpi-var m-plan">Plan &middot; September</div>
-          <div class="kpi-row m-pva"><span>Plan</span><b>1,505</b></div>
+          <div class="kpi-row m-pva"><span>Plan</span><b>1,495</b></div>
           <div class="kpi-row m-pva"><span>YoY</span><b><span class="neu up">+2.1% higher</span></b></div>
           <div class="kpi-row m-plan"><span>YoY (plan)</span><b><span class="neu up">+1.6% higher</span></b></div>
           <span class="kpi-link">Expense P&amp;L &rarr;</span>
@@ -1785,7 +1785,7 @@
   })();
   // Headline KPIs follow the single-select period filter in the KPI section header (filter icon). Month keeps the original September figures;
   // QTD / YTD / ROY / FY read the matching columns of the P&L SUMMARY BY TIME VIEW table (Revenue, NOI, Sales, Retention).
-  // Clients and Headcount / FTE are month-end counts with no period columns in the table, so they stay as they are.
+  // Clients and FTEs are month-end counts with no period columns in the table, so they stay as they are.
   (function initKpiPeriod() {
     var tbl = document.getElementById('wp-pl3-table'), hk = document.getElementById('headline-kpis');
     if (!tbl || !hk) return;
