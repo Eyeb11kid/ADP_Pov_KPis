@@ -1389,12 +1389,13 @@ window.getDefaultCommenter = function () {
       pubTitleEl.textContent = t;
       pubPanel.setAttribute('aria-label', t);
     }
-    setPubTitle('September ' + BU + ' Close Commentary');
+    var PUB_TITLE_BU = window.RS_PANEL_TITLE_BU || BU; // pages can override the label in the panel title (the CFO dashboard shows "Consolidated")
+    setPubTitle('September ' + PUB_TITLE_BU + ' Close Commentary');
     function updatePubTitle(st) {
       var s = st || (window.PolarisHeader && window.PolarisHeader.getState());
       var m = s && /^\d{4}-(\d{2})$/.test(s.per) ? PUB_MONTHS[+s.per.slice(5, 7) - 1] : null;
       if (!m) return;
-      setPubTitle(m + ' ' + BU + ' Close Commentary');
+      setPubTitle(m + ' ' + PUB_TITLE_BU + ' Close Commentary');
     }
     document.addEventListener('polaris:contextchange', function (e) { updatePubTitle(e.detail); });
     window.addEventListener('load', function () { updatePubTitle(); });
