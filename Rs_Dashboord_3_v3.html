@@ -61,8 +61,7 @@
     display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start;
     padding: 16px; border-radius: 12px; position: relative;
   }
-  .ai-alert.critical { background: var(--danger-bg); }
-  .ai-alert.moderate { background: #fff3cd; }
+  .ai-alert.critical, .ai-alert.moderate { background: var(--surface-info); }
   .ai-alert-content { display: flex; flex: 1 0 0; gap: 8px; align-items: baseline; min-width: 0; }
   .ai-alert-icon {
     flex: none; width: 24px; height: 24px;
@@ -70,8 +69,7 @@
     border-radius: 50%; font-size: 13px; font-weight: var(--fw-bold);
     margin-top: 2px;
   }
-  .ai-alert.critical .ai-alert-icon { background: var(--danger); color: #fff; }
-  .ai-alert.moderate  .ai-alert-icon { background: #92650a; color: #fff; }
+  .ai-alert.critical .ai-alert-icon, .ai-alert.moderate .ai-alert-icon { background: var(--text-tertiary); color: var(--text-inverse); }
   .ai-alert-body { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .ai-alert-title {
     font-family: var(--font-family); font-size: var(--fs-14); font-weight: var(--fw-bold);
@@ -349,7 +347,7 @@
   .wp-filter-layer .wp-filter-hdr { padding: 4px 8px 8px; font-size: var(--fs-12); font-weight: var(--fw-bold); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.03em; }
   .wp-filter-layer label { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; font-size: var(--fs-14); line-height: 21px; color: var(--text-primary); cursor: pointer; }
   .wp-filter-layer label:hover { background: var(--surface-accent); }
-  .wp-filter-layer input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--action); cursor: pointer; }
+  .wp-filter-layer input[type="checkbox"], .wp-filter-layer input[type="radio"] { width: 16px; height: 16px; margin: 0; accent-color: var(--action); cursor: pointer; }
   /* columns hidden by the Period / Compare-to toggles; keylines follow the last visible column and band of each period */
   .wp-grid .cx { display: none; }
   .wp-grid .cmp-last { border-right: 1px solid var(--text-muted); }
@@ -583,6 +581,17 @@
         <div class="hkpi-bar-title">
           <span>Headline KPIs</span>
           
+        </div>
+        <button type="button" class="wp-filter-btn" id="hkpiFilterBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="hkpiFilter" title="Filter KPIs by period" aria-label="Filter KPIs by period"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2.5 4h15l-5.8 6.7V16l-3.4-1.7v-3.6z"/></svg></button>
+        <div class="wp-filter-layer" id="hkpiFilter" role="dialog" aria-label="Filter KPIs by period" hidden>
+          <div class="wp-filter-sec">
+            <div class="wp-filter-hdr">Period</div>
+            <label><input type="radio" name="hkpiPeriod" data-kp="1" checked>Month</label>
+            <label><input type="radio" name="hkpiPeriod" data-kp="2">QTD</label>
+            <label><input type="radio" name="hkpiPeriod" data-kp="3">YTD</label>
+            <label><input type="radio" name="hkpiPeriod" data-kp="4">ROY</label>
+            <label><input type="radio" name="hkpiPeriod" data-kp="5">FY</label>
+          </div>
         </div>
       </div>
 
@@ -1739,9 +1748,6 @@
       var p = cb.getAttribute('data-p'), on = cb.checked;
       if (!on && Object.keys(st.p).length === 1) { cb.checked = true; return; } // keep at least one period showing
       if (on) st.p[p] = true; else delete st.p[p];
-      var sel = Object.keys(st.p);
-      // Headline KPIs follow the period when exactly one is on; with several on they keep the September figures
-      document.dispatchEvent(new CustomEvent('wp:period', { detail: sel.length === 1 ? sel[0] : 'all' }));
       if (on) { // a period switched on is shown expanded
         var gb = tbl.querySelector('th.wp-grp[data-grp="' + p + '"] .wp-gt');
         if (gb && gb.getAttribute('aria-expanded') !== 'true') gb.click();
@@ -1777,7 +1783,7 @@
     tbl._wpView = apply;
     apply();
   })();
-  // Headline KPIs follow the period filter in the title bar. Month / All keep the original September figures;
+  // Headline KPIs follow the single-select period filter in the KPI section header (filter icon). Month keeps the original September figures;
   // QTD / YTD / ROY / FY read the matching columns of the P&L SUMMARY BY TIME VIEW table (Revenue, NOI, Sales, Retention).
   // Clients and Headcount / FTE are month-end counts with no period columns in the table, so they stay as they are.
   (function initKpiPeriod() {
@@ -1832,6 +1838,29 @@
       });
     }
     document.addEventListener('wp:period', function (e) { apply(e.detail); });
+    // KPI filter layer: opened from the filter icon, single-select period; picking one adjusts the KPIs
+    var kBtn = document.getElementById('hkpiFilterBtn'), kBox = document.getElementById('hkpiFilter');
+    if (kBtn && kBox) {
+      var placeK = function () {
+        var r = kBtn.getBoundingClientRect();
+        kBox.style.top = (r.bottom + 4) + 'px';
+        kBox.style.left = Math.max(8, Math.min(r.right - kBox.offsetWidth, window.innerWidth - kBox.offsetWidth - 8)) + 'px';
+      };
+      var setK = function (open) {
+        kBox.hidden = !open;
+        kBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) placeK();
+      };
+      kBtn.addEventListener('click', function () { setK(kBox.hidden); });
+      document.addEventListener('click', function (e) { if (!kBox.hidden && !kBox.contains(e.target) && !kBtn.contains(e.target)) setK(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !kBox.hidden) { setK(false); kBtn.focus(); } });
+      window.addEventListener('resize', function () { if (!kBox.hidden) placeK(); });
+      window.addEventListener('scroll', function () { if (!kBox.hidden) placeK(); }, true);
+      kBox.addEventListener('change', function (e) {
+        var r = e.target.closest('input[data-kp]');
+        if (r && r.checked) apply(r.getAttribute('data-kp'));
+      });
+    }
   })();
 
 
