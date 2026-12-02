@@ -930,3 +930,26 @@ body.pub-open .kpi-sec-v { white-space: normal; }
 
 /* Period group headers without a toggle (NAS tables): plain label in the same spot as the old toggle button */
 .wp-grid th.wp-grp .wp-gl { display: flex; align-items: center; justify-content: center; width: 100%; height: 32px; padding: 0 8px; box-sizing: border-box; font-family: var(--font-family); font-weight: var(--fw-bold); font-size: var(--fs-12); color: var(--text-primary); text-align: center; }
+
+/* RS Temp Discuss: small layer opened by the table comment icon (Close comment / Discussion). Waypoint popover: white, radius 8, Elevation 8. */
+.sc-pop { position: fixed; z-index: 1450; box-sizing: border-box; width: 248px; padding: 12px 16px 16px; background: var(--surface); color: var(--text-primary); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--elevation-8); font-family: var(--font-family); }
+.sc-pop-hdr { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+.sc-pop-title { font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-medium); color: var(--text-primary); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.sc-pop-x { all: unset; box-sizing: border-box; flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; margin: -2px -6px 0 0; border-radius: 8px; color: var(--text-muted); cursor: pointer; font-size: 18px; line-height: 1; }
+.sc-pop-x:hover { background: var(--surface-accent); color: var(--text-primary); }
+.sc-pop-x:focus-visible { box-shadow: var(--focus-ring); }
+.sc-pop-btns { display: flex; flex-direction: column; gap: 8px; }
+.sc-pop-btns .rc-btn { width: 100%; height: 40px; font-size: var(--fs-14); }
+.sc-link:disabled { color: var(--text-muted); cursor: not-allowed; text-decoration: none; }
+
+/* RS Temp Discuss: the Discussion component opens inside the table's card, directly below the table, instead of in the modal.
+   Same markup and thread styles as the modal; only the pop-up chrome (backdrop, fixed width, shadow, animation) is dropped. */
+.sc-inline-host { border-top: 1px solid var(--border); background: var(--surface-alt); padding: 16px; }
+.sc-modal-card.sc-inline { width: 100%; max-width: none; max-height: none; padding-top: 16px; border: 1px solid var(--border); border-radius: 8px; box-shadow: none; animation: none; }
+.sc-modal-card.sc-inline .sc-modal-hdr { padding: 0 16px 16px; }
+.sc-modal-card.sc-inline .sc-modal-title { font-size: var(--fs-16); line-height: 24px; }
+.sc-modal-card.sc-inline .sc-modal-subtitle { font-size: var(--fs-14); line-height: 21px; }
+.sc-modal-card.sc-inline .sc-modal-body { overflow-y: visible; padding: 0 16px 16px; gap: 16px; }
+.sc-modal-card.sc-inline .sc-cmt-text { min-height: 72px; }
+.sc-modal-card.sc-inline .sc-modal-footer { padding: 16px; }
+.sc-modal-card.sc-inline .sc-cmt-list { max-height: 360px; overflow-y: auto; }

@@ -310,6 +310,77 @@ window.getDefaultCommenter = function () {
     return clean;
   }
 
+  /* ────────── RS Temp Discuss: table comment icon opens a small layer with two choices ──────────
+     Pages that set window.RS_PANEL_DISCUSS = true give the comment icon of a wp-grid row a small layer:
+       "Close comment" -> a draft comment in the Close Commentary panel (as on the other pages)
+       "Discussion"    -> the row thread dialog: add a comment, tag people with @, reply, add the thread to the close
+     The icon count is the saved close comments on the line plus the discussion comments and replies not yet added to the close. */
+  var DISC = !!window.RS_PANEL_DISCUSS;
+  function discAdded(c) { return !!(c.closeEntry && window.pubHasEntry && window.pubHasEntry(c.closeEntry)); }
+  function discCount(label) {
+    return commentsStore.reduce(function (n, c) {
+      if (c.rowLabel !== label) return n;
+      if (discAdded(c)) return n + Math.max(0, c.replies.length - (c.closedReplies || 0)); // the thread is already counted as a close comment: add only the newer replies
+      return n + 1 + c.replies.length;
+    }, 0);
+  }
+  function discText(c) { // thread as one close comment: the comment, then each reply on its own line
+    return c.text + c.replies.map(function (r) { return '\n\u2014 ' + r.p + ': ' + r.text; }).join('');
+  }
+  var rowPop = null;
+  function closeRowChoice(refocus) {
+    if (!rowPop) return;
+    var b = rowPop._btn;
+    rowPop.parentNode.removeChild(rowPop);
+    rowPop = null;
+    if (refocus && b) b.focus();
+  }
+  function openRowChoice(btn, row, label) {
+    var again = rowPop && rowPop._btn === btn;
+    closeRowChoice();
+    if (again) return; // the icon toggles the layer
+    var pop = mkEl('div', 'sc-pop');
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Comment options for ' + label);
+    var hd = mkEl('div', 'sc-pop-hdr');
+    var ttl = mkEl('span', 'sc-pop-title', label);
+    ttl.title = label;
+    hd.appendChild(ttl);
+    var x = mkEl('button', 'sc-pop-x', '\u00D7');
+    x.type = 'button';
+    x.title = 'Close';
+    x.setAttribute('aria-label', 'Close comment options');
+    x.addEventListener('click', function () { closeRowChoice(true); });
+    hd.appendChild(x);
+    pop.appendChild(hd);
+    var bt = mkEl('div', 'sc-pop-btns');
+    var b1 = mkEl('button', 'rc-btn rc-primary', 'Close comment');
+    b1.type = 'button';
+    b1.addEventListener('click', function () { closeRowChoice(); window.pubAddRowDraft(label); });
+    var b2 = mkEl('button', 'rc-btn', 'Discussion');
+    b2.type = 'button';
+    b2.addEventListener('click', function () { closeRowChoice(); openModalForTarget(row, label); });
+    bt.appendChild(b1);
+    bt.appendChild(b2);
+    pop.appendChild(bt);
+    pop._btn = btn;
+    document.body.appendChild(pop);
+    rowPop = pop;
+    var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    var left = r.right + 8;
+    if (left + w > window.innerWidth - 8) left = Math.max(8, r.left - w - 8);
+    pop.style.left = left + 'px';
+    pop.style.top = Math.max(8, Math.min(r.top - 8, window.innerHeight - h - 8)) + 'px';
+    b1.focus();
+  }
+  if (DISC) {
+    document.addEventListener('mousedown', function (e) { if (rowPop && !rowPop.contains(e.target) && !rowPop._btn.contains(e.target)) closeRowChoice(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && rowPop) closeRowChoice(true); });
+    window.addEventListener('resize', function () { closeRowChoice(); });
+    window.addEventListener('scroll', function (e) { if (rowPop && !rowPop.contains(e.target)) closeRowChoice(); }, true);
+  }
+
+
   /* ────────── Row Badges & Comment Column Update ────────── */
   var COMMENT_ICON_SVG = '<svg class="cm-outline" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg>';
   var COMMENT_ICON_FILLED_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg>';
@@ -324,6 +395,7 @@ window.getDefaultCommenter = function () {
         var label = extractRowLabel(r);
         var isRc = table.classList.contains('wp-grid'); // wp-grid tables (the Waypoint style) add their comments to the Close Commentary panel
         var count = isRc ? (window.pubRowCount ? window.pubRowCount(label) : 0) : commentsStore.filter(function (c) { return c.rowLabel === label; }).length; // plus the comments saved from the table icon into the close commentary
+        if (isRc && DISC) count += discCount(label); // RS Temp Discuss: close comments plus discussion comments and replies
 
         var commentCell = r.querySelector('.td-comment-col, .wp-cc');
         if (commentCell) {
@@ -336,6 +408,7 @@ window.getDefaultCommenter = function () {
             colBtn.addEventListener('click', function (e) {
               e.stopPropagation();
               e.preventDefault();
+              if (isRc && DISC) { openRowChoice(colBtn, r, label); return; }
               if (isRc) { window.pubAddRowDraft(label); return; }
               openModalForTarget(r, label);
             });
@@ -446,8 +519,22 @@ window.getDefaultCommenter = function () {
 
   var currentModalRow = null;
   var currentModalLabel = '';
+  var modalCard = document.getElementById('sc-comment-modal');
+  var inlineHost = null; // RS Temp Discuss: the Discussion opens inside the table's card, below the table, instead of in the modal
 
   wireMention(modalTextarea);
+
+  function discOpen() { return DISC ? !!inlineHost : !modalBackdrop.hidden; }
+  function placeInline(row) {
+    var card = row.closest ? row.closest('.wp-card') : null;
+    if (!card) { var t = row.closest('table'); card = t && t.parentNode; }
+    if (!inlineHost) { inlineHost = mkEl('div', 'sc-inline-host'); }
+    card.appendChild(inlineHost);       // last child of the card = directly below the table
+    inlineHost.appendChild(modalCard);
+    modalCard.classList.add('sc-inline');
+    modalCard.setAttribute('aria-modal', 'false');
+    modalCard.setAttribute('role', 'region');
+  }
 
   function openModalForTarget(target, label) {
     if (currentModalRow && currentModalRow.removeAttribute) currentModalRow.removeAttribute('data-sc-open');
@@ -457,6 +544,14 @@ window.getDefaultCommenter = function () {
     modalTargetLabel.textContent = currentModalLabel;
     modalTextarea.value = '';
     renderModalList();
+    if (DISC && target.closest) {
+      placeInline(target);
+      setTimeout(function () {
+        modalCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        modalTextarea.focus({ preventScroll: true });
+      }, 30);
+      return;
+    }
     modalBackdrop.hidden = false;
     setTimeout(function () { modalTextarea.focus(); }, 60);
   }
@@ -467,6 +562,14 @@ window.getDefaultCommenter = function () {
 
   function closeModal() {
     if (currentModalRow && currentModalRow.removeAttribute) currentModalRow.removeAttribute('data-sc-open');
+    if (DISC && inlineHost) {          // put the component back where the modal lives; the layer under the table goes away
+      modalCard.classList.remove('sc-inline');
+      modalCard.setAttribute('aria-modal', 'true');
+      modalCard.setAttribute('role', 'dialog');
+      modalBackdrop.appendChild(modalCard);
+      if (inlineHost.parentNode) inlineHost.parentNode.removeChild(inlineHost);
+      inlineHost = null;
+    }
     modalBackdrop.hidden = true;
     currentModalRow = null;
     currentModalLabel = '';
@@ -478,8 +581,10 @@ window.getDefaultCommenter = function () {
   modalBackdrop.addEventListener('click', function (e) {
     if (e.target === modalBackdrop) closeModal();
   });
+  var escOverlay = false; // Esc closes the row layer or the @ menu first, and only then the discussion
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') escOverlay = !!rowPop || mentionMenu.classList.contains('open'); }, true);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !modalBackdrop.hidden) closeModal();
+    if (e.key === 'Escape' && discOpen() && !escOverlay) closeModal();
   });
 
   /* ────────── Add to Commentary Drawer ────────── */
@@ -625,7 +730,24 @@ window.getDefaultCommenter = function () {
       });
       acts.appendChild(replyBtn);
 
-      /* "Add to commentary" removed for row commentary items */
+      // RS Temp Discuss: put the whole thread (comment + replies) into the Close Commentary list, or refresh it there after new replies
+      if (DISC) {
+        var inClose = discAdded(c), locked = window.pubIsLocked && window.pubIsLocked();
+        var addBtn = mkEl('button', 'sc-link', inClose ? '\u2713 Update in close' : '+ Add to close');
+        addBtn.type = 'button';
+        addBtn.disabled = !!locked;
+        addBtn.title = locked ? 'The close commentary is approved and locked' : inClose ? 'Refresh this thread in the Close Commentary list' : 'Add this thread to the Close Commentary list';
+        addBtn.addEventListener('click', function () {
+          var entry = window.pubAddThread(c.closeEntry, c.rowLabel, discText(c));
+          if (!entry) return;
+          c.closeEntry = entry;
+          c.closedReplies = c.replies.length;
+          c.added = true;
+          renderModalList();
+          updateRowBadges();
+        });
+        acts.appendChild(addBtn);
+      }
 
       // Resolve / Reopen controls
       if (c.resolved) {
@@ -696,6 +818,7 @@ window.getDefaultCommenter = function () {
             if (rIdx !== -1) {
               c.replies.splice(rIdx, 1);
               renderModalList();
+              updateRowBadges();
             }
           });
           rActsRow.appendChild(rDelBtn);
@@ -740,6 +863,7 @@ window.getDefaultCommenter = function () {
           c.replyPrefill = '';
           c.added = false;
           renderModalList();
+          updateRowBadges();
         });
 
         rActs.appendChild(rCancel);
@@ -1328,6 +1452,19 @@ window.getDefaultCommenter = function () {
       pubPlace(entry, '', pubPlain(text));
       setPub(true);
       pubReveal(entry, true);
+    };
+
+    // RS Temp Discuss: a discussion thread (comment + replies) added to the close. Returns the list entry (an existing one is updated in place), or null when locked.
+    window.pubHasEntry = function (entry) { return pubSeq.indexOf(entry) !== -1; };
+    window.pubAddThread = function (entry, label, text) {
+      if (pubApproved) return null;
+      pubShowList();
+      setPub(true);
+      if (entry && pubSeq.indexOf(entry) !== -1) { entry.text = text; entry.edited = true; }
+      else { entry = { note: true, src: 'user', draft: false, rowLabel: label, text: text, editing: false }; pubPlace(entry, label, text); }
+      renderPub();
+      pubReveal(entry, true);
+      return entry;
     };
 
     // The comment icon on a table row: opens a draft comment for that row in the Close Commentary list.
