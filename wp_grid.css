@@ -53,6 +53,8 @@
 /* row hierarchy */
 .wp-lab { display: flex; align-items: flex-start; line-height: 1.35; }
 .wp-sp { display: inline-block; width: 16px; margin-right: 6px; flex: none; }
+.wp-lt { display: block; min-width: 0; }
+.wp-sub { display: block; font-weight: var(--fw-regular); font-size: var(--fs-12); color: var(--text-tertiary); white-space: normal; }
 .wp-xt { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; margin-right: 6px; padding: 0; flex: none; background: var(--surface); border: 1px solid var(--link); border-radius: 2px; color: var(--link); font-family: var(--font-family); font-size: var(--fs-12); font-weight: var(--fw-bold); line-height: 1; cursor: pointer; }
 .wp-xt:hover { background: var(--surface-info); color: var(--action-active); border-color: var(--action-active); }
 .wp-xt:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }

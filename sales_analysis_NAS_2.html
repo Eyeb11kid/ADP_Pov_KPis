@@ -81,7 +81,7 @@
     <a class="sn-item sn-sub2" href="NAS_transaction_detail_2.html">NAS Transaction Detail</a>
     <a class="sn-item sn-sub" href="expense_pl_NAS_2.html">Expense P&amp;L</a>
     <a class="sn-item sn-sub is-selected" href="sales_analysis_NAS_2.html" aria-current="page">Sales Analysis</a>
-    <a class="sn-item sn-sub" href="npi_pl_NAS_2.html">NPI P&amp;L</a>
+    <!-- <a class="sn-item sn-sub" href="npi_pl_NAS_2.html">NPI P&amp;L</a> -->
     <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
     <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
     <div class="sn-divider"></div>
@@ -126,7 +126,6 @@
           <div class="right-tabstrip" role="tablist">
             <button type="button" class="right-tab active" role="tab" aria-selected="true" data-pane="tab-sa-channel">Sales by Channel</button>
             <button type="button" class="right-tab" role="tab" aria-selected="false" data-pane="tab-sa-product">Sales by Product</button>
-            <button type="button" class="right-tab" role="tab" aria-selected="false" data-pane="tab-sa-matrix">Channel &times; Product</button>
           </div>
 
           <div class="right-tab-pane active" id="tab-sa-channel">
@@ -137,9 +136,6 @@
             <div class="wp-scroll"><table class="wp-grid" id="sa-t-product"></table></div>
           </div>
 
-          <div class="right-tab-pane" id="tab-sa-matrix">
-            <div class="wp-scroll"><table class="wp-grid" id="sa-t-matrix"></table></div>
-          </div>
 
         </div>
 
@@ -159,7 +155,7 @@
 
 <script src="revenue_analysis_2.js"></script>
 <script>
-// SALES ANALYSIS: three views of the same sales numbers (channel, product, channel x product).
+// SALES ANALYSIS: two views of the same sales numbers (channel, product).
 // Month values are held in tenths of $K so the product split adds up exactly to each channel line. QTD, YTD, ROY, FY, forecast and
 // prior-year figures are illustrative: they are derived from the month figures per channel x product cell and then summed, so every
 // total still equals the sum of its rows. The period columns and the Month / QTD / YTD / ROY / FY / All selector match the RS dashboard.
@@ -176,8 +172,6 @@
 
   var selChannel = document.getElementById('sa-channel');
   var note = document.getElementById('sa-filt-note');
-  var period = '1'; // Month; kept in step with the title-row selector (rs_table_tools.js) through the wp:period event
-  var PKEY = { '1': 'm', '2': 'q', '3': 'y', '4': 'roy', '5': 'fy' };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -358,36 +352,18 @@
     });
   }
 
-  /* ---------- tab 3: Channel x Product (period chosen with the title-row selector) ---------- */
-  function renderMatrix(rows, cols) {
-    var key = PKEY[period] || 'm';
-    var h = '<tr><th>Channel</th><th class="wp-cc" title="Row commentary">' + CC_ICON + '</th>';
-    cols.forEach(function (c) { h += '<th>' + PR[c] + '</th>'; });
-    var tb = head(document.getElementById('sa-t-matrix'), h + '<th>Total</th></tr>');
-    function addRow(label, rs, cls) {
-      var tr = row('xr ' + cls + ' xl0', '', '', label + ' (channel x product)');
-      tr.appendChild(labelCell(label, false)); tr.appendChild(cc());
-      cols.concat([-1]).forEach(function (c) {
-        tr.appendChild(td(amt(agg(rs, c < 0 ? cols : [c])[key].a)));
-      });
-      tb.appendChild(tr);
-    }
-    rows.forEach(function (r) { addRow(CH[r].n, [r], 'xk-child'); });
-    addRow('Total sales', rows, 'xk-sect sa-total');
-  }
-
   function reapplyPeriod() { // rebuilt tables lose the selector's hidden-column state: click the active period again
     var b = document.querySelector('#rsPeriod button[aria-pressed="true"]');
     if (b) b.click();
   }
   function render() {
     var rows = chIdx(), cols = prodIdx();
-    var tabs = ['sa-t-channel', 'sa-t-product', 'sa-t-matrix'];
+    var tabs = ['sa-t-channel', 'sa-t-product'];
     if (!cols.length) {
       tabs.forEach(function (id) { var t = document.getElementById(id); t.textContent = ''; });
       return;
     }
-    renderChannel(rows, cols); renderProduct(rows, cols); renderMatrix(rows, cols);
+    renderChannel(rows, cols); renderProduct(rows, cols);
     var bits = [];
     if (cols.length < PR.length) bits.push(cols.length + ' of ' + PR.length + ' products');
     if (rows.length < CH.length) bits.push(CH[rows[0]].n);
@@ -400,14 +376,6 @@
   selChannel.appendChild(el('option', '', 'All channels')).value = '';
   CH.forEach(function (c, i) { var o = el('option', '', c.n); o.value = String(i); selChannel.appendChild(o); });
   selChannel.addEventListener('change', render);
-
-  // the title-row period selector (rs_table_tools.js) hides the other period columns; the matrix follows the chosen period
-  document.addEventListener('wp:period', function (e) {
-    if (e.detail === period) return;
-    period = e.detail;
-    var cols = prodIdx();
-    if (cols.length) { renderMatrix(chIdx(), cols); if (window.rsUpdateBadges) window.rsUpdateBadges(); }
-  });
 
   // header Product filter changes re-cut every tab
   document.addEventListener('polaris:contextchange', render);

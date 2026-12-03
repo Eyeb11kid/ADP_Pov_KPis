@@ -72,6 +72,13 @@
     setTimeout(function () { el.classList.remove('flash'); }, 1200);
   }
 
+  /* Deep link from the dashboard Retention % card: page.html#retention opens the retention tab (tab-rev-rst) */
+  if (location.hash === '#retention' && document.getElementById('tab-rev-rst')) {
+    showPane('tab-rev-rst');
+    var rstCard = document.getElementById('tab-rev-rst').closest('.wp-card');
+    if (rstCard) rstCard.scrollIntoView({ block: 'start' });
+  }
+
   document.addEventListener('click', function (e) {
     var tab = e.target.closest('.right-tab[data-pane], #mainTabStrip .epm-tab[data-pane]');
     if (tab) { showPane(tab.getAttribute('data-pane')); return; }
