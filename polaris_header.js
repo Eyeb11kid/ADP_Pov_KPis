@@ -29,7 +29,7 @@
     { code: 'P03', label: 'BU Dashboard',      area: 'bu',     file: { RS: 'Rs_Dashboord_3_v3.html', NAS: 'nas_dashboard_2.html' }, product: true, func: false, toggle: true,  views: null },
     { code: 'P04', label: 'Revenue Analysis',  area: 'bu',     file: { RS: 'revenue_analysis_RS_2.html', NAS: 'revenue_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null },
     { code: 'P05', label: 'Expense P&L',       area: 'bu',     file: { RS: 'expense_pl_RS_2.html', NAS: 'expense_pl_NAS_2.html' }, product: true, func: true, toggle: true, views: null },
-    { code: 'P06', label: 'NPI P&L',           area: 'bu',     file: { NAS: 'NAS_npi_2.html' },        product: true, func: false, toggle: true,  views: null, hidden: true },
+    { code: 'P06', label: 'NPI P&L',           area: 'bu',     file: { NAS: 'npi_pl_NAS_2.html' },        product: true, func: false, toggle: true,  views: null },
     { code: 'P07', label: 'Transaction Detail', area: 'detail', file: { RS: 'rs_transaction_detail_2.html', NAS: 'NAS_transaction_detail_2.html' }, product: true, func: false, toggle: false, views: null },
     { code: 'P09', label: 'Sales Analysis', area: 'bu', file: { RS: 'sales_analysis_RS_2.html', NAS: 'sales_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null }
   ];
