@@ -24,8 +24,7 @@
   /* ============================================================ reference data (prototype) */
   var PAGES = [
     { code: 'P01', label: 'CFO Dashboard',     area: 'corp',   file: { ALL: 'index.html' }, cfoOnly: true, product: false, func: false, toggle: true,  views: ['month', 'ytd', 'fy'] },
-    // SEC P&L link hidden for now (uncomment to restore):
-    // { code: 'P02', label: 'SEC P&L',           area: 'corp',   file: { ALL: 'sec_report.html' },       cfoOnly: true, product: false, func: false, toggle: false, views: null },
+    { code: 'P02', label: 'SEC P&L',           area: 'corp',   file: { ALL: 'sec_pl_2.html' },       cfoOnly: true, product: false, func: false, toggle: false, views: null },
     { code: 'P03', label: 'BU Dashboard',      area: 'bu',     file: { RS: 'Rs_Dashboord_3_v3.html', NAS: 'nas_dashboard_2.html' }, product: true, func: false, toggle: true,  views: null },
     { code: 'P04', label: 'Revenue Analysis',  area: 'bu',     file: { RS: 'revenue_analysis_RS_2.html', NAS: 'revenue_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null },
     { code: 'P05', label: 'Expense P&L',       area: 'bu',     file: { RS: 'expense_pl_RS_2.html', NAS: 'expense_pl_NAS_2.html' }, product: true, func: true, toggle: true, views: null },
@@ -650,7 +649,7 @@
   var KNOWN_FILES = (function () { var s = []; PAGES.forEach(function (p) { for (var k in p.file) s.push(p.file[k]); }); return s; })();
   function crumbLabel(p) { return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Corporate CFO Dashboard' : p.label; }
   // Hierarchy: Corporate CFO (P01) > BU Dashboard (P03) > Revenue / Expense / NPI (P04–P06) > Transaction Detail (P07, under Revenue Analysis)
-  var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P06: 'P03', P07: 'P04', P09: 'P03' };
+  var PARENT = { P02: 'P01', P03: 'P01', P04: 'P03', P05: 'P03', P06: 'P03', P07: 'P04', P09: 'P03' };
   function pageByCode(c) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].code === c) return PAGES[i]; return null; }
   function crumbFor(p) { return { code: p.code, label: crumbLabel(p), file: pageFile(p, CUR_BU), snap: snapshot() }; }
   function defaultChain(p) {
