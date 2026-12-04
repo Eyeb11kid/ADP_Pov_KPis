@@ -51,6 +51,17 @@ body.pub-open .shell, body.pub-open .site-footer { margin-right: 450px; }
 .pub-assist .ask-input:focus, .pub-assist #ai-free-submit:focus-visible, .pub-assist .btn-sm:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 body.pub-open .drawer-fab { display: none; }
 .pub-panel[hidden] { display: none; }
+/* Optional close: floating AI button (bottom right) that brings the panel back; the panel slides in / out from the right */
+.pub-fab { position: fixed; right: 24px; bottom: 24px; z-index: 1200; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: var(--action); color: var(--text-inverse); cursor: pointer; box-shadow: var(--elevation-8); }
+.pub-fab[hidden] { display: none; }
+.pub-fab:hover { background: var(--link); }
+.pub-fab:active { background: var(--action-active); }
+.pub-fab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+@keyframes pub-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes pub-slide-out { from { transform: translateX(0); } to { transform: translateX(100%); } }
+.pub-panel.pub-in { animation: pub-slide-in .28s cubic-bezier(.4,0,.2,1); }
+.pub-panel.pub-out { animation: pub-slide-out .28s cubic-bezier(.4,0,.2,1) forwards; }
+@media (prefers-reduced-motion: reduce) { .pub-panel.pub-in, .pub-panel.pub-out { animation: none; } }
 .pub-hdr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 2; background: var(--surface); }
 .pub-title { font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-bold); color: var(--text-primary); }
 .pub-title-wrap { flex: 1; min-width: 0; display: inline-flex; align-items: center; gap: 4px; }
@@ -953,3 +964,12 @@ body.pub-open .kpi-sec-v { white-space: normal; }
 .sc-modal-card.sc-inline .sc-cmt-text { min-height: 72px; }
 .sc-modal-card.sc-inline .sc-modal-footer { padding: 16px; }
 .sc-modal-card.sc-inline .sc-cmt-list { max-height: 360px; overflow-y: auto; }
+
+/* RS dashboard Discussion (window.RS_PANEL_DISCUSS_DIRECT): data picker, rich-text edit form, style bar spacing */
+.sc-disc-pick { max-width: 100%; height: 32px; margin-left: 4px; padding: 0 8px; font: inherit; font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-medium); color: var(--text-primary); background: var(--surface); border: 2px solid var(--text-quaternary); border-radius: 8px; vertical-align: middle; }
+.sc-disc-pick:focus { outline: none; box-shadow: var(--focus-ring); }
+.sc-edit-form { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+.sc-modal-composer .pub-fmt-bar, .sc-reply-form .pub-fmt-bar, .sc-edit-form .pub-fmt-bar { margin-bottom: 0; }
+.sc-cmt-text.rc-rich { overflow-y: auto; max-height: 240px; white-space: pre-wrap; overflow-wrap: anywhere; resize: none; }
+.headline-kpi-bar > .sc-inline-host { margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; }
+.charts-row + .sc-inline-host { margin-top: 20px; border: 1px solid var(--border); border-radius: 8px; }

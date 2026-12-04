@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEC P&amp;L — Corporate CFO — ADP Project Polaris</title>
+<link rel="stylesheet" href="figma_tokens.css">
+<link rel="stylesheet" href="revenue_analysis_2.css">
+<link rel="stylesheet" href="polaris_header.css">
+<link rel="stylesheet" href="app_header.css">
+
+<link rel="stylesheet" href="variance.css">
+<link rel="stylesheet" href="waypoint_theme.css">
+<link rel="stylesheet" href="wp_grid.css">
+<style>
+  /* SEC P&L panel in the Waypoint card style */
+  .epm-layout-grid .wp-card { margin-top: 0; }
+  .wp-card .right-tabstrip { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .wp-card .right-tab { font-family: var(--font-family); font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-tertiary); padding: 8px 16px; text-transform: none; letter-spacing: 0; }
+  .wp-card .right-tab:hover { color: var(--text-primary); background: var(--surface-alt); }
+  .wp-card .right-tab.active { color: var(--text-primary); border-bottom-color: var(--link); background: var(--surface); font-weight: var(--fw-medium); }
+  .wp-card .right-tab:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  .wp-grid th.txt, .wp-grid td.txt { text-align: left; white-space: normal; min-width: 140px; }
+  .wp-grid .wp-lt { white-space: normal; max-width: 420px; }
+  .wp-grid .wp-ld { display: block; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-tertiary); }
+  /* drill-through rows keep their link behaviour */
+  .wp-grid a.line-link { color: inherit; text-decoration: none; cursor: pointer; }
+  .wp-grid a.line-link::after { content: "\203A"; color: var(--blue); font-size: 1.2em; font-weight: 700; margin-left: 6px; line-height: 1; vertical-align: -1px; }
+  .wp-grid tr.row-link { cursor: pointer; }
+  .wp-grid a.line-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 2px; }
+</style>
+<link rel="stylesheet" href="side_nav.css">
+<script src="side_nav.js"></script>
+<link rel="stylesheet" href="rs_filter_select.css">
+<link rel="stylesheet" href="rs_close_panel.css">
+</head>
+<body data-pf-page="P02">
+
+<!-- Top Chrome -->
+<header class="chrome">
+  <div class="chrome-l">
+    <!-- ADP logo hidden for now; remove the comment markers to restore: <img class="chrome-logo" src="images/ADP-logo.png" alt="ADP"> -->
+    <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
+    <nav class="chrome-tabs" aria-label="Dashboards">
+      <a class="chrome-tab" href="index.html" aria-current="page">Executive</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html">RS</a>
+      <a class="chrome-tab" href="nas_dashboard_2.html">NAS</a>
+    </nav>
+  </div>
+  <div class="chrome-r">
+    <span>Cycle: <b>September Close (FY27 Q1)</b></span>
+    <span class="chrome-user">FP&amp;A Lead</span>
+    <div class="avatar" title="FP&amp;A Lead">JL</div>
+  </div>
+</header>
+<div class="app-subbar" id="appSubbar" role="region" aria-label="Period selection">
+  <div class="subbar-l" id="subbarL"></div>
+  <div class="subbar-r" id="subbarR">
+    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
+      Fiscal Period
+      </button>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar side-nav" aria-label="Navigation">
+    <div class="sn-title">Close Review &middot; September</div>
+    <div class="sn-divider"></div>
+    <div class="sn-section">Corporate</div>
+    <a class="sn-item sn-bu" href="index.html">CFO Dashboard</a>
+    <a class="sn-item sn-sub is-selected" href="sec_pl_2.html" aria-current="page">SEC P&amp;L</a>
+    <div class="sn-divider"></div>
+    <div class="sn-section">BU Close Review</div>
+    <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
+    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
+    <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
+    <div class="sn-divider"></div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main">
+
+    <!-- Title Bar -->
+    <div class="titlebar">
+      <nav class="breadcrumb pf-bc" id="pf-breadcrumb"></nav>
+      <div class="title-row">
+        <div>
+          <div class="page-title">
+            <span>SEC P&amp;L</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
+    <div class="ctx" id="pf-context"></div>
+
+    <div id="cockpit-container">
+      <div class="epm-layout-grid single">
+
+          <div class="wp-card" id="sec-pl-box">
+            <div class="wp-card-hdr">
+              <span class="wp-card-title">SEC P&amp;L ($M)</span>
+              <span class="wp-card-sub">September Close &middot; Q1 and fiscal year to date</span>
+            </div>
+            <div class="right-tabstrip" role="tablist">
+              <button type="button" class="right-tab active" role="tab" aria-selected="true" data-pane="tab-sec-earn">Consolidated statement of earnings</button>
+              <button type="button" class="right-tab" role="tab" aria-selected="false" data-pane="tab-sec-seg">Segment results</button>
+            </div>
+          <div class="right-tab-pane active" id="tab-sec-earn">
+            <div class="wp-scroll">
+              <table class="wp-grid" id="sec-earn-table">
+                <thead>
+                  <tr><th>Line</th><th class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th><th>Q1 Act</th><th>Q1 PY</th><th>Growth %</th><th>YTD Act</th><th>YTD PY</th><th>Growth %</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="xr xk-child xl1" data-id="e1" data-parent=""><td><span class="wp-lab" title="Revenues, excluding interest on funds held for clients"><span class="wp-sp"></span>Revenues, excluding interest on funds held for clients</span></td><td class="wp-cc"></td><td>4,982</td><td>4,748</td><td class="fav">+4.9%</td><td>14,820</td><td>14,110</td><td class="fav">+5.0%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e2" data-parent=""><td><span class="wp-lab" title="Interest on funds held for clients"><span class="wp-sp"></span>Interest on funds held for clients</span></td><td class="wp-cc"></td><td>260</td><td>240</td><td class="fav">+8.3%</td><td>780</td><td>715</td><td class="fav">+9.1%</td></tr>
+                  <tr class="xr xk-total xl0" data-id="e3" data-parent=""><td><span class="wp-lab" title="Total revenues"><span class="wp-sp"></span>Total revenues</span></td><td class="wp-cc"></td><td>5,242</td><td>4,988</td><td class="fav">+5.1%</td><td>15,600</td><td>14,825</td><td class="fav">+5.2%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e4" data-parent=""><td><span class="wp-lab" title="Operating expenses"><span class="wp-sp"></span>Operating expenses</span></td><td class="wp-cc"></td><td>2,060</td><td>1,960</td><td>+5.1%</td><td>6,150</td><td>5,830</td><td>+5.5%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e5" data-parent=""><td><span class="wp-lab" title="Systems development and programming costs"><span class="wp-sp"></span>Systems development and programming costs</span></td><td class="wp-cc"></td><td>290</td><td>270</td><td>+7.4%</td><td>870</td><td>810</td><td>+7.4%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e6" data-parent=""><td><span class="wp-lab" title="Depreciation and amortization"><span class="wp-sp"></span>Depreciation and amortization</span></td><td class="wp-cc"></td><td>120</td><td>112</td><td>+7.1%</td><td>360</td><td>336</td><td>+7.1%</td></tr>
+                  <tr class="xr xk-total xl0" data-id="e7" data-parent=""><td><span class="wp-lab" title="Total costs of revenues"><span class="wp-sp"></span>Total costs of revenues</span></td><td class="wp-cc"></td><td>2,470</td><td>2,342</td><td>+5.5%</td><td>7,380</td><td>6,976</td><td>+5.8%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e8" data-parent=""><td><span class="wp-lab" title="Selling, general and administrative expenses"><span class="wp-sp"></span>Selling, general and administrative expenses</span></td><td class="wp-cc"></td><td>1,356</td><td>1,302</td><td>+4.1%</td><td>4,010</td><td>3,860</td><td>+3.9%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e9" data-parent=""><td><span class="wp-lab" title="Interest expense"><span class="wp-sp"></span>Interest expense</span></td><td class="wp-cc"></td><td>18</td><td>16</td><td>+12.5%</td><td>54</td><td>47</td><td>+14.9%</td></tr>
+                  <tr class="xr xk-total xl0" data-id="e10" data-parent=""><td><span class="wp-lab" title="Total expenses"><span class="wp-sp"></span>Total expenses</span></td><td class="wp-cc"></td><td>3,844</td><td>3,660</td><td>+5.0%</td><td>11,444</td><td>10,883</td><td>+5.2%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e11" data-parent=""><td><span class="wp-lab" title="Other (income) / expense, net"><span class="wp-sp"></span>Other (income) / expense, net</span></td><td class="wp-cc"></td><td>(12)</td><td>(10)</td><td>n/m</td><td>(30)</td><td>(24)</td><td>n/m</td></tr>
+                  <tr class="xr xk-total xl0" data-id="e12" data-parent=""><td><span class="wp-lab" title="Earnings before income taxes"><span class="wp-sp"></span>Earnings before income taxes</span></td><td class="wp-cc"></td><td>1,410</td><td>1,338</td><td class="fav">+5.4%</td><td>4,186</td><td>3,966</td><td class="fav">+5.5%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e13" data-parent=""><td><span class="wp-lab" title="Provision for income taxes"><span class="wp-sp"></span>Provision for income taxes</span></td><td class="wp-cc"></td><td>338</td><td>318</td><td>+6.3%</td><td>1,005</td><td>944</td><td>+6.5%</td></tr>
+                  <tr class="xr xk-total xl0" data-id="e14" data-parent=""><td><span class="wp-lab" title="Net earnings"><span class="wp-sp"></span>Net earnings</span></td><td class="wp-cc"></td><td>1,072</td><td>1,020</td><td class="fav">+5.1%</td><td>3,181</td><td>3,022</td><td class="fav">+5.3%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="e15" data-parent=""><td><span class="wp-lab" title="Basic and diluted earnings per share"><span class="wp-sp"></span>Basic and diluted earnings per share</span></td><td class="wp-cc"></td><td>$2.58</td><td>$2.44</td><td class="fav">+5.7%</td><td>$7.66</td><td>$7.23</td><td class="fav">+5.9%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="right-tab-pane" id="tab-sec-seg">
+            <div class="wp-scroll">
+              <table class="wp-grid" id="sec-seg-table">
+                <thead>
+                  <tr><th>Line</th><th class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th><th>Q1 Act</th><th>Q1 PY</th><th>Growth %</th><th>YTD Act</th><th>YTD PY</th><th>Growth %</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="xr xk-sect xl0" data-id="s0" data-parent=""><td><span class="wp-lab" title="Revenues">Revenues</span></td><td class="wp-cc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr class="xr xk-child xl1" data-id="s1" data-parent=""><td><span class="wp-lab" title="Employer Services"><span class="wp-sp"></span>Employer Services</span></td><td class="wp-cc"></td><td>3,480</td><td>3,300</td><td class="fav">+5.5%</td><td>10,420</td><td>9,880</td><td class="fav">+5.5%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="s2" data-parent=""><td><span class="wp-lab" title="PEO Services"><span class="wp-sp"></span>PEO Services</span></td><td class="wp-cc"></td><td>1,502</td><td>1,414</td><td class="fav">+6.2%</td><td>4,490</td><td>4,235</td><td class="fav">+6.0%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="s3" data-parent=""><td><span class="wp-lab" title="Other"><span class="wp-sp"></span>Other</span></td><td class="wp-cc"></td><td>260</td><td>274</td><td class="unf">(5.1%)</td><td>690</td><td>710</td><td class="unf">(2.8%)</td></tr>
+                  <tr class="xr xk-total xl0" data-id="s4" data-parent=""><td><span class="wp-lab" title="Total revenues"><span class="wp-sp"></span>Total revenues</span></td><td class="wp-cc"></td><td>5,242</td><td>4,988</td><td class="fav">+5.1%</td><td>15,600</td><td>14,825</td><td class="fav">+5.2%</td></tr>
+                  <tr class="xr xk-sect xl0" data-id="s5" data-parent=""><td><span class="wp-lab" title="Earnings before income taxes">Earnings before income taxes</span></td><td class="wp-cc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr class="xr xk-child xl1" data-id="s6" data-parent=""><td><span class="wp-lab" title="Employer Services"><span class="wp-sp"></span>Employer Services</span></td><td class="wp-cc"></td><td>1,205</td><td>1,125</td><td class="fav">+7.1%</td><td>3,610</td><td>3,395</td><td class="fav">+6.3%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="s7" data-parent=""><td><span class="wp-lab" title="PEO Services"><span class="wp-sp"></span>PEO Services</span></td><td class="wp-cc"></td><td>232</td><td>217</td><td class="fav">+6.9%</td><td>690</td><td>645</td><td class="fav">+7.0%</td></tr>
+                  <tr class="xr xk-total xl0" data-id="s8" data-parent=""><td><span class="wp-lab" title="Total segment earnings before income taxes"><span class="wp-sp"></span>Total segment earnings before income taxes</span></td><td class="wp-cc"></td><td>1,437</td><td>1,342</td><td class="fav">+7.1%</td><td>4,300</td><td>4,040</td><td class="fav">+6.4%</td></tr>
+                  <tr class="xr xk-child xl1" data-id="s9" data-parent=""><td><span class="wp-lab" title="Other (reconciling items)"><span class="wp-sp"></span>Other (reconciling items)</span></td><td class="wp-cc"></td><td>(27)</td><td>(4)</td><td>n/m</td><td>(114)</td><td>(74)</td><td>n/m</td></tr>
+                  <tr class="xr xk-total xl0" data-id="s10" data-parent=""><td><span class="wp-lab" title="Total consolidated earnings before income taxes"><span class="wp-sp"></span>Total consolidated earnings before income taxes</span></td><td class="wp-cc"></td><td>1,410</td><td>1,338</td><td class="fav">+5.4%</td><td>4,186</td><td>3,966</td><td class="fav">+5.5%</td></tr>
+                  <tr class="xr xk-sect xl0" data-id="s11" data-parent=""><td><span class="wp-lab" title="Segment margin">Segment margin</span></td><td class="wp-cc"></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+                  <tr class="xr xk-child xl1" data-id="s12" data-parent=""><td><span class="wp-lab" title="Employer Services margin %"><span class="wp-sp"></span>Employer Services margin %</span></td><td class="wp-cc"></td><td>34.6%</td><td>34.1%</td><td class="fav">+50 bps</td><td>34.6%</td><td>34.4%</td><td class="fav">+30 bps</td></tr>
+                  <tr class="xr xk-child xl1" data-id="s13" data-parent=""><td><span class="wp-lab" title="PEO Services margin %"><span class="wp-sp"></span>PEO Services margin %</span></td><td class="wp-cc"></td><td>15.4%</td><td>15.3%</td><td class="fav">+10 bps</td><td>15.4%</td><td>15.2%</td><td class="fav">+10 bps</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          </div>
+
+      </div>
+    </div>
+
+
+  </main>
+</div>
+
+<!-- Site Footer -->
+<footer class="site-footer">
+  <div><b>ADP Project Polaris</b> · SEC P&amp;L · September Close Review · Illustrative Figures for Internal Review</div>
+</footer>
+
+<!-- Tooltip Container -->
+<div class="tip" id="tip"></div>
+
+<script src="revenue_analysis_2.js"></script>
+<script>
+window.RS_TABLE_TOOLS = {
+  card: '#sec-pl-box', title: 'SEC P&L ($M)', file: 'SEC_PL_Sep2026'
+};
+</script>
+<script src="rs_table_tools.js"></script>
+<script>window.RS_PANEL_TITLE_BU = 'Consolidated';</script>
+<script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
+<script src="rs_close_panel.js"></script>
+<script src="wp_sort.js"></script>
+<script src="polaris_header.js"></script>
+</body>
+</html>

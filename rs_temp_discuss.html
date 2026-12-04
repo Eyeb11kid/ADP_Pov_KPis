@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RS Temp Discuss</title>
 <link rel="stylesheet" href="polaris_header.css">
+<link rel="stylesheet" href="app_header.css">
 <link rel="stylesheet" href="figma_tokens.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -483,10 +484,6 @@
       <a class="chrome-tab" href="Rs_Dashboord_3_v3.html">RS</a>
       <a class="chrome-tab" href="nas_dashboard_2.html">NAS</a>
     </nav>
-    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
-      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
-      Fiscal Period
-    </button>
   </div>
   <div class="chrome-r">
     <span>Cycle: <b>September Close (FY27 Q1)</b></span>
@@ -494,6 +491,15 @@
     <div class="avatar" title="FP&amp;A Lead">JL</div>
   </div>
 </header>
+<div class="app-subbar" id="appSubbar" role="region" aria-label="Period selection">
+  <div class="subbar-l" id="subbarL"></div>
+  <div class="subbar-r" id="subbarR">
+    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
+      Fiscal Period
+      </button>
+  </div>
+</div>
 
 <div class="shell">
 
@@ -508,7 +514,6 @@
     <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
     <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
     <a class="sn-item sn-sub" href="revenue_analysis_RS_2.html">Revenue Analysis</a>
-    <a class="sn-item sn-sub2" href="rs_transaction_detail_2.html">RS Transaction Detail</a>
     <a class="sn-item sn-sub" href="expense_pl_RS_2.html">Expense P&amp;L</a>
     <a class="sn-item sn-sub" href="sales_analysis_RS_2.html">Sales Analysis</a>
     <a class="sn-item sn-bu is-selected" href="rs_temp_discuss.html" aria-current="page">RS Temp Discuss</a>
@@ -529,7 +534,6 @@
           </div>
         </div>
         <!-- Period filter (moved here from the P&L table header): shows / hides the table's period columns and updates the Headline KPIs -->
-        <div class="wp-seg" id="wpPl3Period" role="group" aria-label="Show period"><button type="button" data-p="1" aria-pressed="true">Month</button><button type="button" data-p="2" aria-pressed="false">QTD</button><button type="button" data-p="3" aria-pressed="false">YTD</button><button type="button" data-p="4" aria-pressed="false">ROY</button><button type="button" data-p="5" aria-pressed="false">FY</button><button type="button" data-p="all" aria-pressed="false">All</button></div>
       </div>
     </div>
 
@@ -1654,8 +1658,8 @@
   // (All / Actual to Plan / Actual to Forecast / Plan to Forecast). Show or hide columns only. Display only.
   (function initWpPl3Views() {
     var tbl = document.getElementById('wp-pl3-table');
-    var perBox = document.getElementById('wpPl3Period'), cmpBox = document.getElementById('wpPl3Compare');
-    if (!tbl || !perBox || !cmpBox) return;
+    var cmpBox = document.getElementById('wpPl3Compare');
+    if (!tbl || !cmpBox) return;
     var rows = tbl.querySelectorAll('tbody tr');
     var heads = Array.prototype.slice.call(tbl.querySelectorAll('thead tr.wp-col-row th'));
     var bands = Array.prototype.slice.call(tbl.querySelectorAll('thead tr.wp-band-row th'));
@@ -1677,9 +1681,9 @@
       b._cols = cols.filter(function (c) { return c.g === g; }).slice(o, o + n);
       off[g] = o + n;
     });
-    var st = { p: '1', v: 'all' }; // default to Month on load
+    var st = { p: { '1': true }, v: 'all' }; // Month on load; Period comes from the header toggle (wp_periods.js)
     function shown(c) {
-      if (st.p !== 'all' && c.g !== st.p) return false;
+      if (!st.p[c.g]) return false;
       return st.v === 'all' || c.cmp === 'base' || c.cmp === st.v || (st.v === 'pf' && c.pf);
     }
     function vis(c) { return c.on && (c.core || !tbl.classList.contains('c' + c.g)); } // collapsed periods keep Actual/Fcst, Plan, Var
@@ -1708,18 +1712,11 @@
     function press(box, btn) {
       Array.prototype.forEach.call(box.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === btn ? 'true' : 'false'); });
     }
-    perBox.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-p]');
-      if (!b) return;
-      st.p = b.getAttribute('data-p');
-      press(perBox, b);
-      document.dispatchEvent(new CustomEvent('wp:period', { detail: st.p })); // Headline KPIs follow the period
-      if (st.p !== 'all') { // show the chosen period expanded
-        var gb = tbl.querySelector('th.wp-grp[data-grp="' + st.p + '"] .wp-gt');
-        if (gb && gb.getAttribute('aria-expanded') !== 'true') gb.click();
-      }
+    window.cfoSetPeriods = function (list) { // header period toggle: several periods can be on
+      st.p = {}; list.forEach(function (g) { st.p[g] = true; });
+      list.forEach(function (g) { var gb = tbl.querySelector('th.wp-grp[data-grp="' + g + '"] .wp-gt'); if (gb && gb.getAttribute('aria-expanded') !== 'true') gb.click(); });
       apply();
-    });
+    };
     cmpBox.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-v]');
       if (!b) return;
@@ -1729,62 +1726,6 @@
     });
     tbl._wpView = apply;
     apply();
-  })();
-  // Headline KPIs follow the period filter in the title bar. Month / All keep the original September figures;
-  // QTD / YTD / ROY / FY read the matching columns of the P&L SUMMARY BY TIME VIEW table (Revenue, NOI, Sales, Retention).
-  // Clients and Headcount / FTE are month-end counts with no period columns in the table, so they stay as they are.
-  (function initKpiPeriod() {
-    var tbl = document.getElementById('wp-pl3-table'), hk = document.getElementById('headline-kpis');
-    if (!tbl || !hk) return;
-    var NAMES = { '1': 'September', '2': 'QTD', '3': 'YTD', '4': 'ROY forecast', '5': 'FY forecast' };
-    var MAP = [['hkpi-rev', 'rev', 'money'], ['hkpi-noi', 'noi', 'money'], ['hkpi-sales', 'sales', 'money'], ['hkpi-ret', 'ret', 'pct']];
-    var title = document.querySelector('.hkpi-bar-title span');
-    var touched = [];
-    function set(el, html) { if (!el) return; if (el._o === undefined) { el._o = el.innerHTML; touched.push(el); } el.innerHTML = html; }
-    function restore() { touched.forEach(function (el) { el.innerHTML = el._o; }); }
-    function num(s) {
-      var t = String(s || '').replace(/[,$K%\s]|bps/g, ''), neg = /^\(|^[\u2212-]/.test(t);
-      var v = parseFloat(t.replace(/[()+\u2212-]/g, ''));
-      return isNaN(v) ? null : (neg ? -v : v);
-    }
-    function money(k) { return '$' + (k / 1000).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + 'M'; }
-    function sgn(v, s) { return (v < 0 ? '\u2212' : '+') + s; }
-    function cell(row, g, sel) { return row.querySelector('td.g' + g + sel); }
-    function cls(td) { return td && td.classList.contains('unf') ? 'unf' : 'fav'; }
-    function apply(p) {
-      var g = p === 'all' ? '1' : p;
-      restore();
-      set(title, g === '1' ? 'Headline KPIs' : 'Headline KPIs \u00B7 ' + NAMES[g]);
-      if (g === '1') return;
-      MAP.forEach(function (m) {
-        var kpi = document.getElementById(m[0]), row = tbl.querySelector('tbody tr[data-id="' + m[1] + '"]');
-        if (!kpi || !row) return;
-        var act = cell(row, g, '.gk'), plan = cell(row, g, '.gp'), vd = cell(row, g, '.gv.bs'), vp = cell(row, g, '.gv.gz'), py = cell(row, g, '.gy'), yo = cell(row, g, '.ge');
-        if (!act || !plan || !vd) return;
-        var isMoney = m[2] === 'money', a = num(act.textContent), pl = num(plan.textContent), pyv = py ? num(py.textContent) : null, vdv = num(vd.textContent);
-        var valA = isMoney ? money(a) : act.textContent.trim(), valP = isMoney ? money(pl) : plan.textContent.trim();
-        var varTxt = isMoney ? sgn(vdv, money(Math.abs(vdv))) + ' / ' + vp.textContent.trim() : vd.textContent.trim();
-        var pyPlan = null, pyPlanCls = 'fav';
-        if (pyv) {
-          var d = isMoney ? (pl / pyv - 1) * 100 : (pl - pyv) * 100;
-          pyPlanCls = d < 0 ? 'unf' : 'fav';
-          pyPlan = isMoney ? sgn(d, Math.abs(d).toFixed(1) + '%') : sgn(d, Math.abs(Math.round(d)) + ' bps');
-        }
-        set(kpi.querySelector('.kpi-val .m-pva'), valA);
-        set(kpi.querySelector('.kpi-val .m-plan'), valP);
-        set(kpi.querySelector('.kpi-var.m-pva'), '<span class="' + cls(vd) + '">' + varTxt + '</span> vs plan');
-        set(kpi.querySelector('.kpi-var.m-plan'), 'Plan \u00B7 ' + NAMES[g]);
-        Array.prototype.forEach.call(kpi.querySelectorAll('.kpi-row'), function (r) {
-          var l = r.querySelector('span'), b = r.querySelector('b');
-          if (!l || !b) return;
-          var k = l.textContent.trim();
-          if (k === 'Plan') set(b, valP);
-          else if (k === 'YoY' && yo) set(b, '<span class="' + cls(yo) + '">' + yo.textContent.trim() + '</span>');
-          else if (k === 'YoY (plan)' && pyPlan) set(b, '<span class="' + pyPlanCls + '">' + pyPlan + '</span>');
-        });
-      });
-    }
-    document.addEventListener('wp:period', function (e) { apply(e.detail); });
   })();
 
 
@@ -2113,8 +2054,10 @@
 </script>
 
 <!-- ── Row rollover, row highlighting, row commentary modal & mention tagging ── -->
-<script>window.RS_PANEL_DISCUSS = true;</script>
+<script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
 <script src="rs_close_panel.js"></script>
+<script src="wp_periods.js"></script>
+<script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
 </body>
 </html>

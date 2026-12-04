@@ -1,4 +1,4 @@
-/* Polaris global header: Global navigation (P01–P07), sticky Context bar, Fiscal period, Time view,
+/* Polaris global header: Global navigation (P01–P05, P09), sticky Context bar, Fiscal period, Time view,
    Comparison, Product / Function filters + chips, Data status, Breadcrumbs, Dashboard/Report toggle.
    Vanilla JS, no dependencies. All text is written with textContent / setAttribute (no innerHTML).
    Prototype first applied to rs_dashboard_3.html. Sample data below is a stand-in for OneData services. */
@@ -24,12 +24,9 @@
   /* ============================================================ reference data (prototype) */
   var PAGES = [
     { code: 'P01', label: 'CFO Dashboard',     area: 'corp',   file: { ALL: 'index.html' }, cfoOnly: true, product: false, func: false, toggle: true,  views: ['month', 'ytd', 'fy'] },
-    { code: 'P02', label: 'SEC P&L',           area: 'corp',   file: { ALL: 'sec_pl_2.html' },       cfoOnly: true, product: false, func: false, toggle: false, views: null },
     { code: 'P03', label: 'BU Dashboard',      area: 'bu',     file: { RS: 'Rs_Dashboord_3_v3.html', NAS: 'nas_dashboard_2.html' }, product: true, func: false, toggle: true,  views: null },
     { code: 'P04', label: 'Revenue Analysis',  area: 'bu',     file: { RS: 'revenue_analysis_RS_2.html', NAS: 'revenue_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null },
     { code: 'P05', label: 'Expense P&L',       area: 'bu',     file: { RS: 'expense_pl_RS_2.html', NAS: 'expense_pl_NAS_2.html' }, product: true, func: true, toggle: true, views: null },
-    { code: 'P06', label: 'NPI P&L',           area: 'bu',     file: { NAS: 'npi_pl_NAS_2.html' },        product: true, func: false, toggle: true,  views: null, hidden: true },
-    { code: 'P07', label: 'Transaction Detail', area: 'detail', file: { RS: 'rs_transaction_detail_2.html', NAS: 'NAS_transaction_detail_2.html' }, product: true, func: false, toggle: false, views: null },
     { code: 'P09', label: 'Sales Analysis', area: 'bu', file: { RS: 'sales_analysis_RS_2.html', NAS: 'sales_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null }
   ];
 
@@ -96,7 +93,8 @@
   var SVGNS = 'http://www.w3.org/2000/svg';
   var ICON = {
     chev: 'M6 9l6 6 6-6', x: 'M6 6l12 12M18 6L6 18', check: 'M5 12l5 5L20 7', menu: 'M4 6h16M4 12h16M4 18h16',
-    help: 'M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 4M12 17.5v.01', warn: 'M12 3l10 18H2zM12 10v5M12 18v.01', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3'
+    help: 'M9.5 9a2.5 2.5 0 115 0c0 1.5-2.5 2-2.5 4M12 17.5v.01', warn: 'M12 3l10 18H2zM12 10v5M12 18v.01', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 018 0v3',
+    pdf: 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6'
   };
   function svg(name, size, sw) {
     var s = document.createElementNS(SVGNS, 'svg'), p = document.createElementNS(SVGNS, 'path');
@@ -328,7 +326,7 @@
     var nav = $('pf-nav'); if (!nav) return;
     nav.setAttribute('aria-label', 'Polaris pages');
     var ul = h('ul', { class: 'gn-list' });
-    var groups = [['corp', 'Corporate'], ['bu', CUR_BU + ' business unit'], ['detail', 'Detail']];
+    var groups = [['corp', 'Corporate'], ['bu', CUR_BU + ' business unit']];
     var current = null;
     groups.forEach(function (g) {
       var items = PAGES.filter(function (p) { return p.area === g[0] && (!p.cfoOnly || ROLE.corp) && !p.hidden; });
@@ -413,7 +411,7 @@
     var row2Items = [ui.chips, ui.clear];
     if (!avatar) row2Items.push(help);
     // Data status ("Refreshed ...") sits in the top bar, left of the Cycle text; falls back to the filter row if there is no top bar
-    var chromeR = document.querySelector(".chrome .chrome-r");
+    var chromeR = document.getElementById('subbarL') || document.querySelector(".chrome .chrome-r");
     if (chromeR) chromeR.insertBefore(ui.ds, chromeR.firstChild); else row2Items.push(ui.ds);
     var row2 = h('div', { class: 'ctx-row ctx-row2' }, row2Items);
     if (!PAGE.func) row2.hidden = true;
@@ -569,6 +567,19 @@
     ui.banner.hidden = ver === 'final';
   }
 
+  /* ---- top-bar "Fiscal Period" button: label shows the selected period ---- */
+  function updateFyBtn() {
+    var b = document.querySelector('header.chrome .fy-btn, .app-subbar .fy-btn'); if (!b) return;
+    var lbl = b.querySelector('.fy-lbl');
+    if (!lbl) {
+      lbl = h('span', { class: 'fy-lbl' });
+      Array.prototype.slice.call(b.childNodes).forEach(function (n) { if (n.nodeType === 3) b.removeChild(n); });
+      b.appendChild(lbl);
+    }
+    lbl.textContent = 'Fiscal Period: ' + monthName(state.per).slice(0, 3) + ' ' + state.per.slice(0, 4) + ' \u00B7 ' + fyLabel(fiscalYearOf(state.per));
+    b.setAttribute('aria-label', 'Fiscal period, ' + monthName(state.per) + ' ' + state.per.slice(0, 4) + ', ' + fyLabel(fiscalYearOf(state.per)) + '. Change');
+  }
+
   /* ---- sync every control with state ---- */
   var DENIED = false;
   function updateAll() {
@@ -576,6 +587,7 @@
     var buDisabled = PBU ? ROLE.bus.length < 2 : !ROLE.corp;
     ui.bu.setAttribute('aria-disabled', buDisabled ? 'true' : 'false');
     tip(ui.bu, buDisabled ? (PBU ? 'Your access is limited to ' + CUR_BU : 'Corporate pages span all business units') : (PBU ? '' : 'Choose a business unit to open its dashboard'));
+    updateFyBtn();
     ui.per._v.textContent = monthName(state.per).slice(0, 3) + ' ' + state.per.slice(0, 4) + ' \u00B7 ' + fyLabel(fiscalYearOf(state.per));
     if (PAGE.func && ui.fnBtn) {
       var n = state.fn.length, badge = ui.fnBtn.querySelector('.pf-badge'), vSpan = ui.fnBtn.querySelector('.pf-v');
@@ -584,7 +596,7 @@
       if (vSpan) vSpan.textContent = n ? (n === 1 ? byId(BUCFG.functions, state.fn[0]).label : n + ' selected') : 'All';
       ui.fnBtn.setAttribute('aria-label', 'Function filter, ' + (n ? n + ' selected' : 'All'));
     }
-    updateChips(); updateStatus(); updateHrefs();
+    updateChips(); updateStatus(); updateHrefs(); updatePrintCtx();
     var nF = PAGE.func ? state.fn.length : 0;
     var sumEl = document.getElementById('pf-sum-t');
     if (sumEl) sumEl.textContent = (PBU ? CUR_BU : 'Corporate') + ' \u00B7 ' + monthName(state.per).slice(0, 3) + ' ' + state.per.slice(0, 4) + (nF ? ' \u00B7 ' + nF + (nF === 1 ? ' filter' : ' filters') : '');
@@ -647,9 +659,9 @@
   /* ============================================================ BREADCRUMBS */
   var trail = null, previewTrail = null;
   var KNOWN_FILES = (function () { var s = []; PAGES.forEach(function (p) { for (var k in p.file) s.push(p.file[k]); }); return s; })();
-  function crumbLabel(p) { return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Corporate CFO Dashboard' : p.label; }
-  // Hierarchy: Corporate CFO (P01) > BU Dashboard (P03) > Revenue / Expense / NPI (P04–P06) > Transaction Detail (P07, under Revenue Analysis)
-  var PARENT = { P02: 'P01', P03: 'P01', P04: 'P03', P05: 'P03', P06: 'P03', P07: 'P04', P09: 'P03' };
+  function crumbLabel(p) { return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Executive CFO Dashboard' : p.label; }
+  // Hierarchy: Corporate CFO (P01) > BU Dashboard (P03) > Revenue / Expense / Sales (P04, P05, P09)
+  var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P09: 'P03' };
   function pageByCode(c) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].code === c) return PAGES[i]; return null; }
   function crumbFor(p) { return { code: p.code, label: crumbLabel(p), file: pageFile(p, CUR_BU), snap: snapshot() }; }
   function defaultChain(p) {
@@ -676,8 +688,8 @@
     if (idx > -1) t = t.slice(0, idx);                                   // back-navigation: drop everything after this level
     else if (pending && t.length && t[t.length - 1].code === pending.from && typeof pending.label === 'string') t.push({ ctx: true, label: pending.label.slice(0, 79), code: '' });
     else t = defaultChain(PAGE);
-    // Hierarchy root: BU pages sit under the Corporate CFO Dashboard (only shown to users who can open it)
-    if (!PAGE.cfoOnly && ROLE.corp && (!t.length || t[0].code !== 'P01')) t.unshift({ code: 'P01', label: 'Corporate CFO Dashboard', file: pageFile(PAGES[0], CUR_BU), snap: snapshot() });
+    // Hierarchy root: BU pages sit under the Executive CFO Dashboard (only shown to users who can open it)
+    if (!PAGE.cfoOnly && ROLE.corp && (!t.length || t[0].code !== 'P01')) t.unshift({ code: 'P01', label: 'Executive CFO Dashboard', file: pageFile(PAGES[0], CUR_BU), snap: snapshot() });
     store(CONFIG.pendingKey, null);
     t.push(here); store(CONFIG.trailKey, t);
     return t;
@@ -739,17 +751,43 @@
       btn('Toggle latest month Working / Final', function () { DATA.simWorking = !DATA.simWorking; store(CONFIG.simKey, DATA.simWorking); updateAll(); say('Latest month marked ' + (DATA.simWorking ? 'Working' : 'Final')); }),
       btn('Preview example drill breadcrumb', function () {
         previewTrail = [
-          { code: 'P01', label: 'Corporate CFO Dashboard', file: pageFile(PAGES[0], CUR_BU), snap: snapshot() },
+          { code: 'P01', label: 'Executive CFO Dashboard', file: pageFile(PAGES[0], CUR_BU), snap: snapshot() },
           { code: 'P03', label: CUR_BU + ' Dashboard', file: pageFile(pageByCode('P03'), CUR_BU), snap: snapshot() },
           { code: 'P04', label: 'Revenue Analysis', file: pageFile(pageByCode('P04'), CUR_BU), snap: snapshot() },
-          { ctx: true, label: 'Revenue: 401K Small' },
-          { code: 'P07', label: 'Transaction Detail', file: pageFile(pageByCode('P07'), CUR_BU), snap: snapshot() }];
+          { ctx: true, label: 'Revenue: 401K Small' }];
         renderCrumbs(trail);
       }),
       btn('Reset saved context', function () { [CONFIG.storageKey, CONFIG.trailKey, CONFIG.pendingKey, CONFIG.simKey, CONFIG.roleKey].forEach(function (k) { try { sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }); location.href = location.pathname; }),
       h('p', { text: 'Sample figures on this page are static and do not recompute when filters change.' })
     ]);
     body.appendChild(h('details', { class: 'pf-proto' }, [h('summary', { text: 'Prototype review' }), body_]));
+  }
+
+  /* ============================================================ PDF this view */
+  function buildPdfBtn() {
+    var row = document.querySelector('.title-row');
+    if (!row || row.querySelector('.pf-pdf')) return;
+    var btn = h('button', { type: 'button', class: 'pf-pdf', 'aria-label': 'PDF this view', title: 'Save this view as PDF' }, [svg('pdf', 16, 1.8), h('span', { text: 'PDF' })]);
+    btn.addEventListener('click', function () {
+      var prev = document.title, t = document.querySelector('.page-title');
+      var name = ((t && t.textContent) || prev).replace(/\s+/g, ' ').trim().replace(/[\/:*?"<>|]+/g, '-');
+      document.title = name + ' - ' + new Date().toISOString().slice(0, 10);
+      var restore = function () { document.title = prev; window.removeEventListener('afterprint', restore); };
+      window.addEventListener('afterprint', restore);
+      window.print();
+    });
+    var sub = document.querySelector('.app-subbar .subbar-r');
+    if (sub) sub.appendChild(btn); else row.appendChild(btn); // second header bar when the page has one
+    // Print-only line so the PDF shows the selected context (the interactive context bar is hidden when printing)
+    var bar = row.closest('.titlebar') || row.parentNode;
+    ui.printCtx = h('div', { class: 'pf-print-ctx', 'aria-hidden': 'true' });
+    bar.appendChild(ui.printCtx);
+  }
+  function updatePrintCtx() {
+    if (!ui.printCtx) return;
+    var parts = [(PBU ? CUR_BU : 'Corporate'), 'Fiscal period: ' + monthName(state.per) + ' ' + state.per.slice(0, 4) + ' \u00B7 ' + fyLabel(fiscalYearOf(state.per))];
+    if (PAGE.func && state.fn.length) parts.push('Function: ' + state.fn.map(function (id) { return byId(BUCFG.functions, id).label; }).join(', '));
+    ui.printCtx.textContent = parts.join('  |  ');
   }
 
   /* ============================================================ init */
@@ -759,7 +797,7 @@
     body.appendChild(live); body.appendChild(tt);
     var main = document.querySelector('main');
     if (main) { if (!main.id) main.id = 'pf-main'; main.setAttribute('tabindex', '-1'); body.insertBefore(h('a', { class: 'pf-skip', href: '#' + main.id, text: 'Skip to main content' }), body.firstChild); }
-    buildNav(); buildContext();
+    buildNav(); buildContext(); buildPdfBtn(); updatePrintCtx();
     if (!ui.ctx) return;
     stuckEl = ui.ctx;
     var scroller = stuckEl.closest("main"); if (scroller) scroller.addEventListener("scroll", function () { if (activePanel && !activePanel.backdrop) closePanel(false); hideTT(); updateStuck(); }, { passive: true });

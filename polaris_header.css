@@ -253,3 +253,20 @@ body.pf-fade main { transition: opacity .15s; opacity: .6; }
   .pf-skel, .pf-loading .kpi::after, .pf-loading .epm-box::after, .ds .pf-spin { animation: none; }
   body.pf-fade main { transition: none; }
 }
+
+/* ---- PDF this view (title-row button + print layout) ---- */
+.title-row > .pf-pdf { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 8px; border: 0; border-radius: 3px; background: transparent; font: inherit; font-size: 12px; font-weight: 500; color: var(--link, #476bc3); cursor: pointer; white-space: nowrap; }
+.title-row > .pf-pdf:hover { background: var(--surface-info, #edf4ff); color: var(--action-active, #0043ce); }
+.title-row > .pf-pdf:focus-visible { outline: 2px solid var(--action, #0f62fe); outline-offset: 1px; }
+.title-row > .pf-pdf ~ .wp-seg, .title-row > .wp-seg ~ .pf-pdf { margin-left: 0; }
+.pf-print-ctx { display: none; }
+@page { size: landscape; margin: 10mm; }
+@media print {
+  html, body, .shell, .main, main { height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; display: block !important; }
+  .chrome, .app-subbar, .side-nav, .sidebar, .sn-handle, .pf-skip, .pf-proto, .pf-tt, .pf-panel, .pf-backdrop, .pf-pdf, .pub-fab, .pub-panel, .pf-sr, .wp-filter-btn, .site-footer { display: none !important; }
+  #pf-context { display: none !important; }
+  .pf-print-ctx { display: block; margin-top: 6px; font-size: 12px; font-weight: 500; color: #393533; }
+  .wp-scroll, .table-wrap, .tbl-wrap { overflow: visible !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  tr, .kpi, .wp-card { break-inside: avoid; }
+}

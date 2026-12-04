@@ -1,5 +1,5 @@
 /* Table title-row tools shared by the RS pages: "Download .xls" and the title-row period selector
-   (Month / QTD / YTD / ROY / FY / All). Matches the P&L summary table on Rs_Dashboord_3_v3.html.
+   (replaced by wp_periods.js). Matches the P&L summary table on Rs_Dashboord_3_v3.html.
    Needs rs_close_panel.css. Load at the end of <body>, after a config block:
      window.RS_TABLE_TOOLS = { card: '#rev-analysis-box', title: 'REVENUE ANALYSIS ($K)', file: 'RS_Revenue_Analysis_Sep2026' };
    The card is the box whose header (.wp-card-hdr or .epm-box-hdr) receives the links. The export covers the active table in the
@@ -12,40 +12,6 @@
   if (!card) return;
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-  /* ---------- title-row period selector (tables with period column groups) ---------- */
-  var grids = Array.prototype.slice.call(document.querySelectorAll('table.wp-grid')).filter(function (t) { return t.querySelector('th.wp-grp[data-grp]'); });
-  var titleRow = document.querySelector('.title-row');
-  if (grids.length && titleRow && !document.getElementById('rsPeriod')) {
-    var seg = document.createElement('div');
-    seg.className = 'wp-seg'; seg.id = 'rsPeriod'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show period');
-    [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['4', 'ROY'], ['5', 'FY'], ['all', 'All']].forEach(function (p) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('data-p', p[0]); b.setAttribute('aria-pressed', p[0] === '1' ? 'true' : 'false'); b.textContent = p[1];
-      seg.appendChild(b);
-    });
-    titleRow.appendChild(seg);
-    var applyPeriod = function (p) {
-      Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === p ? 'true' : 'false'); });
-      grids.forEach(function (tbl) {
-        if (p !== 'all') { // the chosen period is shown expanded
-          var gb = tbl.querySelector('th.wp-grp[data-grp="' + p + '"] .wp-gt');
-          if (gb && gb.getAttribute('aria-expanded') !== 'true') gb.click();
-        }
-        Array.prototype.forEach.call(tbl.querySelectorAll('th, td'), function (c) {
-          var g = c.getAttribute('data-grp'), m = /\bg([1-5])\b/.exec(c.className);
-          g = g || (m && m[1]);
-          if (g) c.classList.toggle('cx', p !== 'all' && g !== p);
-        });
-      });
-      document.dispatchEvent(new CustomEvent('wp:period', { detail: p }));
-    };
-    seg.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-p]');
-      if (b) applyPeriod(b.getAttribute('data-p'));
-    });
-    applyPeriod('1'); // Month on load
-  }
 
   /* ---------- title-row links ---------- */
   if (card.querySelector('#wpPl3Download')) return; // the page already builds its own Download / Expand links (NAS landing page)

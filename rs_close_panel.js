@@ -316,16 +316,46 @@ window.getDefaultCommenter = function () {
        "Discussion"    -> the row thread dialog: add a comment, tag people with @, reply, add the thread to the close
      The icon count is the saved close comments on the line plus the discussion comments and replies not yet added to the close. */
   var DISC = !!window.RS_PANEL_DISCUSS;
+  // window.RS_PANEL_DISCUSS_DIRECT (RS dashboard summary table): the comment icon opens the Discussion straight below the table (no layer), with a data picker,
+  // Bold / Italic / Underline text boxes, Edit / Delete on comments and replies, and Add to close on the thread and on each reply.
+  var DIRECT = DISC && !!window.RS_PANEL_DISCUSS_DIRECT;
+  var discRich = null; // { box, bar }: rich-text box and style bar, set up in initRowCommentary
   function discAdded(c) { return !!(c.closeEntry && window.pubHasEntry && window.pubHasEntry(c.closeEntry)); }
   function discCount(label) {
     return commentsStore.reduce(function (n, c) {
       if (c.rowLabel !== label) return n;
-      if (discAdded(c)) return n + Math.max(0, c.replies.length - (c.closedReplies || 0)); // the thread is already counted as a close comment: add only the newer replies
-      return n + 1 + c.replies.length;
+      var open = c.replies.filter(function (r, i) { // replies not yet in the close (neither with the thread nor on their own)
+        return !(r.closeEntry && window.pubHasEntry && window.pubHasEntry(r.closeEntry)) && !(discAdded(c) && i < (c.closedReplies || 0));
+      }).length;
+      return n + (discAdded(c) ? 0 : 1) + open; // an added thread is already counted as a close comment
     }, 0);
   }
   function discText(c) { // thread as one close comment: the comment, then each reply on its own line
     return c.text + c.replies.map(function (r) { return '\n\u2014 ' + r.p + ': ' + r.text; }).join('');
+  }
+  // Edit form for a comment or reply (DIRECT mode): rich-text box with the style bar, @ tagging, Save / Cancel
+  function discEditForm(obj) {
+    var wrap = mkEl('div', 'sc-edit-form');
+    var box = discRich.box('Edit text', '');
+    box.classList.add('sc-cmt-text');
+    box.value = obj.text;
+    wireMention(box);
+    wrap.appendChild(discRich.bar(box));
+    wrap.appendChild(box);
+    var acts = mkEl('div', 'sc-modal-composer-actions');
+    var cx = mkEl('button', 'btn-sm btn-ghost', 'Cancel'); cx.type = 'button';
+    cx.addEventListener('click', function () { obj.editing = false; renderModalList(); });
+    var sv = mkEl('button', 'btn-sm btn-save-reply', 'Save changes'); sv.type = 'button';
+    sv.addEventListener('click', function () {
+      var v = box.value.trim();
+      if (!v) { box.focus(); return; }
+      obj.text = v; obj.edited = true; obj.editing = false;
+      renderModalList(); updateRowBadges();
+    });
+    acts.appendChild(cx); acts.appendChild(sv);
+    wrap.appendChild(acts);
+    setTimeout(function () { if (!box.isConnected) return; box.focus(); var s = window.getSelection(), rg = document.createRange(); rg.selectNodeContents(box); rg.collapse(false); s.removeAllRanges(); s.addRange(rg); }, 40);
+    return wrap;
   }
   var rowPop = null;
   function closeRowChoice(refocus) {
@@ -408,6 +438,7 @@ window.getDefaultCommenter = function () {
             colBtn.addEventListener('click', function (e) {
               e.stopPropagation();
               e.preventDefault();
+              if (isRc && DIRECT) { if (inlineHost && currentModalRow === r) closeModal(); else openModalForTarget(r, label); return; } // the icon toggles the Discussion
               if (isRc && DISC) { openRowChoice(colBtn, r, label); return; }
               if (isRc) { window.pubAddRowDraft(label); return; }
               openModalForTarget(r, label);
@@ -436,6 +467,7 @@ window.getDefaultCommenter = function () {
       var labelText = (labelEl ? labelEl.textContent.trim() : 'KPI') + ' (KPI)';
       kpi.dataset.scLabel = labelText;
       var count = window.pubRowCount ? window.pubRowCount(labelText) : 0; // drafts saved in the close commentary
+      if (DIRECT) count += discCount(labelText); // RS dashboard: plus discussion comments and replies
 
       var btn = kpi.querySelector('.kpi-comment-btn');
       if (!btn) {
@@ -446,6 +478,7 @@ window.getDefaultCommenter = function () {
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
           e.preventDefault();
+          if (DIRECT) { if (inlineHost && currentModalRow === kpi) closeModal(); else openModalForTarget(kpi, kpi.dataset.scLabel); return; } // the icon toggles the Discussion
           window.pubAddKpiDraft(kpi);
         });
       }
@@ -472,6 +505,7 @@ window.getDefaultCommenter = function () {
       var chartTitle = (titleSpan ? titleSpan.textContent.trim() : 'Chart') + ' (Chart)';
       box.dataset.scLabel = chartTitle;
       var count = window.pubRowCount ? window.pubRowCount(chartTitle) : 0; // drafts saved in the close commentary
+      if (DIRECT) count += discCount(chartTitle); // RS dashboard: plus discussion comments and replies
 
       var btn = hdr.querySelector('.chart-comment-btn');
       if (!btn) {
@@ -482,6 +516,7 @@ window.getDefaultCommenter = function () {
         btn.addEventListener('click', function (e) {
           e.stopPropagation();
           e.preventDefault();
+          if (DIRECT) { if (inlineHost && currentModalRow === box) closeModal(); else openModalForTarget(box, box.dataset.scLabel); return; } // the icon toggles the Discussion
           window.pubAddChartDraft(box);
         });
       }
@@ -526,7 +561,8 @@ window.getDefaultCommenter = function () {
 
   function discOpen() { return DISC ? !!inlineHost : !modalBackdrop.hidden; }
   function placeInline(row) {
-    var card = row.closest ? row.closest('.wp-card') : null;
+    var card = row.closest ? (row.closest('.headline-kpi-bar') || row.closest('.wp-card')) : null; // KPI cards: below the KPI strip; tables: below the table
+    if (!card && row.closest && row.closest('.charts-row')) card = row.closest('.charts-row').parentNode; // charts: directly below the chart row
     if (!card) { var t = row.closest('table'); card = t && t.parentNode; }
     if (!inlineHost) { inlineHost = mkEl('div', 'sc-inline-host'); }
     card.appendChild(inlineHost);       // last child of the card = directly below the table
@@ -536,12 +572,46 @@ window.getDefaultCommenter = function () {
     modalCard.setAttribute('role', 'region');
   }
 
+  // DIRECT mode: "Discuss" drop-down in the header lists every line of the table, so the data being discussed can be changed
+  var discPicker = null;
+  function fillPicker(row, label) {
+    var sub = modalCard.querySelector('.sc-modal-subtitle');
+    if (!discPicker) {
+      discPicker = mkEl('select', 'sc-disc-pick');
+      discPicker.setAttribute('aria-label', 'Select the data to discuss');
+      discPicker.addEventListener('change', function () {
+        var o = discPicker.options[discPicker.selectedIndex];
+        if (currentModalRow && currentModalRow.removeAttribute) currentModalRow.removeAttribute('data-sc-open');
+        currentModalRow = o._row; o._row.setAttribute('data-sc-open', '');
+        currentModalLabel = o.value; modalTargetLabel.textContent = o.value;
+        renderModalList();
+      });
+      modalTargetLabel.style.display = 'none';
+      if (sub.firstChild && sub.firstChild.nodeType === 3) sub.firstChild.nodeValue = 'Discuss: ';
+      sub.appendChild(discPicker);
+    }
+    discPicker.innerHTML = '';
+    var seen = {}, isKpi = !row.closest('table');
+    var items = isKpi ? Array.prototype.slice.call(document.querySelectorAll(row.closest('.charts-row') ? '.charts-row .epm-box' : KPI_SEL)) : Array.prototype.slice.call((row.closest('table').tBodies[0] || { rows: [] }).rows);
+    items.forEach(function (r) {
+      var l = isKpi ? (r.dataset.scLabel || '') : (r.cells.length ? extractRowLabel(r) : '');
+      if (!l || seen[l]) return;
+      seen[l] = true;
+      var lvl = /\bxl(\d)\b/.exec(r.className), o = document.createElement('option');
+      o.value = l; o._row = r;
+      o.textContent = new Array((lvl ? +lvl[1] : 0) + 1).join('\u00A0\u00A0\u00A0') + l;
+      if (l === label) o.selected = true;
+      discPicker.appendChild(o);
+    });
+  }
+
   function openModalForTarget(target, label) {
     if (currentModalRow && currentModalRow.removeAttribute) currentModalRow.removeAttribute('data-sc-open');
     currentModalRow = target;
     if (target.setAttribute) target.setAttribute('data-sc-open', '');
     currentModalLabel = label || (target.dataset && target.dataset.scLabel ? target.dataset.scLabel : 'Item');
     modalTargetLabel.textContent = currentModalLabel;
+    if (DIRECT && target.closest && (target.closest('table') || target.closest('.headline-kpi-bar') || target.closest('.charts-row'))) fillPicker(target, currentModalLabel);
     modalTextarea.value = '';
     renderModalList();
     if (DISC && target.closest) {
@@ -690,7 +760,7 @@ window.getDefaultCommenter = function () {
         head.appendChild(resBadge);
       }
 
-      head.appendChild(mkEl('span', 'sc-ts', c.ts));
+      head.appendChild(mkEl('span', 'sc-ts', c.ts + (c.edited ? ' \u00B7 edited' : '')));
 
       var delBtn = mkEl('button', 'sc-link sc-del', 'Delete');
       delBtn.type = 'button';
@@ -709,9 +779,12 @@ window.getDefaultCommenter = function () {
       item.appendChild(head);
 
       // Body
-      var body = mkEl('div', 'sc-cmt-body');
-      renderFormattedText(body, c.text);
-      item.appendChild(body);
+      if (DIRECT && c.editing) { item.appendChild(discEditForm(c)); }
+      else {
+        var body = mkEl('div', 'sc-cmt-body');
+        renderFormattedText(body, c.text);
+        item.appendChild(body);
+      }
 
       // Resolution meta
       if (c.resolved && c.resolvedBy) {
@@ -729,6 +802,15 @@ window.getDefaultCommenter = function () {
         renderModalList();
       });
       acts.appendChild(replyBtn);
+
+      if (DIRECT) {
+        var edBtn = mkEl('button', 'sc-link', 'Edit');
+        edBtn.type = 'button';
+        edBtn.title = 'Edit this comment';
+        edBtn.setAttribute('aria-label', 'Edit comment');
+        edBtn.addEventListener('click', function () { c.editing = true; renderModalList(); });
+        acts.appendChild(edBtn);
+      }
 
       // RS Temp Discuss: put the whole thread (comment + replies) into the Close Commentary list, or refresh it there after new replies
       if (DISC) {
@@ -793,7 +875,7 @@ window.getDefaultCommenter = function () {
           var rRole = mkEl('span', 'sc-role', ' · ' + rp.role);
           rRole.style.fontSize = '10.5px';
           rMeta.appendChild(rRole);
-          rMeta.appendChild(document.createTextNode(' · ' + r.ts));
+          rMeta.appendChild(document.createTextNode(' \u00B7 ' + r.ts + (r.edited ? ' \u00B7 edited' : '')));
 
           var rBody = mkEl('div', 'sc-cmt-body');
           renderFormattedText(rBody, r.text);
@@ -808,6 +890,30 @@ window.getDefaultCommenter = function () {
             renderModalList();
           });
           rActsRow.appendChild(rReplyBtn);
+
+          if (DIRECT) {
+            var rEdBtn = mkEl('button', 'sc-link', 'Edit');
+            rEdBtn.type = 'button';
+            rEdBtn.title = 'Edit this reply';
+            rEdBtn.setAttribute('aria-label', 'Edit reply from ' + rp.name);
+            rEdBtn.addEventListener('click', function () { r.editing = true; renderModalList(); });
+            rActsRow.appendChild(rEdBtn);
+
+            // any single reply can go to the Close Commentary on its own (a reply already inside the added thread shows as included)
+            var rInThread = discAdded(c) && c.replies.indexOf(r) < (c.closedReplies || 0);
+            var rIn = !!(r.closeEntry && window.pubHasEntry && window.pubHasEntry(r.closeEntry)), rLocked = window.pubIsLocked && window.pubIsLocked();
+            var rAdd = mkEl('button', 'sc-link', rInThread ? '\u2713 In close' : rIn ? '\u2713 Update in close' : '+ Add to close');
+            rAdd.type = 'button';
+            rAdd.disabled = rInThread || !!rLocked;
+            rAdd.title = rInThread ? 'Included with the thread in the Close Commentary list' : rLocked ? 'The close commentary is approved and locked' : rIn ? 'Refresh this reply in the Close Commentary list' : 'Add this reply to the Close Commentary list';
+            rAdd.addEventListener('click', function () {
+              var en = window.pubAddThread(r.closeEntry, c.rowLabel, rp.name + ': ' + r.text);
+              if (!en) return;
+              r.closeEntry = en;
+              renderModalList(); updateRowBadges();
+            });
+            rActsRow.appendChild(rAdd);
+          }
 
           var rDelBtn = mkEl('button', 'sc-link sc-del', 'Delete');
           rDelBtn.type = 'button';
@@ -824,7 +930,7 @@ window.getDefaultCommenter = function () {
           rActsRow.appendChild(rDelBtn);
 
           rMain.appendChild(rMeta);
-          rMain.appendChild(rBody);
+          rMain.appendChild((DIRECT && r.editing) ? discEditForm(r) : rBody);
           rMain.appendChild(rActsRow);
           repEl.appendChild(rMain);
           repliesWrap.appendChild(repEl);
@@ -835,12 +941,14 @@ window.getDefaultCommenter = function () {
       // Inline Reply Form
       if (c.replying) {
         var form = mkEl('div', 'sc-reply-form');
-        var rTA = mkEl('textarea', 'sc-cmt-text sc-reply-ta');
-        rTA.placeholder = 'Add a reply. Type @ to tag a colleague.';
+        var rTA;
+        if (DIRECT && discRich) { rTA = discRich.box('Reply', 'Add a reply. Type @ to tag a colleague.'); rTA.classList.add('sc-cmt-text', 'sc-reply-ta'); }
+        else { rTA = mkEl('textarea', 'sc-cmt-text sc-reply-ta'); rTA.placeholder = 'Add a reply. Type @ to tag a colleague.'; }
         if (c.replyPrefill) {
           rTA.value = c.replyPrefill;
         }
         wireMention(rTA);
+        if (DIRECT && discRich) form.appendChild(discRich.bar(rTA));
         form.appendChild(rTA);
 
         var rActs = mkEl('div', 'sc-modal-composer-actions');
@@ -872,9 +980,11 @@ window.getDefaultCommenter = function () {
         item.appendChild(form);
 
         setTimeout(function () {
+          if (!rTA.isConnected) return;
           rTA.focus();
           if (rTA.value) {
-            rTA.setSelectionRange(rTA.value.length, rTA.value.length);
+            if (rTA.setSelectionRange) rTA.setSelectionRange(rTA.value.length, rTA.value.length);
+            else { var rs = window.getSelection(), rr = document.createRange(); rr.selectNodeContents(rTA); rr.collapse(false); rs.removeAllRanges(); rs.addRange(rr); }
           }
         }, 40);
       }
@@ -1271,6 +1381,16 @@ window.getDefaultCommenter = function () {
       return bar;
     }
 
+    if (DIRECT) {
+      discRich = { box: richBox, bar: taBar };
+      var oldTA = modalTextarea, newTA = richBox('Row commentary text', oldTA.getAttribute('placeholder'));
+      newTA.id = oldTA.id; newTA.classList.add('sc-cmt-text');
+      oldTA.parentNode.insertBefore(taBar(newTA), oldTA);
+      oldTA.parentNode.replaceChild(newTA, oldTA);
+      modalTextarea = newTA;
+      wireMention(newTA);
+    }
+
     // Featured insight (assistant banner): editable in place, and publishable as a comment in the Close Commentary list
     (function () {
       var titleEl = document.querySelector('#ai-intro .ai-banner-title'), bodyEl = document.querySelector('#ai-intro .ai-banner-body');
@@ -1405,10 +1525,36 @@ window.getDefaultCommenter = function () {
     window.addEventListener('scroll', posPub, { passive: true });
     window.addEventListener('resize', posPub);
 
-    function setPub(open) {
-      pubPanel.hidden = !open;
-      document.body.classList.toggle('pub-open', open);
-      if (open) { renderPub(); posPub(); }
+    // On by default (a page can set window.RS_PANEL_CLOSABLE = false): a close icon in the panel header folds the whole panel into one floating AI button at the bottom right;
+    // selecting that button slides the panel back in from the right.
+    var pubFab = null, pubClose = null, pubAnim = null;
+    function setPub(open, animate) {
+      if (pubAnim) { clearTimeout(pubAnim); pubAnim = null; pubPanel.classList.remove('pub-in', 'pub-out'); }
+      var motion = animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (!open && animate && motion && !pubPanel.hidden) { // slide out, then hide
+        pubPanel.classList.add('pub-out');
+        document.body.classList.remove('pub-open');
+        pubAnim = setTimeout(function () { pubPanel.hidden = true; pubPanel.classList.remove('pub-out'); pubAnim = null; }, 280);
+      } else {
+        pubPanel.hidden = !open;
+        document.body.classList.toggle('pub-open', open);
+        if (open) { renderPub(); posPub(); if (motion) { pubPanel.classList.add('pub-in'); pubAnim = setTimeout(function () { pubPanel.classList.remove('pub-in'); pubAnim = null; }, 280); } }
+      }
+      if (pubFab) pubFab.hidden = open;
+    }
+    if (window.RS_PANEL_CLOSABLE !== false) {
+      pubClose = document.createElement('button');
+      pubClose.type = 'button'; pubClose.className = 'pub-expand'; pubClose.id = 'pub-close';
+      pubClose.setAttribute('aria-label', 'Close commentary panel'); pubClose.title = 'Close';
+      pubClose.innerHTML = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
+      pubPanel.querySelector('.pub-hdr-btns').appendChild(pubClose);
+      pubFab = document.createElement('button');
+      pubFab.type = 'button'; pubFab.className = 'pub-fab'; pubFab.id = 'pub-fab'; pubFab.hidden = true;
+      pubFab.setAttribute('aria-label', 'Open close commentary and Polaris Assistant'); pubFab.title = 'Close commentary and Polaris Assistant';
+      pubFab.innerHTML = '<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z"/></svg>';
+      document.body.appendChild(pubFab);
+      pubClose.addEventListener('click', function () { setPub(false, true); pubFab.focus(); });
+      pubFab.addEventListener('click', function () { setPub(true, true); pubClose.focus(); });
     }
     window.showPubPanel = function () { if (pubPanel.classList.contains('pub-max-top')) pubToggleMax('pub-max-top'); if (pubPanel.classList.contains('pub-min-top')) pubToggleMin('pub-min-top'); setPub(true); };
     // Expand / minimise: one section fills the panel, the other collapses to its header

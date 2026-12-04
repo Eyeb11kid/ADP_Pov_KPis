@@ -1,4 +1,4 @@
-/* GL transaction ledger: sortable headers, pagination bar and row count (rs_transaction_detail_2, NAS_transaction_detail_2) */
+/* GL transaction ledger: sortable headers, pagination bar and row count (archived transaction detail pages) */
 #glTable thead th { cursor: pointer; user-select: none; position: relative; padding-right: 18px; }
 #glTable thead th:hover { background: #f2f0ed; }
 #glTable thead th:focus-visible { outline: 2px solid #476bc3; outline-offset: -2px; }

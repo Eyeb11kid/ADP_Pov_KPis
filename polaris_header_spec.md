@@ -106,7 +106,7 @@ These controls are not part of the production header.
 
 ## 10. Rollout to Dashboard Experience 2 (current state)
 
-The header is applied to all nine Experience 2 pages. Each page declares its place with `data-pf-page` and `data-pf-bu` on `<body>`.
+The header is applied to the Experience 2 pages. The SEC P&L (P02), NPI P&L (P06) and Transaction Detail (P07) pages are archived (`archive/`) and are no longer part of the nav. Each page declares its place with `data-pf-page` and `data-pf-bu` on `<body>`.
 
 | Page | Code | BU |
 |---|---|---|
@@ -115,13 +115,11 @@ The header is applied to all nine Experience 2 pages. Each page declares its pla
 | `nas_dashboard_2.html` | P03 | NAS |
 | `revenue_analysis_RS_2.html` / `revenue_analysis_NAS_2.html` | P04 | RS / NAS |
 | `expense_pl_RS_2.html` / `expense_pl_NAS_2.html` | P05 | RS / NAS |
-| `NAS_npi_2.html` | P06 | NAS |
-| `rs_transaction_detail_2.html` | P07 | RS |
 
 `sec_report.html` (P02) is not part of Experience 2 and is unchanged.
 
 **Changes on every page**
-- The "Switch Experience" link and the old page-link row are removed. The global P01–P07 nav row is no longer rendered, so page-to-page movement is the sidebar and the breadcrumb (see section 13).
+- The "Switch Experience" link and the old page-link row are removed. The global P01–P05, P09 nav row is no longer rendered, so page-to-page movement is the sidebar and the breadcrumb (see section 13).
 - The old global filter strip is replaced by the sticky context bar (BU, fiscal period, time view, compare to, view toggle, Help, Product/Function filters and chips, data status and refresh time).
 - The static breadcrumb is replaced by the hierarchy breadcrumb:
   `Corporate CFO Dashboard > BU Dashboard > Revenue Analysis / Expense P&L / NPI P&L > Transaction Detail`.

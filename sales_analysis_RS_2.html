@@ -54,10 +54,6 @@
       <a class="chrome-tab" href="Rs_Dashboord_3_v3.html" aria-current="true">RS</a>
       <a class="chrome-tab" href="nas_dashboard_2.html">NAS</a>
     </nav>
-    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
-      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
-      Fiscal Period
-    </button>
   </div>
   <div class="chrome-r">
     <span>Cycle: <b>September Close (FY27 Q1)</b></span>
@@ -65,6 +61,15 @@
     <div class="avatar" title="FP&amp;A Lead">JL</div>
   </div>
 </header>
+<div class="app-subbar" id="appSubbar" role="region" aria-label="Period selection">
+  <div class="subbar-l" id="subbarL"></div>
+  <div class="subbar-r" id="subbarR">
+    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
+      Fiscal Period
+      </button>
+  </div>
+</div>
 
 <div class="shell">
 
@@ -79,7 +84,6 @@
     <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
     <a class="sn-item sn-bu is-branch" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
     <a class="sn-item sn-sub" href="revenue_analysis_RS_2.html">Revenue Analysis</a>
-    <a class="sn-item sn-sub2" href="rs_transaction_detail_2.html">RS Transaction Detail</a>
     <a class="sn-item sn-sub" href="expense_pl_RS_2.html">Expense P&amp;L</a>
     <a class="sn-item sn-sub is-selected" href="sales_analysis_RS_2.html" aria-current="page">Sales Analysis</a>
     <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
@@ -354,9 +358,8 @@
     });
   }
 
-  function reapplyPeriod() { // rebuilt tables lose the selector's hidden-column state: click the active period again
-    var b = document.querySelector('#rsPeriod button[aria-pressed="true"]');
-    if (b) b.click();
+  function reapplyPeriod() { // rebuilt tables lose the hidden-column state: re-apply the header period toggle
+    if (window.wpApplyPeriods) window.wpApplyPeriods();
   }
   function render() {
     var rows = chIdx(), cols = prodIdx();
@@ -391,7 +394,10 @@ window.RS_TABLE_TOOLS = {
 };
 </script>
 <script src="rs_table_tools.js"></script>
+<script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
 <script src="rs_close_panel.js"></script>
+<script src="wp_periods.js"></script>
+<script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
 </body>
 </html>
