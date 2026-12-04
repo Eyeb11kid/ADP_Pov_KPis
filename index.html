@@ -90,14 +90,14 @@
   .view-btn.active { background: var(--p-navy); color: #fff; border-color: var(--p-navy); }
   .view-btn:hover:not(.active) { background: #f0f0f0; }
 
-  /* High-Visibility Headline KPI Strip (from CFO Dashboard 2) */
+  /* High-Visibility Headline KPI Strip — matches RS dashboard .headline-kpi-bar exactly */
   .headline-kpi-bar {
-    background: #fff;
-    border: 1px solid var(--line);
+    background: var(--surface);
+    border: 1px solid var(--border);
     margin: 14px 20px 0;
     padding: 12px 16px;
     border-radius: 4px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    box-shadow: 0 1px 3px var(--shadow-inner);
   }
   .hkpi-top-row {
     display: flex;
@@ -132,41 +132,101 @@
   .cfo-tg button:hover { background: #f2f0ed; }
   .cfo-tg button[aria-pressed="true"] { background: #121c4e; color: #fff; }
 
-  /* Headline 5-KPI Grid */
+  /* Headline KPI Grids */
   .kpis.kpis-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 1100px) { .kpis.kpis-5 { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 700px) { .kpis.kpis-5 { grid-template-columns: 1fr; } }
 
-  .kpis.kpis-5 > .kpi {
+  .kpis.kpis-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1400px) { .kpis.kpis-6 { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 800px) { .kpis.kpis-6 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .kpis.kpis-6 { grid-template-columns: 1fr; } }
+
+  .kpis > .kpi, .kpis > a.kpi {
     position: relative;
     background: var(--surface);
     border: 1px solid var(--surface-accent);
     border-radius: 4px;
-    padding: 14px 14px 10px;
+    padding: 14px 12px 10px;
     min-width: 0;
     transition: transform .15s, box-shadow .15s, border-color .15s;
     cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
   }
-  .kpis.kpis-5 > .kpi:hover {
+  .kpis > .kpi:hover, .kpis > a.kpi:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px var(--shadow-inner);
     border-color: var(--border-strong);
     background: var(--surface);
   }
-  .kpi-val { font-size: 32px; font-weight: var(--fw-bold); letter-spacing: var(--ls-tight); color: var(--text-primary); line-height: 1.2; margin-bottom: 2px; } /* same as the RS and NAS dashboards (waypoint_theme.css) */
-  .kpi-label { font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-primary); margin-bottom: 1px; }
+  .kpi-hdr { margin-bottom: 6px; display: flex; flex-direction: column; align-items: flex-start; }
+  .kpi-val { font-size: 28px; font-weight: var(--fw-bold); letter-spacing: var(--ls-tight); color: var(--text-primary); line-height: 1.15; margin-bottom: 2px; }
+  .kpi-label { font-size: var(--fs-13); font-weight: var(--fw-medium); color: var(--text-primary); margin-bottom: 4px; }
   .kpi-var { font-size: var(--fs-12); font-weight: var(--fw-medium); }
-  .kpi-row { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 3px; margin-top: 3px; }
+  .kpi-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 12px;
+    margin-top: 3px;
+    white-space: normal;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .kpi-badge.fav {
+    background: #e6f4ea;
+    color: #137333;
+    border: 1px solid #ceead6;
+  }
+  .kpi-badge.unf {
+    background: #fce8e6;
+    color: #c5221f;
+    border: 1px solid #fad2cf;
+  }
+  .kpi-badge.neu {
+    background: #f1f3f4;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+  }
+  .kpi-row { display: flex; align-items: center; justify-content: space-between; font-size: var(--fs-12); color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 4px; margin-top: 4px; }
   .kpi-row b { color: var(--text-primary); }
+  .kpi-sec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--fs-12);
+    color: var(--text-secondary);
+    border-top: 1px dashed var(--border);
+    padding: 4px 0 2px;
+    margin-top: 4px;
+    gap: 4px;
+  }
+  .kpi-sec-label { font-size: 11.5px; color: var(--text-secondary); white-space: nowrap; flex-shrink: 0; }
+  .kpi-sec-val { font-size: 12px; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
+  .kpi-pill {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 4px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .kpi-pill.fav { background: #e6f4ea; color: #137333; }
+  .kpi-pill.unf { background: #fce8e6; color: #c5221f; }
+  .kpi-pill.neu { background: #f1f3f4; color: #3c4043; }
   .fav { color: var(--green); font-weight: 500; }
   .unf { color: var(--red); font-weight: 500; }
 
   .kpi-link { display: block; margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--border); font-size: var(--fs-12); font-weight: var(--fw-medium); color: var(--link); text-decoration: none; }
-  .kpis.kpis-5 > a.kpi { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
-  .kpis.kpis-5 > a.kpi > .kpi-link { margin-top: auto; }
-  .kpis.kpis-5 > a.kpi > :nth-last-child(2) { margin-bottom: 6px; }
-  .kpis.kpis-5 > a.kpi:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
-  .kpis.kpis-5 > a.kpi:hover .kpi-link, .kpis.kpis-5 > a.kpi:focus-visible .kpi-link { text-decoration: underline; }
+  .kpis > a.kpi > .kpi-link { margin-top: auto; }
+  .kpis > a.kpi > :nth-last-child(2) { margin-bottom: 2px; }
+  .kpis > a.kpi:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+  .kpis > a.kpi:hover .kpi-link, .kpis > a.kpi:focus-visible .kpi-link { text-decoration: underline; }
 
   .kpis[data-cmp="pva"] .m-plan, .kpis[data-cmp="plan"] .m-pva, .kpis[data-fmt="val"] .m-both { display: none; }
   /* Blue top bar stays visible while the page scrolls; the sticky context bar docks directly beneath it (48px bar height, see app_header.css) */
@@ -471,72 +531,328 @@
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
 
-    <!-- High-Visibility Headline KPI Strip (from CFO Dashboard 2) -->
-    <div class="headline-kpi-bar">
-      <div class="hkpi-top-row">
-        <div class="hkpi-bar-title">
-          <span>Executive Close Highlights · September</span>
-          
-        </div>
-      </div>
 
-      <div class="hkpi-row-lbl" id="hkpiLbl" hidden></div>
-      <div class="kpis kpis-5" id="headline-kpis" data-cmp="pva" data-fmt="both">
-        <!-- 1. Total revenue -->
-        <a class="kpi nd" id="hkpi-rev" href="#cfl-card" data-pane="cfl-tab-bu" title="Open Revenue by Business Unit in the Management P&amp;L" data-tip="<b>Total ADP Revenue</b><br>Act: $5.24B vs Plan $5.18B (+$62M / +1.2%)<br>YoY: +5.1% (Plan +3.9%)">
-          <div class="kpi-val"><span class="m-pva">$5.24B</span><span class="m-plan">$5.18B</span></div>
-          <div class="kpi-label">Total revenue</div>
-          <div class="kpi-var m-pva"><span class="fav">+$62M<span class="m-both"> / +1.2%</span></span> vs plan</div>
-          <div class="kpi-var m-plan">Plan · September</div>
-          <div class="kpi-row m-pva"><span>Plan</span><b>$5.18B</b></div>
-          <div class="kpi-row m-pva m-both"><span>YoY</span><b><span class="fav">+5.1%</span></b></div>
-          <div class="kpi-row m-plan m-both"><span>YoY (plan)</span><b><span class="fav">+3.9%</span></b></div>
+      <!-- KPI Grid: 6 cards in a 5-column grid (wraps to 2 rows) -->
+      <div class="headline-kpi-bar" id="kpi-bar-new">
+      <div id="kpi-period-lbl" style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#726c66;margin-bottom:8px;display:none;"></div>
+      <div class="kpis kpis-5" id="headline-kpis-new">
+
+        <!-- 1. Revenue -->
+        <a class="kpi nd" id="hkpi-rev-new" href="#cfl-card" data-pane="cfl-tab-bu"
+           data-tip="<b>Total Revenue</b><br>Actual: $5.24B vs Plan $5.18B (+$62M / +1.2%)<br>YoY: +5.1%">
+          <div class="kpi-hdr">
+            <div class="kpi-val">$5.24B</div>
+            <div class="kpi-label">Total Revenue</div>
+            <span class="kpi-badge fav">+$62M vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val fav">+5.1%</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Employer Services</span>
+            <span class="kpi-sec-val"><b>$4.0B</b> <span class="kpi-pill fav">+$48M</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">PEO</span>
+            <span class="kpi-sec-val"><b>$1.2B</b> <span class="kpi-pill fav">+$14M</span></span>
+          </div>
           <span class="kpi-link">Revenue by BU &rarr;</span>
         </a>
 
-        <!-- 2. Adj. EBIT margin % -->
-        <a class="kpi nd" id="hkpi-ebit" href="#cfl-card" data-pane="cfl-tab-cfo" title="Open P&amp;L Summary in the Management P&amp;L" data-tip="<b>Adjusted EBIT Margin %</b><br>Act: 27.5% vs Plan 29.9% (-240 bps)">
-          <div class="kpi-val"><span class="m-pva">27.5%</span><span class="m-plan">29.9%</span></div>
-          <div class="kpi-label">Adj. EBIT margin %</div>
-          <div class="kpi-var m-pva"><span class="unf">−240 bps</span> vs plan</div>
-          <div class="kpi-var m-plan">Plan · September</div>
-          <div class="kpi-row m-pva"><span>Plan</span><b>29.9%</b></div>
+        <!-- 2. Expense -->
+        <a class="kpi nd" id="hkpi-exp-new" href="#cfl-card" data-pane="cfl-tab-cfo"
+           data-tip="<b>Total Expense</b><br>Actual: $3.80B vs Plan $3.72B (−$80M unfavorable)<br>YoY: +4.8%">
+          <div class="kpi-hdr">
+            <div class="kpi-val">$3.80B</div>
+            <div class="kpi-label">Total Expense</div>
+            <span class="kpi-badge unf">−$80M vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val fav">+4.8%</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Employer Services</span>
+            <span class="kpi-sec-val"><b>$2.82B</b> <span class="kpi-pill unf">−$56M</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">PEO</span>
+            <span class="kpi-sec-val"><b>$0.98B</b> <span class="kpi-pill unf">−$24M</span></span>
+          </div>
           <span class="kpi-link">P&amp;L Summary &rarr;</span>
         </a>
 
-        <!-- 3. New business bookings -->
-        <div class="kpi nd" id="hkpi-nbb" data-tip="<b>New Business Bookings</b><br>Act: $486M vs Plan $470M (+$16M / +3.4%)">
-          <div class="kpi-val"><span class="m-pva">$486M</span><span class="m-plan">$470M</span></div>
-          <div class="kpi-label">New business bookings</div>
-          <div class="kpi-var m-pva"><span class="fav">+$16M<span class="m-both"> / +3.4%</span></span> vs plan</div>
-          <div class="kpi-var m-plan">Plan · September</div>
-          <div class="kpi-row m-pva"><span>Plan</span><b>$470M</b></div>
-          <div class="kpi-row m-pva m-both"><span>YoY</span><b><span class="fav">+6.8%</span></b></div>
-          <div class="kpi-row m-plan m-both"><span>YoY (plan)</span><b><span class="fav">+3.3%</span></b></div>
+        <!-- 3. Adj EBIT Margin $ -->
+        <a class="kpi nd" id="hkpi-ebit-dlr-new" href="#cfl-card" data-pane="cfl-tab-cfo"
+           data-tip="<b>Adj EBIT Margin ($)</b><br>Actual: $1.44B vs Plan $1.46B (−$18M)<br>YoY: +4.2%">
+          <div class="kpi-hdr">
+            <div class="kpi-val">$1.44B</div>
+            <div class="kpi-label">Adj EBIT Margin $</div>
+            <span class="kpi-badge unf">−$18M vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val fav">+4.2%</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Employer Services</span>
+            <span class="kpi-sec-val"><b>$1.20B</b> <span class="kpi-pill unf">−$8M</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">PEO</span>
+            <span class="kpi-sec-val"><b>$0.24B</b> <span class="kpi-pill unf">−$10M</span></span>
+          </div>
+          <span class="kpi-link">P&amp;L Summary &rarr;</span>
+        </a>
+
+        <!-- 4. Adj EBIT Margin % -->
+        <a class="kpi nd" id="hkpi-ebit-pct-new" href="#cfl-card" data-pane="cfl-tab-cfo"
+           data-tip="<b>Adj EBIT Margin (%)</b><br>Actual: 27.5% vs Plan 29.9% (−240 bps)<br>YoY: −30 bps">
+          <div class="kpi-hdr">
+            <div class="kpi-val">27.5%</div>
+            <div class="kpi-label">Adj EBIT Margin %</div>
+            <span class="kpi-badge unf">−240 bps vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val unf">−30 bps</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Employer Services</span>
+            <span class="kpi-sec-val"><b>29.8%</b> <span class="kpi-pill unf">−190 bps</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">PEO</span>
+            <span class="kpi-sec-val"><b>19.7%</b> <span class="kpi-pill unf">−310 bps</span></span>
+          </div>
+          <span class="kpi-link">P&amp;L Summary &rarr;</span>
+        </a>
+
+        <!-- 5. New Business Bookings -->
+        <div class="kpi nd" id="hkpi-nbb-new"
+             data-tip="<b>New Business Bookings</b><br>Actual: $486M vs Plan $470M (+$16M / +3.4%)<br>YoY: +6.8%">
+          <div class="kpi-hdr">
+            <div class="kpi-val">$486M</div>
+            <div class="kpi-label">New Business Bookings</div>
+            <span class="kpi-badge fav">+$16M vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val fav">+6.8%</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Employer Services</span>
+            <span class="kpi-sec-val"><b>$372M</b> <span class="kpi-pill fav">+$12M</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">PEO</span>
+            <span class="kpi-sec-val"><b>$114M</b> <span class="kpi-pill fav">+$4M</span></span>
+          </div>
         </div>
 
-        <!-- 4. Retention -->
-        <div class="kpi nd" id="hkpi-ret" data-tip="<b>Client Revenue Retention</b><br>Act: 92.1% vs Plan 92.4% (-30 bps)">
-          <div class="kpi-val"><span class="m-pva">92.1%</span><span class="m-plan">92.4%</span></div>
-          <div class="kpi-label">Retention</div>
-          <div class="kpi-var m-pva"><span class="unf">−30 bps</span> vs plan</div>
-          <div class="kpi-var m-plan">Plan · September</div>
-          <div class="kpi-row m-pva"><span>Plan</span><b>92.4%</b></div>
-          <div class="kpi-row m-pva m-both"><span>YoY</span><b><span class="unf">−10 bps</span></b></div>
-          <div class="kpi-row m-plan m-both"><span>YoY (plan)</span><b><span class="fav">+20 bps</span></b></div>
+        <!-- 6. Retention % -->
+        <div class="kpi nd" id="hkpi-ret-new"
+             data-tip="<b>Client Revenue Retention</b><br>Actual: 92.1% vs Plan 92.4% (−30 bps)<br>YoY: −10 bps">
+          <div class="kpi-hdr">
+            <div class="kpi-val">92.1%</div>
+            <div class="kpi-label">Retention %</div>
+            <span class="kpi-badge unf">−30 bps vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val unf">−10 bps</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Employer Services</span>
+            <span class="kpi-sec-val"><b>92.4%</b> <span class="kpi-pill unf">−20 bps</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">PEO</span>
+            <span class="kpi-sec-val"><b>91.2%</b> <span class="kpi-pill unf">−50 bps</span></span>
+          </div>
         </div>
 
-        <!-- 5. Average total FTEs -->
-        <div class="kpi nd" id="hkpi-fte" data-tip="<b>Average Total FTEs</b><br>Act: 64,820 vs Plan 65,300 (480 lower / -0.7%)">
-          <div class="kpi-val"><span class="m-pva">64,820</span><span class="m-plan">65,300</span></div>
-          <div class="kpi-label">Average total FTEs</div>
-          <div class="kpi-var m-pva"><span class="neu down">480 lower<span class="m-both"> / −0.7%</span></span> than plan</div>
-          <div class="kpi-var m-plan">Plan · September</div>
-          <div class="kpi-row m-pva"><span>Plan</span><b>65,300</b></div>
-          <div class="kpi-row m-plan m-both"><span>YoY (plan)</span><b><span class="fav">+2.7%</span></b></div>
+        <!-- 7. Net New Business -->
+        <div class="kpi nd" id="hkpi-nnb-new"
+             data-tip="<b>Net New Business</b><br>Actual: $224M vs Plan $162M (+$62M)<br>YoY: +5.1%<br>Starts: $528M (+$62M vs plan)<br>Losses: $304M (+$62M vs plan)">
+          <div class="kpi-hdr">
+            <div class="kpi-val">$224M</div>
+            <div class="kpi-label">Net New Business</div>
+            <span class="kpi-badge fav">+$62M vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val fav">+5.1%</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Starts</span>
+            <span class="kpi-sec-val"><b>$528M</b> <span class="kpi-pill fav">+$62M</span></span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">Losses</span>
+            <span class="kpi-sec-val"><b>$304M</b> <span class="kpi-pill fav">+$62M</span></span>
+          </div>
         </div>
+
+        <!-- 8. Same Store Pays Per Control Growth % -->
+        <div class="kpi nd" id="hkpi-ssppc-new"
+             data-tip="<b>Same Store Pays Per Control Growth %</b><br>Actual: 1.5% vs Plan 1.8% (−30 bps)<br>YoY: −10 bps">
+          <div class="kpi-hdr">
+            <div class="kpi-val">1.5%</div>
+            <div class="kpi-label">Same Store Pays Per Control Gr %</div>
+            <span class="kpi-badge unf">−30 bps vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val unf">−10 bps</span>
+          </div>
+        </div>
+
+        <!-- 8. Average WSEs -->
+        <div class="kpi nd" id="hkpi-wse-new"
+             data-tip="<b>Average WSEs (Workplace Solution Employees)</b><br>Actual: 712K vs Plan 718K (−6K / −0.8%)<br>YoY: +2.4%">
+          <div class="kpi-hdr">
+            <div class="kpi-val">712K</div>
+            <div class="kpi-label">Average WSEs</div>
+            <span class="kpi-badge unf">−6K vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val fav">+2.4%</span>
+          </div>
+        </div>
+
+        <!-- 9. Total FTEs -->
+        <div class="kpi nd" id="hkpi-fte-new"
+             data-tip="<b>Average Total FTEs</b><br>Actual: 64,820 vs Plan 65,300 (480 lower / −0.7%)<br>YoY: −0.7%">
+          <div class="kpi-hdr">
+            <div class="kpi-val">64,820</div>
+            <div class="kpi-label">Total FTEs</div>
+            <span class="kpi-badge neu">480 lower vs plan</span>
+          </div>
+          <div class="kpi-sec-row">
+            <span class="kpi-sec-label">YoY</span>
+            <span class="kpi-sec-val unf">−0.7%</span>
+          </div>
+        </div>
+
       </div>
-    </div>
+      <div id="kpi-extra-rows"></div>
+      </div><!-- end headline-kpis-new -->
+
+<script>
+(function () {
+  var NAMES = { '1': 'Month · September', '2': 'QTD', '3': 'YTD', '4': 'ROY Forecast', '5': 'FY Forecast' };
+
+  function applyPeriod(grid, p) {
+    grid.querySelectorAll('[data-periods]').forEach(function (card) {
+      var d;
+      try { d = JSON.parse(card.getAttribute('data-periods'))[p]; } catch(e) { return; }
+      if (!d) return;
+
+      // headline value
+      var val = card.querySelector('.kpi-val');
+      if (val) val.textContent = d.val;
+
+      // badge
+      var badge = card.querySelector('.kpi-badge');
+      if (badge) {
+        badge.textContent = d.badgeTxt;
+        badge.className = 'kpi-badge ' + (d.badge || '');
+      }
+
+      // YoY row (first kpi-sec-row)
+      var rows = card.querySelectorAll('.kpi-sec-row');
+      if (rows[0]) {
+        var yoyVal = rows[0].querySelector('.kpi-sec-val');
+        if (yoyVal) {
+          yoyVal.textContent = d.yoyTxt;
+          yoyVal.className = 'kpi-sec-val ' + (d.yoy || '');
+        }
+      }
+
+      // sub1 row (Employer Services / Starts / etc.)
+      if (rows[1] && d.sub1lbl !== undefined) {
+        var s1lbl = rows[1].querySelector('.kpi-sec-label');
+        var s1val = rows[1].querySelector('.kpi-sec-val b');
+        var s1pill = rows[1].querySelector('.kpi-pill');
+        if (s1lbl) s1lbl.textContent = d.sub1lbl;
+        if (s1val) s1val.textContent = d.sub1val;
+        if (s1pill) {
+          s1pill.textContent = d.sub1pillTxt;
+          s1pill.className = 'kpi-pill ' + (d.sub1pill || '');
+        }
+      }
+
+      // sub2 row (PEO / Losses / etc.)
+      if (rows[2] && d.sub2lbl !== undefined) {
+        var s2lbl = rows[2].querySelector('.kpi-sec-label');
+        var s2val = rows[2].querySelector('.kpi-sec-val b');
+        var s2pill = rows[2].querySelector('.kpi-pill');
+        if (s2lbl) s2lbl.textContent = d.sub2lbl;
+        if (s2val) s2val.textContent = d.sub2val;
+        if (s2pill) {
+          s2pill.textContent = d.sub2pillTxt;
+          s2pill.className = 'kpi-pill ' + (d.sub2pill || '');
+        }
+      }
+    });
+  }
+
+  function makeLbl(text) {
+    var d = document.createElement('div');
+    d.className = 'hkpi-row-lbl';
+    d.style.cssText = 'font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#726c66;margin:12px 0 6px;';
+    d.textContent = text;
+    return d;
+  }
+
+  function render(list) {
+    var base = document.getElementById('headline-kpis-new');
+    var lbl  = document.getElementById('kpi-period-lbl');
+    var extra = document.getElementById('kpi-extra-rows');
+    if (!base || !extra) return;
+
+    // clear previously cloned rows
+    extra.innerHTML = '';
+
+    // apply first period to the base grid
+    applyPeriod(base, list[0]);
+
+    // show period label on the base row only when multiple are active
+    if (lbl) {
+      lbl.style.display = list.length > 1 ? '' : 'none';
+      lbl.textContent = NAMES[list[0]] || '';
+    }
+
+    // clone + update for each additional period
+    list.slice(1).forEach(function (p) {
+      var rowLbl = makeLbl(NAMES[p] || p);
+      var clone = base.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.setAttribute('aria-label', 'KPIs · ' + (NAMES[p] || p));
+      // strip ids from cloned cards to avoid duplicates
+      clone.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+      applyPeriod(clone, p);
+      extra.appendChild(rowLbl);
+      extra.appendChild(clone);
+    });
+  }
+
+  document.addEventListener('cfo:periods', function (e) { render(e.detail); });
+
+  // fire once on load in case the toggle has already initialised
+  document.addEventListener('DOMContentLoaded', function () {
+    var initialList = ['1'];
+    var btns = document.querySelectorAll('#cfoPeriods button[aria-pressed="true"]');
+    if (btns.length) {
+      initialList = Array.prototype.map.call(btns, function (b) { return b.getAttribute('data-p'); });
+    }
+    render(initialList);
+  });
+})();
+</script>
 
     <!-- Executive summary tables (sample data; $M) -->
     <!-- CFST:BEGIN table 1 (CFO SUMMARY TABLES) is commented out; delete this line and the CFST:END line to restore it
