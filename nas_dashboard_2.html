@@ -96,137 +96,6 @@
       <div class="kpis kpis-5 kpis-6" id="headline-kpis" data-cmp="pva" data-fmt="both"></div>
     </div>
 
-    <!-- Retention Trend Chart -->
-    <div style="padding: 0 20px 14px;">
-      <div class="epm-box" id="nas-retention-chart-box">
-        <div class="epm-box-hdr">
-          <span>RETENTION TREND — NAS</span>
-          <div class="tools">YoY Growth % · Quarterly &amp; Annual · Forecast in orange</div>
-        </div>
-        <div style="padding: 16px 20px 20px; overflow-x: auto;">
-          <svg id="nas-ret-svg" viewBox="0 0 920 220" width="100%" style="display:block; min-width:700px; font-family:inherit;">
-            <!-- ── colour tokens ── -->
-            <defs>
-              <style>
-                .rc-bar-neg { fill: #f25d71; }       /* --p-coral  */
-                .rc-bar-pos { fill: #121c4e; }       /* --p-navy   */
-                .rc-bar-fcst-neg { fill: #db9431; opacity:0.85; }  /* --p-amber forecast */
-                .rc-lbl-neg { fill: #9c2514; font-size:9.5px; font-weight:600; font-family:inherit; }
-                .rc-lbl-pos { fill: #121c4e; font-size:9.5px; font-weight:600; font-family:inherit; }
-                .rc-lbl-plan { fill: #9c2514; font-size:8.5px; font-family:inherit; }
-                .rc-axis { stroke: #cdc7c2; stroke-width:1; }
-                .rc-xlbl { fill: #726c66; font-size:9px; font-family:inherit; text-anchor:middle; }
-                .rc-plan-box { fill: #fff7f0; stroke: #db9431; stroke-width:0.8; rx:3; }
-              </style>
-            </defs>
-
-            <!-- ── zero axis line ── -->
-            <line class="rc-axis" x1="10" y1="110" x2="910" y2="110"/>
-
-            <!-- ── bars: each bar is (x, pct, isFcst) ──
-                 Layout: 12 quarterly bars (groups of 4 per year) + gap + 3 annual bars
-                 Bar width=28, group gap=6, year gap=14, annual gap=24
-                 Scale: 1% = 7px, baseline y=110
-            -->
-
-            <!-- FY24 quarterly: 1Q24 -5.2, 2Q24 -6.4, 3Q24 -5.7, 4Q24 -5.4 -->
-            <!-- x positions: 20, 54, 88, 122 -->
-            <rect class="rc-bar-neg" x="20"  y="110" width="28" height="36.4"/>
-            <text class="rc-lbl-neg" x="34"  y="154">(5.2)%</text>
-            <text class="rc-xlbl"    x="34"  y="210">1Q24</text>
-
-            <rect class="rc-bar-neg" x="54"  y="110" width="28" height="44.8"/>
-            <text class="rc-lbl-neg" x="68"  y="162">(6.4)%</text>
-            <text class="rc-xlbl"    x="68"  y="210">2Q24</text>
-
-            <rect class="rc-bar-neg" x="88"  y="110" width="28" height="39.9"/>
-            <text class="rc-lbl-neg" x="102" y="157">(5.7)%</text>
-            <text class="rc-xlbl"    x="102" y="210">3Q24</text>
-
-            <rect class="rc-bar-neg" x="122" y="110" width="28" height="37.8"/>
-            <text class="rc-lbl-neg" x="136" y="155">(5.4)%</text>
-            <text class="rc-xlbl"    x="136" y="210">4Q24</text>
-
-            <!-- FY25 quarterly: 1Q25 -2.1, 2Q25 -2.2, 3Q25 -2.5, 4Q25 -1.2 -->
-            <rect class="rc-bar-neg" x="166" y="110" width="28" height="14.7"/>
-            <text class="rc-lbl-neg" x="180" y="132">(2.1)%</text>
-            <text class="rc-xlbl"    x="180" y="210">1Q25</text>
-
-            <rect class="rc-bar-neg" x="200" y="110" width="28" height="15.4"/>
-            <text class="rc-lbl-neg" x="214" y="133">(2.2)%</text>
-            <text class="rc-xlbl"    x="214" y="210">2Q25</text>
-
-            <rect class="rc-bar-neg" x="234" y="110" width="28" height="17.5"/>
-            <text class="rc-lbl-neg" x="248" y="135">(2.5)%</text>
-            <text class="rc-xlbl"    x="248" y="210">3Q25</text>
-
-            <rect class="rc-bar-neg" x="268" y="110" width="28" height="8.4"/>
-            <text class="rc-lbl-neg" x="282" y="126">(1.2)%</text>
-            <text class="rc-xlbl"    x="282" y="210">4Q25</text>
-
-            <!-- FY26 quarterly: 1Q26 -3.2, 2Q26 -2.3, 3Q26 -1.2 (fcst/amber), 4Q26 Fcst +1.2 (pos/navy) -->
-            <rect class="rc-bar-neg" x="312" y="110" width="28" height="22.4"/>
-            <text class="rc-lbl-neg" x="326" y="140">(3.2)%</text>
-            <text class="rc-xlbl"    x="326" y="210">1Q26</text>
-
-            <rect class="rc-bar-neg" x="346" y="110" width="28" height="16.1"/>
-            <text class="rc-lbl-neg" x="360" y="134">(2.3)%</text>
-            <text class="rc-xlbl"    x="360" y="210">2Q26</text>
-
-            <!-- 3Q26 forecast (amber/negative) -->
-            <rect class="rc-bar-fcst-neg" x="380" y="110" width="28" height="8.4"/>
-            <text class="rc-lbl-neg" x="394" y="126">(1.2)%</text>
-            <text class="rc-xlbl"    x="394" y="210">3Q26</text>
-            <!-- plan callout 3Q26 -->
-            <rect class="rc-plan-box" x="362" y="136" width="52" height="22" rx="3"/>
-            <text class="rc-lbl-plan" x="388" y="146" text-anchor="middle">Plan</text>
-            <text class="rc-lbl-plan" x="388" y="155" text-anchor="middle">(2.2)%</text>
-
-            <!-- 4Q26 Fcst (positive/navy) -->
-            <rect class="rc-bar-pos"  x="414" y="71.6" width="28" height="8.4"/>
-            <text class="rc-lbl-pos"  x="428" y="68">1.2%</text>
-            <text class="rc-xlbl"     x="428" y="203">4Q26</text>
-            <text class="rc-xlbl"     x="428" y="210">Fcst</text>
-            <!-- plan callout 4Q26 -->
-            <rect class="rc-plan-box" x="410" y="135" width="52" height="22" rx="3"/>
-            <text class="rc-lbl-plan" x="436" y="145" text-anchor="middle">Plan</text>
-            <text class="rc-lbl-plan" x="436" y="154" text-anchor="middle">(2.4)%</text>
-
-            <!-- ── Annual bars: FY24 -5.7, FY25 -2.0, FY26 Fcst -1.4 ── -->
-            <!-- x: 490 (FY24), 524 (FY25), 558 (FY26 Fcst) -->
-            <rect class="rc-bar-neg" x="500" y="110" width="28" height="39.9"/>
-            <text class="rc-lbl-neg" x="514" y="157">(5.7)%</text>
-            <text class="rc-xlbl"    x="514" y="210">FY24</text>
-
-            <rect class="rc-bar-neg" x="540" y="110" width="28" height="14.0"/>
-            <text class="rc-lbl-neg" x="554" y="132">(2.0)%</text>
-            <text class="rc-xlbl"    x="554" y="210">FY25</text>
-
-            <!-- FY26 Fcst annual (amber/forecast) -->
-            <rect class="rc-bar-fcst-neg" x="580" y="110" width="28" height="9.8"/>
-            <text class="rc-lbl-neg" x="594" y="128">(1.4)%</text>
-            <text class="rc-xlbl"    x="594" y="203">FY26</text>
-            <text class="rc-xlbl"    x="594" y="210">Fcst</text>
-            <!-- plan callout FY26 -->
-            <rect class="rc-plan-box" x="576" y="128" width="52" height="22" rx="3"/>
-            <text class="rc-lbl-plan" x="602" y="138" text-anchor="middle">Plan</text>
-            <text class="rc-lbl-plan" x="602" y="147" text-anchor="middle">(2.4)%</text>
-
-            <!-- ── vertical separator between quarterly and annual ── -->
-            <line stroke="#e3dfda" stroke-width="1" stroke-dasharray="3,3" x1="468" y1="60" x2="468" y2="180"/>
-
-            <!-- ── legend ── -->
-            <rect x="650" y="18" width="10" height="10" fill="#121c4e"/>
-            <text x="664" y="27" fill="#393533" font-size="9.5px" font-family="inherit">Actual (favourable)</text>
-            <rect x="650" y="34" width="10" height="10" fill="#f25d71"/>
-            <text x="664" y="43" fill="#393533" font-size="9.5px" font-family="inherit">Actual (unfavourable)</text>
-            <rect x="650" y="50" width="10" height="10" fill="#db9431" opacity="0.85"/>
-            <text x="664" y="59" fill="#393533" font-size="9.5px" font-family="inherit">Forecast</text>
-          </svg>
-        </div>
-      </div>
-    </div>
-
     <!-- MAIN TWO-COLUMN VIEW -->
     <div id="cockpit-container">
       <div class="epm-layout-grid">
@@ -239,6 +108,135 @@
       </div>
     </div>
 
+    <!-- Retention Trend Chart — below the P&L table, Waypoint component pattern -->
+    <div style="padding: 0 20px 20px;">
+      <div class="epm-box" id="nas-ret-chart">
+        <div class="epm-box-hdr light">
+          <span>RETENTION TREND (YOY GROWTH %)</span>
+          <span style="font-size:12px;color:#726c66;">Quarterly &amp; Annual · Actuals and Forecast · NAS</span>
+        </div>
+        <div class="epm-box-body">
+          <div class="chart-sub">YoY Growth % · bars below zero line are unfavourable · 1% = one scale unit</div>
+          <div class="chart-legend">
+            <span><i style="background:#7967ae"></i> Actual</span>
+            <span><i style="background:#BDB4DC"></i> Forecast</span>
+            <span><i style="background:#529c42"></i> Favourable (above zero)</span>
+          </div>
+          <!-- SVG: viewBox 0 0 760 200. Zero axis y=130. Scale: 1% = 10px. Bar w=26, gap=4 inner, 14 between groups, 30 sep.
+               y-axis labels: -7% to +2% in steps of 1%, left margin 36px, chart right edge 756px.
+               Bars hang DOWN from y=130 for negatives; rise UP for positives. -->
+          <!-- Scale: zero y=46, 1%=21px (×1.3 from 16px)
+               y(v)=46−v×21 · +2%→4 · 0%→46 · −7%→193
+               viewBox height=260  x-labels y=240  separator y=6–232
+               Bar x positions unchanged. Heights = |v|×21 -->
+          <svg viewBox="0 0 760 260" role="group" aria-label="Retention YoY growth % trend chart"
+               style="display:block; width:100%; max-width:none;">
+
+            <!-- gridlines: y(v)=46−v×21 -->
+            <line x1="36" x2="748" y1="4"   y2="4"   stroke="#e3dfda"/><!-- +2% -->
+            <line x1="36" x2="748" y1="25"  y2="25"  stroke="#e3dfda"/><!-- +1% -->
+            <line x1="36" x2="748" y1="46"  y2="46"  stroke="#cdc7c2"/><!-- 0%  -->
+            <line x1="36" x2="748" y1="67"  y2="67"  stroke="#e3dfda"/><!-- −1% -->
+            <line x1="36" x2="748" y1="88"  y2="88"  stroke="#e3dfda"/><!-- −2% -->
+            <line x1="36" x2="748" y1="109" y2="109" stroke="#e3dfda"/><!-- −3% -->
+            <line x1="36" x2="748" y1="130" y2="130" stroke="#e3dfda"/><!-- −4% -->
+            <line x1="36" x2="748" y1="151" y2="151" stroke="#e3dfda"/><!-- −5% -->
+            <line x1="36" x2="748" y1="172" y2="172" stroke="#e3dfda"/><!-- −6% -->
+            <line x1="36" x2="748" y1="193" y2="193" stroke="#e3dfda"/><!-- −7% -->
+
+            <!-- y-axis labels -->
+            <text x="32" y="8"   text-anchor="end" font-size="9" fill="#938c85">+2%</text>
+            <text x="32" y="29"  text-anchor="end" font-size="9" fill="#938c85">+1%</text>
+            <text x="32" y="50"  text-anchor="end" font-size="9" fill="#938c85">0%</text>
+            <text x="32" y="71"  text-anchor="end" font-size="9" fill="#938c85">−1%</text>
+            <text x="32" y="92"  text-anchor="end" font-size="9" fill="#938c85">−2%</text>
+            <text x="32" y="113" text-anchor="end" font-size="9" fill="#938c85">−3%</text>
+            <text x="32" y="134" text-anchor="end" font-size="9" fill="#938c85">−4%</text>
+            <text x="32" y="155" text-anchor="end" font-size="9" fill="#938c85">−5%</text>
+            <text x="32" y="176" text-anchor="end" font-size="9" fill="#938c85">−6%</text>
+            <text x="32" y="197" text-anchor="end" font-size="9" fill="#938c85">−7%</text>
+
+            <!-- ── FY24 quarterly  cx=58,104,150,196 ── -->
+            <!-- h=|v|×21: −5.2→109.2  −6.4→134.4  −5.7→119.7  −5.4→113.4 -->
+            <rect class="nd" data-tip="1Q24 · Retention YoY −5.2%" x="42"  y="46" width="32" height="109.2" fill="#7967ae"/>
+            <text x="58"  text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="164">(5.2)%</text>
+            <text x="58"  text-anchor="middle" font-size="9" fill="#726c66" y="240">1Q24</text>
+
+            <rect class="nd" data-tip="2Q24 · Retention YoY −6.4%" x="88"  y="46" width="32" height="134.4" fill="#7967ae"/>
+            <text x="104" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="190">(6.4)%</text>
+            <text x="104" text-anchor="middle" font-size="9" fill="#726c66" y="240">2Q24</text>
+
+            <rect class="nd" data-tip="3Q24 · Retention YoY −5.7%" x="134" y="46" width="32" height="119.7" fill="#7967ae"/>
+            <text x="150" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="175">(5.7)%</text>
+            <text x="150" text-anchor="middle" font-size="9" fill="#726c66" y="240">3Q24</text>
+
+            <rect class="nd" data-tip="4Q24 · Retention YoY −5.4%" x="180" y="46" width="32" height="113.4" fill="#7967ae"/>
+            <text x="196" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="169">(5.4)%</text>
+            <text x="196" text-anchor="middle" font-size="9" fill="#726c66" y="240">4Q24</text>
+
+            <!-- ── FY25 quarterly  cx=244,290,336,382 ── -->
+            <!-- h: −2.1→44.1  −2.2→46.2  −2.5→52.5  −1.2→25.2 -->
+            <rect class="nd" data-tip="1Q25 · Retention YoY −2.1%" x="228" y="46" width="32" height="44.1" fill="#7967ae"/>
+            <text x="244" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="100">(2.1)%</text>
+            <text x="244" text-anchor="middle" font-size="9" fill="#726c66" y="240">1Q25</text>
+
+            <rect class="nd" data-tip="2Q25 · Retention YoY −2.2%" x="274" y="46" width="32" height="46.2" fill="#7967ae"/>
+            <text x="290" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="102">(2.2)%</text>
+            <text x="290" text-anchor="middle" font-size="9" fill="#726c66" y="240">2Q25</text>
+
+            <rect class="nd" data-tip="3Q25 · Retention YoY −2.5%" x="320" y="46" width="32" height="52.5" fill="#7967ae"/>
+            <text x="336" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="109">(2.5)%</text>
+            <text x="336" text-anchor="middle" font-size="9" fill="#726c66" y="240">3Q25</text>
+
+            <rect class="nd" data-tip="4Q25 · Retention YoY −1.2%" x="366" y="46" width="32" height="25.2" fill="#7967ae"/>
+            <text x="382" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="81">(1.2)%</text>
+            <text x="382" text-anchor="middle" font-size="9" fill="#726c66" y="240">4Q25</text>
+
+            <!-- ── FY26 quarterly  cx=430,476,522,568 ── -->
+            <!-- h: −3.2→67.2  −2.3→48.3  −1.2→25.2  +1.2→25.2 above -->
+            <rect class="nd" data-tip="1Q26 · Retention YoY −3.2%" x="414" y="46" width="32" height="67.2" fill="#7967ae"/>
+            <text x="430" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="123">(3.2)%</text>
+            <text x="430" text-anchor="middle" font-size="9" fill="#726c66" y="240">1Q26</text>
+
+            <rect class="nd" data-tip="2Q26 · Retention YoY −2.3%" x="460" y="46" width="32" height="48.3" fill="#7967ae"/>
+            <text x="476" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="104">(2.3)%</text>
+            <text x="476" text-anchor="middle" font-size="9" fill="#726c66" y="240">2Q26</text>
+
+            <!-- 3Q26 Forecast -->
+            <rect class="nd" data-tip="3Q26 · Retention YoY −1.2% (Forecast)" x="506" y="46" width="32" height="25.2" fill="#BDB4DC"/>
+            <text x="522" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="81">(1.2)%</text>
+            <text x="522" text-anchor="middle" font-size="9" fill="#726c66" y="240">3Q26</text>
+
+            <!-- 4Q26 Fcst +1.2  bar y=46−25.2=20.8 -->
+            <rect class="nd" data-tip="4Q26 Fcst · Retention YoY +1.2% (Forecast)" x="552" y="20.8" width="32" height="25.2" fill="#529c42"/>
+            <text x="568" text-anchor="middle" font-size="9" font-weight="600" fill="#14562a" y="15">1.2%</text>
+            <text x="568" text-anchor="middle" font-size="9" fill="#726c66" y="233">4Q26</text>
+            <text x="568" text-anchor="middle" font-size="9" fill="#726c66" y="240">Fcst</text>
+
+            <!-- ── quarterly / annual separator ── -->
+            <line x1="592" x2="592" y1="6" y2="232" stroke="#e3dfda" stroke-dasharray="4 3"/>
+
+            <!-- ── Annual bars  cx=620,666,712 ── -->
+            <!-- h: −5.7→119.7  −2.0→42  −1.4→29.4 -->
+            <rect class="nd" data-tip="FY24 · Retention YoY −5.7%" x="604" y="46" width="32" height="119.7" fill="#7967ae"/>
+            <text x="620" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="175">(5.7)%</text>
+            <text x="620" text-anchor="middle" font-size="9" fill="#726c66" y="240">FY24</text>
+
+            <rect class="nd" data-tip="FY25 · Retention YoY −2.0%" x="650" y="46" width="32" height="42" fill="#7967ae"/>
+            <text x="666" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="98">(2.0)%</text>
+            <text x="666" text-anchor="middle" font-size="9" fill="#726c66" y="240">FY25</text>
+
+            <!-- FY26 Fcst annual -->
+            <rect class="nd" data-tip="FY26 Fcst · Retention YoY −1.4% (Forecast)" x="696" y="46" width="32" height="29.4" fill="#BDB4DC"/>
+            <text x="712" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="85">(1.4)%</text>
+            <text x="712" text-anchor="middle" font-size="9" fill="#726c66" y="233">FY26</text>
+            <text x="712" text-anchor="middle" font-size="9" fill="#726c66" y="240">Fcst</text>
+
+          </svg>
+          <div class="chart-cap">NAS Retention YoY Growth % · Quarterly actuals through 2Q26 · 3Q26 and 4Q26 are forecasts · Annual bars show full-year growth rate · Plan callouts show budget target vs actual forecast</div>
+        </div>
+      </div>
+    </div>
 
   </main>
 </div>
