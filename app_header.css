@@ -36,9 +36,11 @@ header.chrome .ds:focus-visible, header.chrome .ctx-help:focus-visible, .app-sub
 /* Second header bar (all linked pages, same as the Executive dashboard): refresh status (left); Fiscal Period, period toggle, PDF (right).
    Markup: <div class="app-subbar"><div class="subbar-l" id="subbarL"></div><div class="subbar-r" id="subbarR">[.fy-btn]</div></div> right after the header. */
 header.chrome:has(+ .app-subbar) { position: sticky; top: 0; z-index: 500; }
-.app-subbar { position: sticky; top: 48px; z-index: 499; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; height: 53px; padding: 0 16px; background: var(--action-active); color: var(--text-inverse); border-bottom: 1px solid var(--appbar); }
+.app-subbar { position: sticky; top: 48px; z-index: 499; display: flex; align-items: center; justify-content: flex-start; gap: 12px; flex: none; height: 53px; padding: 0 16px; background: var(--action-active); color: var(--text-inverse); border-bottom: 1px solid var(--appbar); }
 .subbar-l, .subbar-r { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .subbar-l .fy-btn, .subbar-r .fy-btn { margin-left: 0; }
+.subbar-l:empty { display: none; }
+.subbar-r { flex-wrap: wrap; }
 body.pub-open .app-subbar { margin-right: 450px; } /* same push as .shell, so the commentary panel does not cover the period controls */
 .app-subbar ~ .shell .main > .ctx { top: 101px; }  /* context bar docks under both header bars (48 + 53) */
 
@@ -49,7 +51,7 @@ body.pub-open .app-subbar { margin-right: 450px; } /* same push as .shell, so th
 .app-subbar .wp-seg button[aria-pressed="true"] { background: var(--action); font-weight: var(--fw-bold); box-shadow: none; }
 .app-subbar .wp-seg button:focus-visible { outline: 2px solid var(--surface); outline-offset: 1px; box-shadow: none; }
 /* Period label above each Headline KPI row when several periods are selected (wp_periods.js) */
-.hkpi-row-lbl { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--p-navy, #121c4e); margin: 12px 0 6px; }
+.hkpi-row-lbl { font-size: 15px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #324fa5; margin: 12px 0 6px; }
 .hkpi-row-lbl[hidden] { display: none; }
 /* The copied KPI rows have no #headline-kpis id, so the page's id-based Actual / Plan view rule does not reach them */
 .hkpi-row-lbl + .kpis[data-cmp="pva"] .m-plan, .hkpi-row-lbl + .kpis[data-cmp="plan"] .m-pva, .hkpi-row-lbl + .kpis[data-fmt="val"] .m-both { display: none; }

@@ -412,7 +412,7 @@
     var row2Items = [ui.chips, ui.clear];
     if (!avatar) row2Items.push(help);
     // Data status ("Refreshed ...") sits in the top bar, left of the Cycle text; falls back to the filter row if there is no top bar
-    var chromeR = document.getElementById('subbarL') || document.querySelector(".chrome .chrome-r");
+    var chromeR = document.querySelector('header.chrome .chrome-r');
     if (chromeR) chromeR.insertBefore(ui.ds, chromeR.firstChild); else row2Items.push(ui.ds);
     var row2 = h('div', { class: 'ctx-row ctx-row2' }, row2Items);
     if (!PAGE.func) row2.hidden = true;

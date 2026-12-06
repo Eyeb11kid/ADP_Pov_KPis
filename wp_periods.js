@@ -1,5 +1,5 @@
 /* Period toggle for the linked pages (same behaviour as the Executive dashboard, index.html). Second header bar, right of the Fiscal Period button:
-   Month / QTD / YTD / ROY / FY are each on or off (several can be on; at least one stays on). It
+   Month / QTD / YTD / FY are each on or off (several can be on; at least one stays on). It
    - shows or hides the matching period columns of every table.wp-grid that has period groups (th.wp-grp[data-grp]), and
    - adds one labelled Headline KPI row per selected period (a copy of the KPI strip under a period label). Display only; the figures are not recalculated.
    Only the periods the page's tables actually carry get a button. A page that handles its own columns can define window.cfoSetPeriods(list), as index.html does.
@@ -10,7 +10,7 @@
   var fy = document.querySelector('.app-subbar .fy-btn');
   if (!fy || document.getElementById('rsPeriod') || document.getElementById('cfoPeriods')) return;
 
-  var ALL = [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['4', 'ROY'], ['5', 'FY']];
+  var ALL = [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['5', 'FY']];
   var LBL = { '1': 'Month \u00B7 September', '2': 'QTD', '3': 'YTD', '4': 'ROY forecast', '5': 'FY forecast' };
 
   function grids() {

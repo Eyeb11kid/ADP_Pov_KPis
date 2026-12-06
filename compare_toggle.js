@@ -1,0 +1,222 @@
+/* Comparison toggle in the blue sub-header: Act vs. Plan (default) | Act vs. Fcst | Fcst vs. Plan ; each is an on/off button and any combination can be on (at least one stays on).
+   Hides/shows columns in every .wp-grid table. Only period groups that carry an Actual column are filtered
+   (Month, QTD, YTD); the Rest-of-year and FY groups are forecast-based and are left as they are.
+   Rules, from each column header (text + tooltip):
+     Actual            : Act vs Plan, Act vs Fcst
+     Plan              : Act vs Plan, Fcst vs Plan
+     Fcst              : Act vs Fcst, Fcst vs Plan
+     Var .. vs PL      : Act vs Plan (Actual less Plan);  Fcst vs Plan when the tooltip says "Fcst less Plan"
+     Var .. vs FC      : Act vs Fcst
+     plan-based extras (% of FY plan achieved, Growth needed, Still to deliver): Act vs Plan
+     YoY $ / YoY % / Prior Year: the YoY button in the Month / QTD / YTD / FY toggle (applies to every period group, including ROY and FY)
+   Uses its own class (.cv) so it does not clash with the period toggle's .cx. Fires "polaris:comparechange". */
+(function () {
+  'use strict';
+  var anchor = document.getElementById('forecastVersion') || document.querySelector('.app-subbar .fy-btn');
+  if (!anchor || document.getElementById('compareMode')) return;
+
+  var KEY = 'polaris.compare';
+  var M = [['AP', 'Act vs. Plan'], ['AF', 'Act vs. Fcst'], ['FP', 'Fcst vs. Plan']];
+  var on = { AP: true, YY: true }; /* YY = YoY, switched from the YoY button in the Month / QTD / YTD / FY toggle */ /* several can be on at once; Act vs. Plan on at load */
+  try { var s = sessionStorage.getItem(KEY); if (s) { var o = {}; s.split(',').forEach(function (k) { if (/^(AP|AF|FP)$/.test(k)) o[k] = true; }); if (Object.keys(o).length) on = o; } } catch (e) {}
+
+  try { if (sessionStorage.getItem(KEY + '.yoy') === '0') on.YY = false; } catch (e) {}
+  var yoyBtn = null;
+  /* YoY button: added to the period toggle (Month | QTD | YTD | FY). It is not a period, so it has no data-p and the period scripts ignore it. */
+  function addYoy() {
+    var ps = document.getElementById('cfoPeriods') || document.getElementById('rsPeriod');
+    if (!ps) return false;
+    if (ps.querySelector('[data-yoy]')) return true;
+    yoyBtn = document.createElement('button');
+    yoyBtn.type = 'button'; yoyBtn.setAttribute('data-yoy', '1'); yoyBtn.textContent = 'YoY';
+    yoyBtn.title = 'Show / hide the YoY and Prior Year columns';
+    yoyBtn.setAttribute('aria-pressed', on.YY ? 'true' : 'false');
+    yoyBtn.addEventListener('click', function () { on.YY = !on.YY; set(true); });
+    ps.appendChild(yoyBtn);
+    return true;
+  }
+  (function wait(n) { if (!addYoy() && n < 40) setTimeout(function () { wait(n + 1); }, 150); })(0);
+
+  var st = document.createElement('style');
+  st.textContent = '.wp-grid .cv{display:none !important}#compareMode{margin-left:12px}';
+  document.head.appendChild(st);
+
+  var seg = document.createElement('div');
+  seg.className = 'wp-seg'; seg.id = 'compareMode';
+  seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Comparisons to show (select one or more)');
+  var btns = M.map(function (m) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('data-m', m[0]); b.textContent = m[1];
+    b.addEventListener('click', function () {
+      var k = m[0];
+      if (on[k]) { if (Object.keys(on).length === 1) return; delete on[k]; } else on[k] = true; /* keep at least one comparison showing */
+      manual(); set(true);
+    });
+    seg.appendChild(b); return b;
+  });
+  anchor.insertAdjacentElement('afterend', seg);
+
+  function kind(th) {
+    var t = (th.textContent || '').replace(/\s+/g, ' ').trim(), ti = th.getAttribute('title') || '';
+    if (/vs (FC|WF|PF)\b/i.test(t) || /to forecast/i.test(ti)) return 'vf';
+    if (/vs PL\b|^vs Plan/i.test(t) || /to plan/i.test(ti)) return /Fcst less Plan/i.test(ti) ? 'vpf' : 'vp';
+    if (/^Actual$/i.test(t)) return 'a';
+    if (/^Plan$/i.test(t)) return 'p';
+    if (/^Fcst$/i.test(t) || th.hasAttribute('data-fc')) return 'f';
+    if (/of FY plan|Growth needed|Still to deliver/i.test(t)) return 'x';
+    if (/^YoY|^Prior Year/i.test(t)) return 'y';
+    return '';
+  }
+  var SHOW = { // kind -> modes in which it is visible
+    a: 'AP AF', p: 'AP FP', f: 'AF FP', vp: 'AP', vpf: 'AP FP', vf: 'AF', x: 'AP', y: 'YY'
+  };
+
+  /* absolute column index of every header cell (handles rowspan/colspan) */
+  function mapHead(tbl) {
+    var rows = tbl.tHead ? Array.prototype.slice.call(tbl.tHead.rows) : [], used = [], cells = [];
+    rows.forEach(function (tr, r) {
+      used[r] = used[r] || [];
+      var c = 0;
+      Array.prototype.forEach.call(tr.cells, function (th) {
+        while (used[r][c]) c++;
+        var cs = +(th.getAttribute('data-cs0') || th.colSpan || 1), rs = th.rowSpan || 1;
+        for (var i = 0; i < rs; i++) { used[r + i] = used[r + i] || []; for (var j = 0; j < cs; j++) used[r + i][c + j] = true; }
+        cells.push({ th: th, row: r, col: c, cs: cs, rs: rs });
+        c += cs;
+      });
+    });
+    return { rows: rows, cells: cells };
+  }
+
+  function apply(tbl) {
+    var h = mapHead(tbl), leaf = tbl.querySelector('thead tr.wp-col-row');
+    if (!leaf) return;
+    var leafCells = h.cells.filter(function (x) { return x.th.parentNode === leaf; });
+    /* group id of each leaf column: from gN class, else data-grp */
+    function grp(th) {
+      var g = th.getAttribute('data-grp'), m = /(?:^|\s)g([1-5])(?:\s|$)/.exec(th.className);
+      return g || (m && m[1]) || 'x';
+    }
+    var hasAct = {};
+    leafCells.forEach(function (x) { if (kind(x.th) === 'a') hasAct[grp(x.th)] = true; });
+    var hide = {};
+    leafCells.forEach(function (x) {
+      var k = kind(x.th), g = grp(x.th);
+      hide[x.col] = !!(k && (hasAct[g] || k === 'y') && !SHOW[k].split(' ').some(function (m) { return on[m]; }));
+    });
+    var body = tbl.tBodies;
+    function mark(el, off) { if (el) el.classList.toggle('cv', off); }
+    leafCells.forEach(function (x) { mark(x.th, hide[x.col]); var k = kind(x.th); x.th.classList.toggle('cv-fc', k === 'f' || k === 'vf'); });
+    Array.prototype.forEach.call(body, function (tb) {
+      Array.prototype.forEach.call(tb.rows, function (tr) {
+        if (tr.cells.length < leafCells.length) return;
+        leafCells.forEach(function (x) { var c = tr.cells[x.col]; mark(c || null, hide[x.col]); if (c) c.classList.toggle('cv-fc', x.th.classList.contains('cv-fc')); });
+      });
+    });
+    /* spanning header cells: recount the visible columns they cover */
+    h.cells.forEach(function (x) {
+      if (x.th.parentNode === leaf || x.cs < 2) return;
+      if (x.th.getAttribute('data-cs0') == null) x.th.setAttribute('data-cs0', x.cs);
+      var vis = 0;
+      for (var c = x.col; c < x.col + x.cs; c++) {
+        var lc = leafCells.filter(function (l) { return l.col === c; })[0];
+        if (!lc || (!hide[c] && !lc.th.classList.contains('cx'))) vis++;
+      }
+      x.th.classList.toggle('cv', vis === 0);
+      if (vis > 0) x.th.colSpan = vis;
+    });
+  }
+
+  function applyAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('table.wp-grid, table'), function (t) {
+      if (t.querySelector('thead tr.wp-col-row')) apply(t);
+    });
+  }
+
+  function set(announce) {
+    var list = M.map(function (m) { return m[0]; }).filter(function (k) { return on[k]; });
+    if (yoyBtn) yoyBtn.setAttribute('aria-pressed', on.YY ? 'true' : 'false');
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', on[b.getAttribute('data-m')] ? 'true' : 'false'); });
+    document.documentElement.setAttribute('data-compare', list.join(' '));
+    window.polarisCompare = list;
+    try { sessionStorage.setItem(KEY, list.join(',')); sessionStorage.setItem(KEY + '.yoy', on.YY ? '1' : '0'); } catch (e) {}
+    applyAll();
+    if (announce) document.dispatchEvent(new CustomEvent('polaris:comparechange', { detail: { modes: list } }));
+  }
+
+  var busy = false, tm = null; /* busy guards against re-entry from our own DOM changes */
+  function later() { clearTimeout(tm); tm = setTimeout(function () { busy = true; applyAll(); busy = false; }, 60); }
+  document.addEventListener('cfo:periods', later);
+  if (window.MutationObserver) new MutationObserver(function () { if (!busy) later(); }).observe(document.body, { childList: true, subtree: true });
+
+  /* ── Smart default ──
+     Closed period (any month before the latest, or the latest once it is Final and its close is done): Act vs. Plan only.
+     Active cycle (the latest month while its close review is running, or a Working month mid-quarter): Act vs. Plan + Act vs. Fcst,
+     and the Forecast columns are highlighted. The prototype treats the latest month (polaris_header.js DATA.latest) as the open close cycle
+     ("Cycle: September Close") unless its close is marked done (sessionStorage polaris.closecycle.done = '1').
+     A manual change on the toggle is kept until the period state changes; the chip next to the toggle shows the state and re-applies the default. */
+  var SM = 'polaris.compare.manual', FQ_END = { '09': 1, '12': 1, '03': 1, '06': 1 }; // fiscal year starts July
+  var chip = document.createElement('button');
+  chip.type = 'button'; chip.className = 'cv-smart'; chip.id = 'compareSmart';
+  seg.insertAdjacentElement('afterend', chip);
+  st.textContent += [
+    '.cv-smart{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:28px;margin-left:8px;padding:0 10px;border-radius:14px;cursor:pointer;',
+    'font:700 12px/18px var(--font-family,inherit);background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);white-space:nowrap}',
+    '.cv-smart:hover{background:rgba(255,255,255,.24)}.cv-smart:focus-visible{box-shadow:0 0 0 1px #fff,0 0 0 3px #476bc3}',
+    '.cv-smart i{width:8px;height:8px;border-radius:50%;background:#c2f2c3;flex:none}',
+    '.cv-smart[data-st="active"] i{background:#db9431}.cv-smart[data-manual="1"]{opacity:.8;font-weight:500}',
+    'html[data-fcst-focus] .wp-grid th.cv-fc{box-shadow:inset 0 3px 0 #db9431;background-color:#fdf3e4}',
+    'html[data-fcst-focus] .wp-grid td.cv-fc{background-image:linear-gradient(rgba(219,148,49,.08),rgba(219,148,49,.08))}',
+    'html[data-fcst-focus] #compareMode button[data-m="AF"],html[data-fcst-focus] #compareMode button[data-m="FP"]{box-shadow:inset 0 -3px 0 #db9431}',
+    '@media print{.cv-smart{display:none}}'
+  ].join('');
+  function ctx() {
+    var ph = window.PolarisHeader, s = ph && ph.getState && ph.getState(), latest = ph && ph.latest ? ph.latest() : null, per = s && s.per;
+    if (!per) { var m = /[?&]per=(\d{4}-\d{2})/.exec(location.search); per = m ? m[1] : latest; }
+    if (!per || !latest) return null;
+    var working = false, done = false;
+    try { working = JSON.parse(sessionStorage.getItem('polaris.sim.working.v1')) === true; done = sessionStorage.getItem('polaris.closecycle.done') === '1'; } catch (e) {}
+    var mm = per.slice(5, 7), qEnd = !!FQ_END[mm];
+    if (per < latest) return { st: 'closed', why: 'Closed period' };
+    if (per > latest) return { st: 'closed', why: 'Plan period' };
+    if (working && !qEnd) return { st: 'active', why: 'Mid-quarter (Working)' };
+    if (!done) return { st: 'active', why: 'Close review in progress' };
+    return { st: 'closed', why: 'Closed period' };
+  }
+  function manual() { var c = ctx(); try { sessionStorage.setItem(SM, c ? c.st + '|' + (window.PolarisHeader ? window.PolarisHeader.getState().per : '') : '1'); } catch (e) {} }
+  function smart(force) {
+    var c = ctx(); if (!c) return;
+    var per = window.PolarisHeader ? window.PolarisHeader.getState().per : '', tag = c.st + '|' + per, m = null;
+    try { m = sessionStorage.getItem(SM); } catch (e) {}
+    var keep = !force && m === tag;
+    if (!keep) {
+      try { sessionStorage.removeItem(SM); } catch (e) {}
+      var yy = on.YY; on = c.st === 'active' ? { AP: true, AF: true } : { AP: true }; if (yy) on.YY = true;
+    }
+    if (c.st === 'active') document.documentElement.setAttribute('data-fcst-focus', ''); else document.documentElement.removeAttribute('data-fcst-focus');
+    chip.setAttribute('data-st', c.st); chip.setAttribute('data-manual', keep ? '1' : '0');
+    chip.innerHTML = '<i aria-hidden="true"></i>' + (keep ? 'Custom · ' : 'Auto · ') + c.why;
+    chip.title = (c.st === 'active' ? 'Active cycle: Actual vs. Plan and Actual vs. Forecast shown, Forecast columns highlighted.' : 'Closed period: Actual vs. Plan shown.') +
+      (keep ? ' You changed the comparisons; click to restore the smart default.' : ' Smart default applied.');
+    chip.setAttribute('aria-label', chip.textContent + '. ' + chip.title);
+    set(!keep);
+  }
+  chip.addEventListener('click', function () { smart(true); });
+  document.addEventListener('polaris:contextchange', function () { smart(false); });
+  document.addEventListener('polaris:ready', function () { smart(false); });
+  if (document.readyState === 'complete') smart(false); else window.addEventListener('load', function () { smart(false); });
+  set(false);
+})();
+
+/* Fiscal Period button: moves from the second blue bar into the top blue bar, directly left of "Cycle:".
+   Done after page load so the other header scripts (which look for the button inside the second bar) have already run.
+   The button element itself is moved, so its click handler and the Fiscal Period layer keep working. */
+(function () {
+  function move() {
+    var fy = document.querySelector('.app-subbar .fy-btn'), r = document.querySelector('header.chrome .chrome-r');
+    if (!fy || !r) return;
+    fy.style.margin = '0';
+    r.insertBefore(fy, r.firstChild);
+  }
+  if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
+})();

@@ -1,0 +1,59 @@
+/* RS dashboard redesign layer. Load LAST. Markup, data and scripts are unchanged; this file only restyles.
+   Tokens come from figma_tokens.css (Waypoint). */
+
+/* Page: the title bar and KPI band share one navy top edge */
+.titlebar { border-bottom: 0; padding-bottom: 6px; }
+.page-title { font-size: 28px; letter-spacing: -1px; }
+
+/* Headline KPIs: one continuous ledger band */
+.headline-kpi-bar {
+  padding: 0; margin: 10px 20px 0; overflow: hidden;
+  border: 1px solid var(--border); border-top: 3px solid var(--appbar);
+  border-radius: 4px; box-shadow: var(--elevation-2);
+}
+.headline-kpi-bar .hkpi-top-row { margin: 0; padding: 12px 18px 10px; border-bottom: 1px solid var(--border); }
+.headline-kpi-bar .hkpi-bar-title {
+  font-size: var(--fs-16); letter-spacing: var(--ls-snug); text-transform: none; color: var(--appbar);
+}
+.headline-kpi-bar .kpis.kpis-5 { gap: 0; }
+.headline-kpi-bar .kpis.kpis-5 > .kpi {
+  border: 0; border-left: 1px solid var(--border); border-radius: 0;
+  padding: 16px 18px 12px; background: var(--surface);
+  transition: background-color .15s;
+}
+.headline-kpi-bar .kpis.kpis-5 > .kpi:first-child { border-left: 0; }
+.headline-kpi-bar .kpis.kpis-5 > .kpi:hover { transform: none; box-shadow: none; background: var(--surface-alt); }
+.headline-kpi-bar .kpi-val {
+  font-size: 36px; line-height: 1.1; letter-spacing: -1.5px; color: var(--appbar);
+  font-variant-numeric: tabular-nums; margin-bottom: 4px;
+}
+.headline-kpi-bar .kpi-label { font-size: var(--fs-16); letter-spacing: var(--ls-snug); font-weight: var(--fw-bold); }
+.headline-kpi-bar .kpi-desc { margin-bottom: 8px; }
+.headline-kpi-bar .kpi-sec-v, .headline-kpi-bar .kpi-row b { font-variant-numeric: tabular-nums; }
+.headline-kpi-bar .kpi-link { color: var(--link); }
+
+/* Section boxes: quiet header with an accent edge instead of a solid blue bar */
+.epm-box, .wp-card { border-radius: 4px; }
+.epm-box-hdr:not(.light) {
+  background: var(--surface); color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  box-shadow: inset 3px 0 0 var(--action);
+  padding-left: 17px; font-size: var(--fs-14);
+}
+.epm-box-hdr:not(.light) .expand-ctrls,
+.epm-box-hdr:not(.light) .tools { color: var(--text-tertiary); }
+.epm-box-hdr:not(.light) .expand-ctrls:hover { color: var(--link); }
+
+/* Tables: aligned figures */
+.epm-table td, .wp-grid td { font-variant-numeric: tabular-nums; }
+.epm-table thead th, .wp-grid thead th { background: var(--surface-alt); color: var(--text-secondary); }
+
+/* Cards in the charts row share the same 4px radius as every other surface */
+.charts-row .epm-box, .wp-card { border-radius: 4px; }
+
+/* Narrow screens: stack the band without losing dividers */
+@media (max-width: 1100px) {
+  .headline-kpi-bar .kpis.kpis-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .headline-kpi-bar .kpis.kpis-5 > .kpi { border-left: 0; border-top: 1px solid var(--border); }
+}
+@media (prefers-reduced-motion: reduce) { .headline-kpi-bar .kpis.kpis-5 > .kpi { transition: none; } }

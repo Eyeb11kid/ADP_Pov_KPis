@@ -52,7 +52,7 @@ body.pub-open .shell, body.pub-open .site-footer { margin-right: 450px; }
 body.pub-open .drawer-fab { display: none; }
 .pub-panel[hidden] { display: none; }
 /* Optional close: floating AI button (bottom right) that brings the panel back; the panel slides in / out from the right */
-.pub-fab { position: fixed; right: 24px; bottom: 24px; z-index: 1200; width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 50%; background: var(--action); color: var(--text-inverse); cursor: pointer; box-shadow: var(--elevation-8); }
+.pub-fab { position: fixed; right: 24px; bottom: 24px; z-index: 1200; height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 20px 0 16px; border: 0; border-radius: 24px; font: 600 14px/1 var(--font-family, inherit); white-space: nowrap; background: var(--action); color: var(--text-inverse); cursor: pointer; box-shadow: var(--elevation-8); }
 .pub-fab[hidden] { display: none; }
 .pub-fab:hover { background: var(--link); }
 .pub-fab:active { background: var(--action-active); }

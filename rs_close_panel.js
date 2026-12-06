@@ -534,10 +534,11 @@ window.getDefaultCommenter = function () {
     });
   }
 
+  /* The old comment icons (comment column, KPI cards, chart headers) are retired: comments now start from the corner triangle in cell_comments.js.
+     This only removes any icon left from an earlier render; the cell-comment script refreshes its own markers. */
   function updateRowBadges() {
-    updateTableBadges();
-    updateKPIBadges();
-    updateChartBadges();
+    Array.prototype.forEach.call(document.querySelectorAll('.sc-col-btn'), function (b) { b.remove(); });
+    if (window.cellCommentsRefresh) window.cellCommentsRefresh();
   }
 
 
@@ -1551,7 +1552,7 @@ window.getDefaultCommenter = function () {
       pubFab = document.createElement('button');
       pubFab.type = 'button'; pubFab.className = 'pub-fab'; pubFab.id = 'pub-fab'; pubFab.hidden = true;
       pubFab.setAttribute('aria-label', 'Open close commentary and Polaris Assistant'); pubFab.title = 'Close commentary and Polaris Assistant';
-      pubFab.innerHTML = '<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z"/></svg>';
+      pubFab.innerHTML = '<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z"/></svg><span>Polaris Assistant</span>';
       document.body.appendChild(pubFab);
       pubClose.addEventListener('click', function () { setPub(false, true); pubFab.focus(); });
       pubFab.addEventListener('click', function () { setPub(true, true); pubClose.focus(); });
@@ -1603,6 +1604,7 @@ window.getDefaultCommenter = function () {
 
     // RS Temp Discuss: a discussion thread (comment + replies) added to the close. Returns the list entry (an existing one is updated in place), or null when locked.
     window.pubHasEntry = function (entry) { return pubSeq.indexOf(entry) !== -1; };
+    window.pubRemoveEntry = function (entry) { if (pubApproved) return false; var i = pubSeq.indexOf(entry); if (i !== -1) { pubSeq.splice(i, 1); renderPub(); } return true; };
     window.pubAddThread = function (entry, label, text) {
       if (pubApproved) return null;
       pubShowList();
