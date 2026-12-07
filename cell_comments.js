@@ -28,6 +28,10 @@
     '.cm-pill .cm-add { border-left: 1px solid var(--border,#cdc7c2); font-size: 15px; font-weight: 700; padding: 0 10px; }',
     '.cm-pop { display: flex; flex-direction: column; position: fixed; z-index: 1260; width: 540px; max-width: calc(100vw - 16px); background: #fff; border: 1px solid var(--border,#cdc7c2); border-radius: 8px; box-shadow: var(--elevation-8,0 8px 16px rgba(38,35,33,.16)); font-family: var(--font-family,inherit); color: var(--text-primary,#262321); }',
     '.cm-pop::before { content: ""; position: absolute; top: -6px; right: var(--cm-arrow,24px); width: 10px; height: 10px; background: #fff; border-left: 1px solid var(--border,#cdc7c2); border-top: 1px solid var(--border,#cdc7c2); transform: rotate(45deg); }',
+    '.cm-pop::before { top: -7px !important; bottom: auto !important; left: var(--cm-arrow-x,40px) !important; right: auto !important; width: 12px !important; height: 12px !important; transform: rotate(45deg) !important; }',
+    '.cm-pop.cm-up::before { top: auto !important; bottom: -7px !important; transform: rotate(225deg) !important; }',
+    '.cm-pop.cm-side-l::before { top: var(--cm-arrow-y,40px) !important; bottom: auto !important; left: auto !important; right: -7px !important; transform: rotate(135deg) !important; }',
+    '.cm-pop.cm-side-r::before { top: var(--cm-arrow-y,40px) !important; bottom: auto !important; right: auto !important; left: -7px !important; transform: rotate(-45deg) !important; }',
     '.cm-pop.cm-noarrow::before { display: none; }',
     '.cm-pop.cm-up::before { top: auto; bottom: -6px; transform: rotate(225deg); }',
     '.cm-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border,#cdc7c2); }',
@@ -416,16 +420,36 @@
      It sits under the cell, right-aligned to it, kept clear of the Close Commentary panel; if there is not room below it is lifted just enough to fit. */
   function place() {
     if (!popCell || pop.hidden) return;
-    var r = popCell.getBoundingClientRect(), w = Math.min(540, innerWidth - 16);
-    var pp = document.getElementById('pub-panel'), lim = (pp && !pp.hidden) ? pp.getBoundingClientRect().left - 8 : innerWidth - 8;
-    var left = Math.max(8, Math.min(r.right - w, lim - w)), top = r.bottom + 8, room = innerHeight - 16;
-    pop.style.width = w + 'px'; pop.style.maxHeight = room + 'px';
-    var h = Math.min(pop.offsetHeight, room), want = Math.min(520, room);       /* reserve space so a growing thread does not push it later */
-    top = Math.max(8, Math.min(top, innerHeight - Math.max(h, want) - 8));
-    pop.style.left = left + 'px'; pop.style.top = top + 'px';
-    pop.classList.remove('cm-up');
-    pop.style.setProperty('--cm-arrow', Math.max(12, Math.min(w - 24, left + w - (r.right - 18))) + 'px');
-    pop.classList.toggle('cm-noarrow', top < r.bottom + 4);
+    var r = popCell.getBoundingClientRect(), GAP = 12, M = 8, w = Math.min(540, innerWidth - 2 * M);
+    var pp = document.getElementById('pub-panel'), rim = (pp && !pp.hidden) ? pp.getBoundingClientRect().left - M : innerWidth - M;
+    pop.style.width = w + 'px'; pop.style.maxHeight = ''; pop.style.left = '0px'; pop.style.top = '0px';
+    var nat = pop.offsetHeight, need = Math.min(nat, innerHeight - 2 * M);
+    var below = innerHeight - r.bottom - GAP - M, above = r.top - GAP - M;
+    var mode = 'below';
+    if (below >= Math.min(need, 380)) mode = 'below';
+    else if (above >= Math.min(need, 380)) mode = 'above';
+    else if (r.left - GAP - M >= w) mode = 'left';
+    else if (rim - r.right - GAP >= w) mode = 'right';
+    else mode = below >= above ? 'below' : 'above';
+    var left, top, cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    pop.classList.remove('cm-up', 'cm-side-l', 'cm-side-r', 'cm-noarrow');
+    if (mode === 'below' || mode === 'above') {
+      var room = mode === 'below' ? below : above, hh = Math.min(nat, room);
+      pop.style.maxHeight = Math.max(160, room) + 'px';
+      hh = Math.min(pop.offsetHeight, Math.max(160, room));
+      left = Math.max(M, Math.min(cx - w / 2, rim - w));
+      top = mode === 'below' ? r.bottom + GAP : r.top - GAP - hh;
+      if (mode === 'above') pop.classList.add('cm-up');
+      pop.style.setProperty('--cm-arrow-x', Math.max(14, Math.min(w - 30, cx - left - 6)) + 'px');
+    } else {
+      pop.style.maxHeight = (innerHeight - 2 * M) + 'px';
+      var h2 = Math.min(pop.offsetHeight, innerHeight - 2 * M);
+      top = Math.max(M, Math.min(cy - h2 / 2, innerHeight - h2 - M));
+      left = mode === 'left' ? r.left - GAP - w : r.right + GAP;
+      pop.classList.add(mode === 'left' ? 'cm-side-l' : 'cm-side-r');
+      pop.style.setProperty('--cm-arrow-y', Math.max(14, Math.min(h2 - 30, cy - top - 6)) + 'px');
+    }
+    pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
     placed = true;
   }
   function openPop(td) {
