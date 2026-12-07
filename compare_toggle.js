@@ -16,6 +16,7 @@
   if (!anchor || document.getElementById('compareMode')) return;
 
   var KEY = 'polaris.compare';
+  try { var qc = /[?&]cm=([A-Z,]+)/.exec(location.search), qy = /[?&]yoy=([01])/.exec(location.search); if (qc) sessionStorage.setItem(KEY, qc[1]); if (qy) sessionStorage.setItem(KEY + '.yoy', qy[1]); } catch (e) {}
   var M = [['AP', 'Act vs. Plan'], ['AF', 'Act vs. Fcst'], ['FP', 'Fcst vs. Plan']];
   var on = { AP: true, YY: true }; /* YY = YoY, switched from the YoY button in the Month / QTD / YTD / FY toggle */ /* several can be on at once; Act vs. Plan on at load */
   try { var s = sessionStorage.getItem(KEY); if (s) { var o = {}; s.split(',').forEach(function (k) { if (/^(AP|AF|FP)$/.test(k)) o[k] = true; }); if (Object.keys(o).length) on = o; } } catch (e) {}

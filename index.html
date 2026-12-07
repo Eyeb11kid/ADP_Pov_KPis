@@ -2268,7 +2268,7 @@ CFST:END -->
       }
       tbl.addEventListener('click', function (e) {
         var row = e.target.closest('tr[data-href]');
-        if (row && !e.target.closest('a, button')) { window.location.href = row.getAttribute('data-href'); return; }
+        if (row && !e.target.closest('a, button')) { if (window.getSelection && String(window.getSelection())) return; var lk = row.querySelector('a.bu-link'); if (lk) lk.click(); else window.location.href = row.getAttribute('data-href'); return; }
         var b = e.target.closest('.wp-xt');
         if (!b) return;
         setOpen(b, b.getAttribute('aria-expanded') !== 'true');
@@ -2683,5 +2683,6 @@ CFST:END -->
 <script src="rs_table_tools.js"></script>
 <script src="rs_close_panel.js"></script>
 <script src="polaris_header.js"></script>
+<script src="wp_sort.js" defer></script>
 </body>
 </html>

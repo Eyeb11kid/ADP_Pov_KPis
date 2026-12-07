@@ -46,7 +46,7 @@
         (kids[p] = kids[p] || []).push(r);
       });
     }
-    function cell(r, i) { return r.children[r.children.length - heads.length + i]; }
+    function cell(r, i) { if (i === -2) return r.cells[0]; return r.children[r.children.length - heads.length + i]; }
     function order() {
       var out = [];
       function walk(parentId, sortable) {
@@ -56,7 +56,7 @@
           var last = top ? [] : list.filter(function (r) { return r.classList.contains('xk-total') || r.classList.contains('xk-sect'); });
           var first = top ? [] : list.filter(function (r) { return r.classList.contains('xk-band'); });
           var free = list.filter(function (r) { return last.indexOf(r) < 0 && first.indexOf(r) < 0; });
-          var v = function (r) { var c = cell(r, state.col); return c ? val(c.textContent) : null; };
+          var v = function (r) { var c = cell(r, state.col); if (!c) return null; var t = c.textContent; if (state.col === -2) { var l = c.querySelector('.wp-ltx'); t = l ? l.textContent : t.replace(/^\s*[+\u2212-]\s*(?=\D)/, ''); return t.trim() ? { s: t.trim() } : null; } return val(t); };
           free.sort(function (a, b) {
             var x = v(a), y = v(b);
             if (!x && !y) return a._o - b._o;
@@ -80,15 +80,22 @@
     }
     function apply() {
       (state.dir ? order() : rows.slice().sort(function (a, b) { return a._o - b._o; })).forEach(function (r) { tbody.appendChild(r); });
-      heads.forEach(function (h, i) {
+      (labTh ? heads.concat([labTh]) : heads).forEach(function (h, k) {
+        var i = h === labTh ? -2 : k;
         if (!h.querySelector('.wp-sort')) return;
         h.setAttribute('aria-sort', i === state.col && state.dir ? (state.dir > 0 ? 'ascending' : 'descending') : 'none');
         h.querySelector('.wp-sort-ic path').setAttribute('d', i === state.col && state.dir < 0 ? DOWN : UP);
       });
     }
 
+    var labTh = null;
+    (function () { // the row-label column header (spans the header rows, so it is not in the leaf row)
+      var f = thead.rows[0] && thead.rows[0].cells[0];
+      if (f && f.parentNode !== hrow && !f.classList.contains('wp-cc') && f.textContent.trim() && !f.querySelector('button, a')) labTh = f;
+    })();
     collect();
-    heads.forEach(function (h, i) {
+    (labTh ? heads.concat([labTh]) : heads).forEach(function (h, k) {
+      var i = h === labTh ? -2 : k;
       if (h.classList.contains('wp-cc') || h.querySelector('button, a') || !h.textContent.trim()) return;
       var b = document.createElement('button'), ta = window.getComputedStyle(h).textAlign;
       b.type = 'button'; b.className = 'wp-sort';

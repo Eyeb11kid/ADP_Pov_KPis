@@ -11,6 +11,7 @@
 
   var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast'], ['PF', 'Published Forecast']];
   var cur = 'WF';
+  try { var qf = /[?&]fv=(WF|PF)\b/.exec(location.search); if (qf) sessionStorage.setItem(KEY, qf[1]); } catch (e) {}
   try { var s = sessionStorage.getItem(KEY); if (s === 'WF' || s === 'PF') cur = s; } catch (e) {}
 
   var seg = document.createElement('div');
@@ -64,6 +65,12 @@
   }
   function factor(r, c) { var h = Math.sin((r + 1) * 12.9898 + (c + 1) * 78.233) * 43758.5453; h -= Math.floor(h); return 1 + 0.004 + 0.012 * h; }
 
+  function setLabel(th, label) {
+    var host = th.querySelector('.wp-sort') || th, n = null;
+    for (var c = host.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) { n = c; break; }
+    if (n) n.nodeValue = label; else host.insertBefore(document.createTextNode(label), host.firstChild);
+    if (host !== th) host.setAttribute('aria-label', 'Sort by ' + label);
+  }
   function table(tbl) {
     var leaf = tbl.querySelector('thead tr.wp-col-row'); if (!leaf) return;
     var ths = Array.prototype.slice.call(leaf.children), PF = cur === 'PF';
@@ -73,11 +80,11 @@
       var t = (th.textContent || '').trim();
       if (th.hasAttribute('data-fc') || /^Fcst$/i.test(t)) {
         th.setAttribute('data-fc', '1');
-        if (th.textContent !== label) th.textContent = label;
+        if ((th.textContent || '').trim() !== label) setLabel(th, label);
         fcols.push(i);
       } else if (/^Var (\$|%) vs (FC|WF|PF)$/.test(t)) {
         var nl = 'Var ' + /^Var (\$|%)/.exec(t)[1] + ' vs ' + vs;
-        if (t !== nl) th.textContent = nl;
+        if (t !== nl) setLabel(th, nl);
       }
     });
     if (!fcols.length) return;

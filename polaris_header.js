@@ -717,10 +717,30 @@
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || a.hasAttribute('data-pf-skip')) return;
     var href = a.getAttribute('href');
     if (!/^[A-Za-z0-9_\-]+\.html$/.test(href) || !inList(KNOWN_FILES, href)) return;
-    a.setAttribute('href', withState(href) + (/^[a-z]+=[A-Za-z0-9_-]+$/.test(a.getAttribute('data-pf-q') || '') ? '&' + a.getAttribute('data-pf-q') : ''));
+    var extra = '';
+    try {
+      var fv = window.polarisForecast || sessionStorage.getItem('polaris.forecast'), cm = sessionStorage.getItem('polaris.compare'), yy = sessionStorage.getItem('polaris.compare.yoy');
+      if (fv === 'WF' || fv === 'PF') extra += '&fv=' + fv;
+      if (cm && /^[A-Z,]+$/.test(cm)) extra += '&cm=' + cm;
+      if (yy === '0' || yy === '1') extra += '&yoy=' + yy;
+    } catch (e) { /* ignore */ }
+    a.setAttribute('href', withState(href) + extra + (/^[a-z]+=[A-Za-z0-9_-]+$/.test(a.getAttribute('data-pf-q') || '') ? '&' + a.getAttribute('data-pf-q') : ''));
+    if (!a.hasAttribute('data-pf-line') && /\b(bu-link|line-link)\b/.test(a.className)) a.setAttribute('data-pf-line', (a.textContent || '').trim());
     var line = a.getAttribute('data-pf-line');
     if (line) store(CONFIG.pendingKey, { from: PAGE.code, label: line.slice(0, 79) });
   }, true);
+
+
+  /* drill-through row labels: real links, chevron shown on row hover / keyboard focus */
+  (function () {
+    var st = document.createElement('style');
+    st.textContent = '.wp-grid a.bu-link,.wp-grid a.line-link{color:var(--link,#324fa5);text-decoration:none;cursor:pointer}' +
+      '.wp-grid a.bu-link::after,.wp-grid a.line-link::after{content:"\\203A";display:inline-block;margin-left:6px;font-weight:700;font-size:1.2em;line-height:1;vertical-align:-1px;color:var(--link,#324fa5);opacity:0;transform:translateX(-3px);transition:opacity .12s,transform .12s}' +
+      '.wp-grid tr:hover a.bu-link,.wp-grid tr:hover a.line-link,.wp-grid a.bu-link:hover,.wp-grid a.line-link:hover{text-decoration:underline}' +
+      '.wp-grid tr:hover a.bu-link::after,.wp-grid tr:hover a.line-link::after,.wp-grid a.bu-link:focus-visible::after,.wp-grid a.line-link:focus-visible::after{opacity:1;transform:none}' +
+      '.wp-grid a.bu-link:focus-visible,.wp-grid a.line-link:focus-visible{outline:none;box-shadow:0 0 0 1px #fff,0 0 0 3px #476bc3;border-radius:2px}';
+    document.head.appendChild(st);
+  })();
 
   /* ============================================================ RESTRICTED STATE */
   function applyAccess() {
