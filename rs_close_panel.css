@@ -973,3 +973,28 @@ body.pub-open .kpi-sec-v { white-space: normal; }
 .sc-cmt-text.rc-rich { overflow-y: auto; max-height: 240px; white-space: pre-wrap; overflow-wrap: anywhere; resize: none; }
 .headline-kpi-bar > .sc-inline-host { margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; }
 .charts-row + .sc-inline-host { margin-top: 20px; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Time-period groups (Month / QTD / YTD): expandable rows with a caret */
+.pub-period { margin-top: 4px; padding: 6px 8px 6px 4px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; font-size: var(--fs-14, 14px); }
+.pub-period + .pub-period, .pub-item + .pub-period, .pub-empty + .pub-period { margin-top: 10px; }
+.pub-period .pub-item-row { align-items: center; }
+.pub-period .pub-item-body { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pub-period.pub-editing .pub-item-body { display: block; }
+.pub-period-n { order: 2; font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--text-muted); }
+.pub-caret { all: unset; box-sizing: border-box; flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; color: var(--text-secondary); cursor: pointer; }
+.pub-caret svg { transition: transform .15s ease; }
+.pub-caret[aria-expanded="true"] svg { transform: rotate(90deg); }
+.pub-caret:hover { background: var(--surface-accent); color: var(--action); }
+.pub-caret:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.pub-period-add { all: unset; box-sizing: border-box; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; color: var(--link); font-size: 16px; font-weight: var(--fw-bold); cursor: pointer; }
+.pub-period-add:hover { background: var(--surface-info); color: var(--action-active); }
+.pub-period-add:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.pub-period-empty { margin-left: -8px; font-style: italic; }
+.pub-list li[hidden] { display: none; }
+
+/* Polaris Assistant: only as tall as the suggested questions + ask box (no coaching tip); grows with the conversation up to half the panel, then scrolls */
+.pub-assist { flex: 0 1 auto; max-height: 50%; }
+.pub-assist #ai-feed { flex: 0 1 auto; padding-top: 8px; }
+.pub-panel.pub-max-assist .pub-assist { flex: 1 1 0; max-height: none; }
+.pub-panel.pub-max-assist .pub-assist #ai-feed { flex: 1 1 auto; }
+.pub-panel.pub-min-assist .pub-assist { flex: none; }

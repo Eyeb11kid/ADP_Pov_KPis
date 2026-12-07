@@ -260,7 +260,7 @@
   function sendToClose(td, c) {
     if (!window.pubAddThread) { alert('The Close Commentary panel is not available on this page.'); return false; }
     var lab = info(td).lab, e = null;
-    try { e = window.pubAddThread(inClose(c) ? pubEntries[c.id] : null, lab, closeText(td, c)); } catch (x) { if (window.console) console.error(x); alert('Could not add to Close Commentary: ' + x.message); return false; }
+    try { e = window.pubAddThread(inClose(c) ? pubEntries[c.id] : null, lab, closeText(td, c), info(td).colL); } catch (x) { if (window.console) console.error(x); alert('Could not add to Close Commentary: ' + x.message); return false; }
     if (!e) { alert('Close Commentary is locked (approved), so this comment stays on the cell only.'); return false; }
     pubEntries[c.id] = e; toast('Added to Close Commentary'); try { if (window.rsUpdateBadges) window.rsUpdateBadges(); } catch (x) {}
     return true;

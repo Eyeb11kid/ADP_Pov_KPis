@@ -29,7 +29,7 @@
   var BU = window.RS_PANEL_CFG.BU, BU_FULL = window.RS_PANEL_CFG.BU_FULL, NAS_TEXT = window.RS_PANEL_CFG.NAS_TEXT;
   var shell = document.querySelector('.shell');
   if (!shell || document.getElementById('pub-panel')) return;
-  shell.insertAdjacentHTML('beforeend', "  <!-- Published commentary panel: squeezes the main content from the right -->\n  <aside class=\"pub-panel\" id=\"pub-panel\" aria-label=\"September Close commentary\" hidden>\n    <div class=\"pub-top\">\n    <div class=\"pub-hdr\">\n      <span class=\"pub-title-wrap\">\n        <span class=\"pub-title\" id=\"pub-title\">September Close Commentary</span>\n      </span>\n      <span class=\"pub-hdr-btns\">\n        <button type=\"button\" class=\"pub-expand pub-min\" id=\"pub-min-top\" data-min=\"false\" aria-label=\"Minimise Close Commentary\" title=\"Minimise\">\n          <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10\"/></svg>\n        </button>\n        <button type=\"button\" class=\"pub-expand\" id=\"pub-expand-top\" aria-expanded=\"false\" aria-label=\"Expand Close Commentary\" title=\"Expand\">\n          <svg class=\"ic-expand\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2H14v4.5M6.5 14H2V9.5M14 2L9 7M2 14l5-5\"/></svg>\n          <svg class=\"ic-collapse\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6.5H9.5V2M2 9.5h4.5V14M9.5 6.5L14 2M6.5 9.5L2 14\"/></svg>\n        </button>\n      </span>\n    </div>\n\n    <div class=\"pub-tools\"><button type=\"button\" class=\"rc-link\" id=\"pub-add-link\">Add section</button><button type=\"button\" class=\"rc-link\" id=\"pub-add-comment\">Add comment</button><span class=\"pub-tools-end\"><button type=\"button\" class=\"rc-btn pub-sm\" id=\"pub-view\" title=\"Open a printable HTML version of the close commentary in a new window\">View</button><button type=\"button\" class=\"rc-btn pub-sm\" id=\"pub-approve\" aria-pressed=\"false\" title=\"Approve and lock the close commentary\">Approve</button></span></div>\n    <div class=\"pub-approved-note\" id=\"pub-approved-note\" role=\"status\" hidden></div>\n    <div class=\"pub-add-form\" id=\"pub-add-form\" hidden>\n      <input type=\"text\" class=\"pub-add-input\" id=\"pub-add-input\" aria-label=\"Section name\" maxlength=\"120\" autocomplete=\"off\">\n      <button type=\"button\" class=\"rc-btn rc-primary pub-save\" id=\"pub-add-save\">Save</button>\n    </div>\n    <ul class=\"pub-list\" id=\"pub-list\"></ul>\n    </div>\n    <!-- Polaris Assistant: inline below the commentary (50% of the panel height) -->\n    <section class=\"pub-assist\" aria-label=\"Polaris Assistant\">\n      <div class=\"pub-assist-hdr\">\n        <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z\"/></svg>\n        <span>Polaris Assistant</span>\n        <button type=\"button\" class=\"pub-expand pub-min pub-expand-end\" id=\"pub-min-assist\" data-min=\"false\" aria-label=\"Minimise Polaris Assistant\" title=\"Minimise\">\n          <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10\"/></svg>\n        </button>\n        <button type=\"button\" class=\"pub-expand\" id=\"pub-expand-assist\" aria-expanded=\"false\" aria-label=\"Expand Polaris Assistant\" title=\"Expand\">\n          <svg class=\"ic-expand\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2H14v4.5M6.5 14H2V9.5M14 2L9 7M2 14l5-5\"/></svg>\n          <svg class=\"ic-collapse\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6.5H9.5V2M2 9.5h4.5V14M9.5 6.5L14 2M6.5 9.5L2 14\"/></svg>\n        </button>\n      </div>\n  <div class=\"pub-assist-pane\" id=\"pane-ai\">\n    <!-- Chat feed — scrolls as conversation grows -->\n    <div id=\"ai-feed\">\n\n      <!-- Featured insight (Waypoint info banner) -->\n      <div id=\"ai-intro\" class=\"ai-banner\">\n        <svg class=\"ai-banner-icon\" viewBox=\"0 0 16 16\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm.75 10.5h-1.5v-4h1.5v4zM8 6.25a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8z\"/></svg>\n        <div class=\"ai-banner-txt\">\n          <div class=\"ai-section-label\">Coaching tip</div>\n          <div class=\"ai-banner-body\">Use the Polaris Assistant to ask questions about the close and get help drafting your commentary.</div>\n          \n        </div>\n      </div>\n\n      <!-- Seed prompts (replaced by follow-ups after first Q) -->\n      <div id=\"ai-seed-label\" class=\"ai-section-label\">Suggested questions</div>\n      <div id=\"ai-prompts\"></div>\n      <button type=\"button\" id=\"ai-show-more\">Show more questions ▾</button>\n\n      <!-- Conversation turns appended here by JS -->\n      <div id=\"ai-convo\"></div>\n\n    </div>\n\n    <!-- Pinned ask-input footer -->\n    <div class=\"ai-footer\">\n      <div class=\"ai-ask-row\">\n        <textarea id=\"ai-free-input\" class=\"ask-input\" placeholder=\"Ask a question about September close…\"></textarea>\n        <button type=\"button\" id=\"ai-free-submit\">Ask →</button>\n      </div>\n    </div>\n  </div>\n    </section>\n  </aside>\n");
+  shell.insertAdjacentHTML('beforeend', "  <!-- Published commentary panel: squeezes the main content from the right -->\n  <aside class=\"pub-panel\" id=\"pub-panel\" aria-label=\"September Close commentary\" hidden>\n    <div class=\"pub-top\">\n    <div class=\"pub-hdr\">\n      <span class=\"pub-title-wrap\">\n        <span class=\"pub-title\" id=\"pub-title\">September Close Commentary</span>\n      </span>\n      <span class=\"pub-hdr-btns\">\n        <button type=\"button\" class=\"pub-expand pub-min\" id=\"pub-min-top\" data-min=\"false\" aria-label=\"Minimise Close Commentary\" title=\"Minimise\">\n          <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10\"/></svg>\n        </button>\n        <button type=\"button\" class=\"pub-expand\" id=\"pub-expand-top\" aria-expanded=\"false\" aria-label=\"Expand Close Commentary\" title=\"Expand\">\n          <svg class=\"ic-expand\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2H14v4.5M6.5 14H2V9.5M14 2L9 7M2 14l5-5\"/></svg>\n          <svg class=\"ic-collapse\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6.5H9.5V2M2 9.5h4.5V14M9.5 6.5L14 2M6.5 9.5L2 14\"/></svg>\n        </button>\n      </span>\n    </div>\n\n    <div class=\"pub-tools\"><button type=\"button\" class=\"rc-link\" id=\"pub-add-link\">Add section</button><button type=\"button\" class=\"rc-link\" id=\"pub-add-comment\">Add comment</button><span class=\"pub-tools-end\"><button type=\"button\" class=\"rc-btn pub-sm\" id=\"pub-view\" title=\"Open a printable HTML version of the close commentary in a new window\">View</button><button type=\"button\" class=\"rc-btn pub-sm\" id=\"pub-approve\" aria-pressed=\"false\" title=\"Approve and lock the close commentary\">Approve</button></span></div>\n    <div class=\"pub-approved-note\" id=\"pub-approved-note\" role=\"status\" hidden></div>\n    <div class=\"pub-add-form\" id=\"pub-add-form\" hidden>\n      <input type=\"text\" class=\"pub-add-input\" id=\"pub-add-input\" aria-label=\"Section name\" maxlength=\"120\" autocomplete=\"off\">\n      <button type=\"button\" class=\"rc-btn rc-primary pub-save\" id=\"pub-add-save\">Save</button>\n    </div>\n    <ul class=\"pub-list\" id=\"pub-list\"></ul>\n    </div>\n    <!-- Polaris Assistant: inline below the commentary, sized to the suggested questions -->\n    <section class=\"pub-assist\" aria-label=\"Polaris Assistant\">\n      <div class=\"pub-assist-hdr\">\n        <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z\"/></svg>\n        <span>Polaris Assistant</span>\n        <button type=\"button\" class=\"pub-expand pub-min pub-expand-end\" id=\"pub-min-assist\" data-min=\"false\" aria-label=\"Minimise Polaris Assistant\" title=\"Minimise\">\n          <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10\"/></svg>\n        </button>\n        <button type=\"button\" class=\"pub-expand\" id=\"pub-expand-assist\" aria-expanded=\"false\" aria-label=\"Expand Polaris Assistant\" title=\"Expand\">\n          <svg class=\"ic-expand\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9.5 2H14v4.5M6.5 14H2V9.5M14 2L9 7M2 14l5-5\"/></svg>\n          <svg class=\"ic-collapse\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6.5H9.5V2M2 9.5h4.5V14M9.5 6.5L14 2M6.5 9.5L2 14\"/></svg>\n        </button>\n      </div>\n  <div class=\"pub-assist-pane\" id=\"pane-ai\">\n    <!-- Chat feed — scrolls as conversation grows -->\n    <div id=\"ai-feed\">\n\n      <!-- Seed prompts (replaced by follow-ups after first Q) -->\n      <div id=\"ai-seed-label\" class=\"ai-section-label\">Suggested questions</div>\n      <div id=\"ai-prompts\"></div>\n      <button type=\"button\" id=\"ai-show-more\">Show more questions ▾</button>\n\n      <!-- Conversation turns appended here by JS -->\n      <div id=\"ai-convo\"></div>\n\n    </div>\n\n    <!-- Pinned ask-input footer -->\n    <div class=\"ai-footer\">\n      <div class=\"ai-ask-row\">\n        <textarea id=\"ai-free-input\" class=\"ask-input\" placeholder=\"Ask a question about September close…\"></textarea>\n        <button type=\"button\" id=\"ai-free-submit\">Ask →</button>\n      </div>\n    </div>\n  </div>\n    </section>\n  </aside>\n");
   document.body.insertAdjacentHTML('beforeend', "<!-- Row Commentary In-Page Modal Dialog -->\n<div id=\"sc-modal-backdrop\" class=\"sc-modal-backdrop\" hidden>\n  <div class=\"sc-modal-card\" id=\"sc-comment-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"sc-modal-title\">\n    <div class=\"sc-modal-hdr\">\n      <div class=\"sc-modal-hdr-l\">\n        <div class=\"sc-modal-title\" id=\"sc-modal-title\">Row Commentary</div>\n        <div class=\"sc-modal-subtitle\">Line Item: <b id=\"sc-modal-target-label\"></b></div>\n      </div>\n      <button type=\"button\" class=\"sc-modal-close\" id=\"sc-modal-close-btn\" aria-label=\"Close dialog\">\n        <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 3l8 8M11 3l-8 8\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>\n      </button>\n    </div>\n\n    <div class=\"sc-modal-body\">\n      <!-- Composer section -->\n      <div class=\"sc-modal-composer\">\n        <textarea id=\"sc-modal-textarea\" class=\"sc-cmt-text\" placeholder=\"Add commentary. Type @ to tag a colleague.\" aria-label=\"Row commentary text\"></textarea>\n      </div>\n\n      <!-- Thread list section -->\n      <div class=\"sc-modal-thread-section\">\n        <div class=\"sc-modal-thread-hdr\">\n          <span class=\"sc-modal-thread-title\">Comments &amp; Discussion</span>\n          <span class=\"sc-modal-thread-count\" id=\"sc-modal-thread-count\">0 comments</span>\n        </div>\n        <div class=\"sc-cmt-list\" id=\"sc-modal-cmt-list\"></div>\n      </div>\n    </div>\n\n    <!-- Footer: Secondary (Cancel) + Primary (Save) per Waypoint Modal -->\n    <div class=\"sc-modal-footer\">\n      <button type=\"button\" class=\"btn-sm\" id=\"sc-modal-cancel-btn\">Cancel</button>\n      <button type=\"button\" class=\"btn-sm btn-save-reply\" id=\"sc-modal-save-btn\">Save commentary</button>\n    </div>\n  </div>\n</div>\n\n<!-- Mention dropdown menu -->\n<div id=\"at-mention-menu\" role=\"listbox\" aria-label=\"Mention a colleague\">\n  <div class=\"at-mention-header\">Mention a colleague</div>\n</div>\n\n");
 })();
 
@@ -1094,14 +1094,47 @@ window.getDefaultCommenter = function () {
       for (var i = 0; i < PUB_THEMES.length; i++) if (PUB_THEMES[i][1].test(s)) return PUB_THEMES[i][0];
       return 'Other';
     }
-    function pubPlace(entry, label, text) {
+    // Time-period groups (Month / QTD / YTD): expandable rows at the top level of the list; theme sections and comments sit under them.
+    // {pgroup:'M'|'Q'|'Y', section:true, text, collapsed}. A comment from a table cell goes to the period of its column; everything else starts in Month.
+    var PUB_PER_KEYS = ['M', 'Q', 'Y'], PUB_MON3 = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function pubPerDefault(k) {
+      if (k !== 'M') return k === 'Q' ? 'QTD' : 'YTD';
+      var st = window.PolarisHeader && window.PolarisHeader.getState && window.PolarisHeader.getState();
+      var m = st && /^\d{4}-(\d{2})$/.test(st.per) ? PUB_MON3[+st.per.slice(5, 7) - 1] : 'Sep';
+      return 'Month (' + m + ')';
+    }
+    function pubPerOf(label, text, per) {
+      if (per && /^[MQY]$/.test(per)) return per;
+      var s = String(per || '') + ' ' + (/^\[([^\]]+)\]/.exec(String(text || '')) || ['', ''])[1];
+      if (/(^|\s)(QTD|Q[1-4]\b|quarter)/i.test(s)) return 'Q';
+      if (/(^|\s)(YTD|FY|ROY|full year|year to date)/i.test(s)) return 'Y';
+      return 'M';
+    }
+    function pubGroup(k) { for (var i = 0; i < pubSeq.length; i++) if (pubSeq[i].pgroup === k) return i; return -1; }
+    function pubGroupEnd(gi) { var i = gi + 1; while (i < pubSeq.length && !pubSeq[i].pgroup) i++; return i; }
+    function pubGroupOf(entry) { var g = null; for (var i = 0; i < pubSeq.length; i++) { if (pubSeq[i].pgroup) g = pubSeq[i].pgroup; if (pubSeq[i] === entry) return g; } return null; }
+    function pubEnsureGroups() {
+      PUB_PER_KEYS.forEach(function (k, n) {
+        if (pubGroup(k) !== -1) return;
+        var g = { section: true, pgroup: k, text: pubPerDefault(k), collapsed: false, editing: false };
+        var nx = -1; for (var j = n + 1; j < PUB_PER_KEYS.length && nx === -1; j++) nx = pubGroup(PUB_PER_KEYS[j]);
+        if (nx === -1) pubSeq.push(g); else pubSeq.splice(nx, 0, g);
+      });
+      if (pubSeq.length && !pubSeq[0].pgroup) { var loose = []; while (pubSeq.length && !pubSeq[0].pgroup) loose.push(pubSeq.shift()); var e = pubGroupEnd(0); Array.prototype.splice.apply(pubSeq, [e, 0].concat(loose)); }
+    }
+    function pubPlace(entry, label, text, per) {
+      pubEnsureGroups();
+      var gi = pubGroup(pubPerOf(label, text, per)), end = pubGroupEnd(gi), i, at = -1;
+      pubSeq[gi].collapsed = false; // open the period the comment lands in
+      if (!label && !text) { pubSeq.splice(end, 0, entry); return; } // a free comment with nothing to match goes to the end of its period
       var theme = pubTheme(label) !== 'Other' ? pubTheme(label) : pubTheme(text);
-      if (!label && !text) { pubSeq.push(entry); return; } // a free comment with nothing to match stays at the end
-      var at = -1, i;
-      for (i = 0; i < pubSeq.length; i++) if (pubSeq[i].section && pubPlain(pubSeq[i].text).trim().toLowerCase() === theme.toLowerCase()) { at = i; break; }
-      if (at === -1) { pubSeq.push({ section: true, text: theme, editing: false }); pubSeq.push(entry); return; }
-      for (i = at + 1; i < pubSeq.length && !pubSeq[i].section; i++) {}
+      for (i = gi + 1; i < end; i++) if (pubSeq[i].section && pubPlain(pubSeq[i].text).trim().toLowerCase() === theme.toLowerCase()) { at = i; break; }
+      if (at === -1) { pubSeq.splice(end, 0, { section: true, text: theme, editing: false }, entry); return; }
+      for (i = at + 1; i < end && !pubSeq[i].section; i++) {}
       pubSeq.splice(i, 0, entry);
+    }
+    function pubRenamePeriods() { // follow the header month until a title has been edited by hand
+      pubSeq.forEach(function (g) { if (g.pgroup && !g.edited && !g.pubEditing) g.text = pubPerDefault(g.pgroup); });
     }
 
     function pubMove(from, to, after) {
@@ -1114,6 +1147,12 @@ window.getDefaultCommenter = function () {
     }
 
     function wirePubDrag(li, entry) {
+      if (entry.pgroup) { // a period row is not moved; dropping on it puts the item first in that period
+        li.addEventListener('dragover', function (e) { if (!pubDrag || pubDrag.pgroup) return; e.preventDefault(); li.classList.add('pub-drop-after'); });
+        li.addEventListener('dragleave', function () { li.classList.remove('pub-drop-after'); });
+        li.addEventListener('drop', function (e) { if (!pubDrag) return; e.preventDefault(); pubMove(pubDrag, entry, true); });
+        return;
+      }
       li.draggable = true;
       li.addEventListener('dragstart', function (e) {
         pubDrag = entry;
@@ -1170,16 +1209,37 @@ window.getDefaultCommenter = function () {
       while (pubList.firstChild) pubList.removeChild(pubList.firstChild);
       syncPubSeq();
       updateRowBadges(); // the row comment counts in the table follow what is saved in this list
-      if (!pubSeq.length) {
-        pubList.appendChild(mkEl('li', 'pub-empty', 'No close commentary yet. Use the comment icon on a KPI, chart or table row to add a draft.'));
-        return;
-      }
+      pubEnsureGroups();
+      pubRenamePeriods();
+      var perCount = {}, perNow = null, perOpen = true;
+      pubSeq.forEach(function (c) { if (c.pgroup) perNow = c.pgroup; else if (!c.section && perNow) perCount[perNow] = (perCount[perNow] || 0) + 1; });
       pubSeq.forEach(function (c) {
-        var li = mkEl('li', c.section ? 'pub-item pub-section' : 'pub-item');
+        if (c.pgroup) perOpen = !c.collapsed;
+        var li = mkEl('li', c.pgroup ? 'pub-item pub-section pub-period' : c.section ? 'pub-item pub-section' : 'pub-item');
+        if (!c.pgroup && !perOpen && !c.pubEditing) li.hidden = true; // inside a collapsed period (kept in the DOM so print / PDF can still show it)
         var row = mkEl('div', 'pub-item-row');
         var body = mkEl('div', 'pub-item-body');
         var acts = [];
-        var custom = c.section || c.note, kindWord = c.section ? 'section' : 'comment';
+        var custom = c.section || c.note, kindWord = c.pgroup ? 'period title' : c.section ? 'section' : 'comment';
+        if (c.pgroup) {
+          var n = perCount[c.pgroup] || 0, car = mkEl('button', 'pub-caret');
+          car.type = 'button';
+          car.setAttribute('aria-expanded', c.collapsed ? 'false' : 'true');
+          car.setAttribute('aria-label', (c.collapsed ? 'Expand ' : 'Collapse ') + pubPlain(c.text) + ' commentary');
+          car.title = c.collapsed ? 'Expand' : 'Collapse';
+          car.innerHTML = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+          car.addEventListener('click', function () { c.collapsed = !c.collapsed; renderPub(); });
+          row.appendChild(car);
+          if (!c.pubEditing) body.appendChild(mkEl('span', 'pub-period-n', n === 1 ? '1 comment' : n + ' comments'));
+          if (!pubApproved && !c.pubEditing) {
+            var addP = mkEl('button', 'pub-act pub-period-add', '+');
+            addP.type = 'button';
+            addP.title = 'Add comment to ' + pubPlain(c.text);
+            addP.setAttribute('aria-label', 'Add comment to ' + pubPlain(c.text));
+            addP.addEventListener('click', function () { pubOpenDraft(undefined, undefined, c.pgroup); });
+            acts.push(addP);
+          }
+        }
         if (!c.section && (!c.note || c.rowLabel)) body.appendChild(mkEl('span', 'pub-item-ref', pubRef(c) + ': '));
         {
           if (c.pubEditing) {
@@ -1268,7 +1328,7 @@ window.getDefaultCommenter = function () {
         }
         if (c.kind === 'chart' || c.kind === 'kpi') body.appendChild(pubThumb(c));
         var del = mkEl('button', 'pub-del', '\u00D7');
-        if (c.pubEditing || pubApproved) del.hidden = true;
+        if (c.pubEditing || pubApproved || c.pgroup) del.hidden = true; // period rows cannot be deleted
         del.type = 'button';
         del.title = custom ? 'Delete ' + kindWord : 'Remove from published commentary';
         del.setAttribute('aria-label', custom ? 'Delete ' + kindWord + ' ' + c.text : 'Remove published commentary on ' + pubRef(c));
@@ -1281,6 +1341,7 @@ window.getDefaultCommenter = function () {
         li.appendChild(row);
         if (!c.pubEditing && !pubApproved) wirePubDrag(li, c);
         pubList.appendChild(li);
+        if (c.pgroup && !c.collapsed && !perCount[c.pgroup]) pubList.appendChild(mkEl('li', 'pub-empty pub-period-empty', 'No ' + pubPlain(c.text) + ' commentary yet.'));
       });
     }
 
@@ -1444,7 +1505,7 @@ window.getDefaultCommenter = function () {
         if (pubApproved) { pubBtn.textContent = 'Close is approved'; setTimeout(syncPubBtn, 2000); return; }
         var txt = insightText();
         if (pubEntry && pubSeq.indexOf(pubEntry) !== -1) { pubEntry.text = txt; pubEntry.editing = false; }
-        else { pubEntry = { note: true, src: 'ai', text: txt, editing: false }; pubSeq.push(pubEntry); }
+        else { pubEntry = { note: true, src: 'ai', text: txt, editing: false }; pubPlace(pubEntry, '', '', 'M'); }
         pubEntry.edited = insightEdited;
         renderPub();
       });
@@ -1490,7 +1551,9 @@ window.getDefaultCommenter = function () {
       var v = pubAddInput.value.trim();
       if (!v) { pubAddInput.focus(); return; }
       var sec = { section: true, text: v, editing: false };
-      pubSeq.push(sec);
+      pubEnsureGroups();
+      var mg = pubGroup('M'); pubSeq[mg].collapsed = false;
+      pubSeq.splice(pubGroupEnd(mg), 0, sec); // a new section starts in the Month period (drag it to another period)
       pubAddOpen(false);
       renderPub();
       pubReveal(sec);
@@ -1518,7 +1581,7 @@ window.getDefaultCommenter = function () {
       if (!m) return;
       setPubTitle(m + ' ' + PUB_TITLE_BU + ' Close Commentary');
     }
-    document.addEventListener('polaris:contextchange', function (e) { updatePubTitle(e.detail); });
+    document.addEventListener('polaris:contextchange', function (e) { updatePubTitle(e.detail); if (!pubPanel.hidden) renderPub(); });
     window.addEventListener('load', function () { updatePubTitle(); });
 
     // keep the fixed panel flush under the header, which scrolls off with the page
@@ -1605,12 +1668,12 @@ window.getDefaultCommenter = function () {
     // RS Temp Discuss: a discussion thread (comment + replies) added to the close. Returns the list entry (an existing one is updated in place), or null when locked.
     window.pubHasEntry = function (entry) { return pubSeq.indexOf(entry) !== -1; };
     window.pubRemoveEntry = function (entry) { if (pubApproved) return false; var i = pubSeq.indexOf(entry); if (i !== -1) { pubSeq.splice(i, 1); renderPub(); } return true; };
-    window.pubAddThread = function (entry, label, text) {
+    window.pubAddThread = function (entry, label, text, per) {
       if (pubApproved) return null;
       pubShowList();
       setPub(true);
       if (entry && pubSeq.indexOf(entry) !== -1) { entry.text = text; entry.edited = true; }
-      else { entry = { note: true, src: 'user', draft: false, rowLabel: label, text: text, editing: false }; pubPlace(entry, label, text); }
+      else { entry = { note: true, src: 'user', draft: false, rowLabel: label, text: text, editing: false }; pubPlace(entry, label, text, per); }
       renderPub();
       pubReveal(entry, true);
       return entry;
@@ -1618,16 +1681,18 @@ window.getDefaultCommenter = function () {
 
     // The comment icon on a table row: opens a draft comment for that row in the Close Commentary list.
     // Once saved it counts on the row's comment icon; removing it from the list removes the count.
-    function pubOpenDraft(label, extra) {
+    function pubOpenDraft(label, extra, per) {
       pubShowList();
       setPub(true);
       if (pubApproved) return; // approved = locked
-      var entry = pubSeq.filter(function (e) { return e.draft && e.rowLabel === label; })[0];
-      if (!entry) { entry = { note: true, src: 'user', draft: true, rowLabel: label, text: '', pubEditing: true }; for (var k in extra) entry[k] = extra[k]; pubPlace(entry, label, ""); }
+      var pk = pubPerOf(label, '', per); // Month unless a period is given (period row "+" or a table column)
+      var entry = pubSeq.filter(function (e) { return e.draft && e.rowLabel === label && pubGroupOf(e) === pk; })[0];
+      if (!entry) { entry = { note: true, src: 'user', draft: true, rowLabel: label, text: '', pubEditing: true }; for (var k in extra) entry[k] = extra[k]; pubPlace(entry, label, "", pk); }
+      else { var eg = pubGroup(pk); if (eg !== -1) pubSeq[eg].collapsed = false; }
       renderPub();
       pubReveal(entry);
     }
-    window.pubAddRowDraft = function (label) { pubOpenDraft(label); };
+    window.pubAddRowDraft = function (label, per) { pubOpenDraft(label, undefined, per); };
     // The comment icon on a KPI card or a chart header: same draft; a chart shows a snapshot under it, a KPI card shows its data as text.
     window.pubAddKpiDraft = function (box) {
       var k = kpis.filter(function (x) { return x.box === box; })[0];
@@ -1714,6 +1779,8 @@ window.getDefaultCommenter = function () {
         '.status{display:inline-block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:12px;background:#f7f6f4;color:#544e4a;border:1px solid #e3dfda}' +
         '.status.ok{background:#c2f2c3;color:#214017;border-color:#c2f2c3}' +
         'h2{margin:28px 0 4px;font-size:16px;font-weight:700;color:#121c4e;border-bottom:2px solid #e3dfda;padding-bottom:6px}' +
+        'h2.per{margin-top:32px;font-size:18px;border-bottom-color:#121c4e}' +
+        'h3{margin:18px 0 2px;font-size:14px;font-weight:700;color:#393533}' +
         '.item{margin:14px 0;padding-bottom:14px;border-bottom:1px solid #e3dfda;break-inside:avoid}' +
         '.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:12px;background:#c2f2c3;color:#214017}' +
         '.tag.ai{background:#e8effa;color:#324fa5}.tag.ai-edited{background:#e8effa;color:#324fa5;border:1px solid #324fa5}' +
@@ -1728,9 +1795,14 @@ window.getDefaultCommenter = function () {
         '<div class="bar"><span>Review copy · <b>Print / Save as PDF</b> opens the print dialog</span><div><button type="button" id="dl">Print / Save as PDF</button><button type="button" class="alt" id="cl">Close</button></div></div>' +
         '<div class="page"><div class="eyebrow">Project Polaris · ' + BU + ' BU · Close Commentary</div><h1>' + pubEsc(title) + '</h1><p class="sub">' + BU_FULL + ' · Generated ' + pubEsc(now) + '</p>' +
         (pubApproved ? '<span class="status ok">Approved by ' + pubEsc(pubApproved.by) + ' · ' + pubEsc(pubApproved.ts) + '</span>' : '<span class="status">Draft · not approved</span>');
-      if (!pubSeq.length) h += '<div class="empty" style="margin-top:24px">No close commentary has been added yet.</div>';
+      if (!n) h += '<div class="empty" style="margin-top:24px">No close commentary has been added yet.</div>';
+      var vCount = {}, vNow = null;
+      pubSeq.forEach(function (c) { if (c.pgroup) vNow = c.pgroup; else if (!c.section) vCount[vNow] = (vCount[vNow] || 0) + 1; });
+      var vSkip = false;
       pubSeq.forEach(function (c) {
-        if (c.section) { h += '<h2>' + pubHtml(c.text) + '</h2>'; return; }
+        if (c.pgroup) { vSkip = !vCount[c.pgroup]; if (!vSkip) h += '<h2 class="per">' + pubHtml(c.text) + '</h2>'; return; } // periods with no comments are left out
+        if (vSkip) return;
+        if (c.section) { h += '<h3>' + pubHtml(c.text) + '</h3>'; return; }
         var b = pubBadgeInfo(c), ref = (!c.note || c.kind) ? '<span class="ref">' + pubEsc(pubRef(c)) + ':</span> ' : '';
         var snap = c.kind === 'chart' ? '<div class="snap">' + c.svg + '</div>' : (c.kind === 'kpi' ? '<div class="kpidata">' + (c.data || []).map(function (l, i) { return '<div' + (i ? '' : ' class="v"') + '>' + pubEsc(l) + '</div>'; }).join('') + '</div>' : ''); // snapshots are this page's own markup
         h += '<div class="item"><p>' + ref + pubHtml(c.text) + '</p>' + snap +
@@ -1774,9 +1846,12 @@ window.getDefaultCommenter = function () {
       'NOI is **$2.2M (7.8%) above plan**: the revenue gain outweighs $1.3M of higher field expense.',
       'Revenue is **$3.7M (4.5%) above plan**, with Retention 40 bps ahead of plan.'
     ]).forEach(function (t, i) {
+      if (!i) pubSeq.push({ section: true, pgroup: 'M', text: pubPerDefault('M'), collapsed: false, editing: false });
       pubSeq.push({ section: true, text: PUB_THEMES[i][0], editing: false });
       pubSeq.push({ note: true, src: 'ai', text: t, editing: false });
     });
+    pubSeq.push({ section: true, pgroup: 'Q', text: pubPerDefault('Q'), collapsed: true, editing: false });
+    pubSeq.push({ section: true, pgroup: 'Y', text: pubPerDefault('Y'), collapsed: true, editing: false });
 
     setPub(true); // panel is open by default on load
   })();

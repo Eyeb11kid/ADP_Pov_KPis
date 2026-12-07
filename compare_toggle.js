@@ -1,4 +1,4 @@
-/* Comparison toggle in the blue sub-header: Act vs. Plan (default) | Act vs. Fcst | Fcst vs. Plan ; each is an on/off button and any combination can be on (at least one stays on).
+/* Comparison toggle in the blue sub-header: Act vs. Plan (default) | Act vs. Fcst ; each is an on/off button and any combination can be on (at least one stays on).
    Hides/shows columns in every .wp-grid table. Only period groups that carry an Actual column are filtered
    (Month, QTD, YTD); the Rest-of-year and FY groups are forecast-based and are left as they are.
    Rules, from each column header (text + tooltip):
@@ -17,9 +17,9 @@
 
   var KEY = 'polaris.compare';
   try { var qc = /[?&]cm=([A-Z,]+)/.exec(location.search), qy = /[?&]yoy=([01])/.exec(location.search); if (qc) sessionStorage.setItem(KEY, qc[1]); if (qy) sessionStorage.setItem(KEY + '.yoy', qy[1]); } catch (e) {}
-  var M = [['AP', 'Act vs. Plan'], ['AF', 'Act vs. Fcst'], ['FP', 'Fcst vs. Plan']];
+  var M = [['AP', 'Act vs. Plan'], ['AF', 'Act vs. Fcst']]; /* Fcst vs. Plan (Plan to Forecast) removed from the header toggle */
   var on = { AP: true, YY: true }; /* YY = YoY, switched from the YoY button in the Month / QTD / YTD / FY toggle */ /* several can be on at once; Act vs. Plan on at load */
-  try { var s = sessionStorage.getItem(KEY); if (s) { var o = {}; s.split(',').forEach(function (k) { if (/^(AP|AF|FP)$/.test(k)) o[k] = true; }); if (Object.keys(o).length) on = o; } } catch (e) {}
+  try { var s = sessionStorage.getItem(KEY); if (s) { var o = {}; s.split(',').forEach(function (k) { if (/^(AP|AF)$/.test(k)) o[k] = true; }); if (Object.keys(o).length) on = o; } } catch (e) {}
 
   try { if (sessionStorage.getItem(KEY + '.yoy') === '0') on.YY = false; } catch (e) {}
   var yoyBtn = null;
@@ -69,7 +69,7 @@
     return '';
   }
   var SHOW = { // kind -> modes in which it is visible
-    a: 'AP AF', p: 'AP FP', f: 'AF FP', vp: 'AP', vpf: 'AP FP', vf: 'AF', x: 'AP', y: 'YY'
+    a: 'AP AF', p: 'AP', f: 'AF', vp: 'AP', vpf: 'AP', vf: 'AF', x: 'AP', y: 'YY'
   };
 
   /* absolute column index of every header cell (handles rowspan/colspan) */
@@ -134,13 +134,13 @@
     });
   }
 
-  /* Working / Published only matters when a Forecast comparison (Act vs. Fcst or Fcst vs. Plan) is selected; otherwise it is disabled. */
+  /* Working / Published only matters when a Forecast comparison (Act vs. Fcst) is selected; otherwise it is disabled. */
   function syncWf(list) {
     var wf = document.getElementById('forecastVersion'); if (!wf) return;
-    var off = !(list.indexOf('AF') !== -1 || list.indexOf('FP') !== -1);
+    var off = list.indexOf('AF') === -1;
     wf.classList.toggle('is-disabled', off);
     wf.setAttribute('aria-disabled', off ? 'true' : 'false');
-    wf.title = off ? 'Select Act vs. Fcst or Fcst vs. Plan to choose Working or Published forecast' : '';
+    wf.title = off ? 'Select Act vs. Fcst to choose Working or Published forecast' : '';
     Array.prototype.forEach.call(wf.querySelectorAll('button'), function (b) { b.disabled = off; });
   }
   function set(announce) {
@@ -183,7 +183,7 @@
     '/* smart (forecast) columns: original soft orange tint, drawn on every cell of the column (header + all body rows incl. section/total rows), no transitions */',
     'html[data-fcst-focus] .wp-grid th.cv-fc{box-shadow:inset 0 3px 0 #db9431;background-color:#fdf3e4 !important;transition:none}',
     'html[data-fcst-focus] .wp-grid td.cv-fc{background-image:linear-gradient(rgba(219,148,49,.08),rgba(219,148,49,.08)) !important;background-repeat:no-repeat;background-size:100% 100%;transition:none}',
-    'html[data-fcst-focus] #compareMode button[data-m="AF"],html[data-fcst-focus] #compareMode button[data-m="FP"]{box-shadow:inset 0 -3px 0 #db9431}',
+    'html[data-fcst-focus] #compareMode button[data-m="AF"]{box-shadow:inset 0 -3px 0 #db9431}',
     '@media print{.cv-smart{display:none}}'
   ].join('');
   function ctx() {

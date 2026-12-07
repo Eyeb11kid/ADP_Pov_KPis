@@ -292,6 +292,10 @@ body.pf-fade main { transition: opacity .15s; opacity: .6; }
   .pdk-comm { font-size: 13px; line-height: 20px; columns: 1; }
   .pdk-comm ul, .pdk-comm ol { margin: 0; padding-left: 18px; }
   .pdk-comm li { break-inside: avoid; margin-bottom: 8px; }
+  .pdk-comm li[hidden] { display: list-item !important; }
+  .pdk-comm li.pub-section[hidden] { display: block !important; }
+  .pdk-comm .pub-period { margin-top: 12px; font-size: 15px; font-weight: 700; border-bottom: 2px solid #121c4e; list-style: none; }
+  .pdk-comm .pub-period-n, .pdk-comm .pub-period-empty, .pdk-comm .pub-caret { display: none !important; }
   .pdk-agenda { margin: 0 0 0 44px; padding: 0; font-size: 14px; line-height: 24px; columns: 1; }
   .pdk-deck .ri-btn, .pdk-deck .sc-col-btn, .pdk-deck .wp-filter-btn, .pdk-deck .ai-alert-close, .pdk-deck .wp-sort, .pdk-deck .cm-bell { display: none !important; }
   .pdk-deck .ai-alert-text { -webkit-line-clamp: unset !important; display: block !important; }
