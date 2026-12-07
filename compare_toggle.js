@@ -217,7 +217,10 @@
     var fy = document.querySelector('.app-subbar .fy-btn'), r = document.querySelector('header.chrome .chrome-r');
     if (!fy || !r) return;
     fy.style.margin = '0';
-    r.insertBefore(fy, r.firstChild);
+    var w = document.createElement('div');
+    w.className = 'chrome-c';
+    w.appendChild(fy);
+    r.parentNode.insertBefore(w, r);
   }
   if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
 })();
