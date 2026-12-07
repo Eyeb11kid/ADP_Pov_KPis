@@ -134,6 +134,7 @@
 <link rel="stylesheet" href="site_footer.css">
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="gl_table.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -208,6 +209,33 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="The 20 journal lines carry $220.3K of credits against $19.0K of debits, a net posted credit of $201.3K. This is in line with earned revenue and billings being posted to revenue accounts.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Credits Far Exceed Debits</div>
+            <div class="ai-alert-text">The 20 journal lines carry $220.3K of credits against $19.0K of debits, a net posted credit of $201.3K. This is in line with earned revenue and billings being posted to revenue accounts.</div>
+            <div class="ai-alert-source">AI Insight · Journal lines · Revenue Transaction Detail</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="Several lines are Manual Adjustment or Accrual Reverse entries (for example AR-ERISA advisory true-ups). Confirm supporting documentation before close.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Review Manual Adjustments and True-ups</div>
+            <div class="ai-alert-text">Several lines are Manual Adjustment or Accrual Reverse entries (for example AR-ERISA advisory true-ups). Confirm supporting documentation before close.</div>
+            <div class="ai-alert-source">AI Insight · JE category &amp; source analysis</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Interactive Search & Control Bar -->
     <div class="ctrl-bar">
@@ -815,5 +843,6 @@ window.RS_TABLE_TOOLS = {
 <script src="rs_table_tools.js"></script>
 <script src="rs_close_panel.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

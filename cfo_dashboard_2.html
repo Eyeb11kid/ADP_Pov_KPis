@@ -6,6 +6,7 @@
 <title>Corporate CFO Dashboard — ADP Project Polaris</title>
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 <link rel="stylesheet" href="figma_tokens.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -580,6 +581,34 @@
 
     <!-- Polaris Context bar (filters), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Adj EBIT margin is 27.5%, 240bps below Plan, as total expense is $80M over Plan while revenue beats by $62M (+1.2%). ES carries $56M of the overrun; PEO $24M.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Margin Squeeze — Expense Outpacing Revenue</div>
+            <div class="ai-alert-text">Adj EBIT margin is 27.5%, 240bps below Plan, as total expense is $80M over Plan while revenue beats by $62M (+1.2%). ES carries $56M of the overrun; PEO $24M.</div>
+            <div class="ai-alert-source">AI Insight · Close actuals, plan &amp; prior-year cadence</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+
+      <div class="ai-alert moderate" title="Client revenue retention is 92.1% (30bps below Plan) but New Business Bookings are +$16M and Net New Business +$62M to Plan, which more than offsets the retention gap this period.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Retention Slightly Soft — Bookings and NNB Ahead</div>
+            <div class="ai-alert-text">Client revenue retention is 92.1% (30bps below Plan) but New Business Bookings are +$16M and Net New Business +$62M to Plan, which more than offsets the retention gap this period.</div>
+            <div class="ai-alert-source">AI Insight · Retention, bookings &amp; starts / losses</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Headline banner -->
 <div class="cfo-banner">
@@ -1533,5 +1562,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

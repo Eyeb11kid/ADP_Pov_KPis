@@ -270,3 +270,29 @@ body.pf-fade main { transition: opacity .15s; opacity: .6; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   tr, .kpi, .wp-card { break-inside: avoid; }
 }
+
+/* ---- PDF as slides: deck is built by polaris_header.js and shown only while printing ---- */
+.pdk-deck { display: none; }
+@media print {
+  html.pdk-printing body > *:not(#pdk-deck) { display: none !important; }
+  html.pdk-printing #pdk-deck { display: block !important; }
+  .pdk-slide { box-sizing: border-box; width: 100%; min-height: 185mm; padding: 0; break-after: page; page-break-after: always; display: flex; flex-direction: column; font-family: var(--font-family); color: var(--text-primary, #1b1f23); }
+  .pdk-slide:last-child { break-after: auto; page-break-after: auto; }
+  .pdk-hd { border-bottom: 3px solid var(--action, #0f62fe); padding: 0 0 6px; margin-bottom: 10px; }
+  .pdk-h { font-size: 22px; font-weight: 700; letter-spacing: -.3px; }
+  .pdk-sub { font-size: 11px; color: var(--text-secondary, #5b6773); margin-top: 2px; }
+  .pdk-body { flex: 1 1 auto; overflow: visible; }
+  .pdk-fit { transform-origin: top left; }
+  .pdk-ft { margin-top: 8px; font-size: 10px; color: var(--text-muted, #6f7882); text-align: right; }
+  .pdk-cover { justify-content: center; padding: 0 40px; background: linear-gradient(90deg, var(--action-active, #0b3d91) 0 14px, transparent 14px); }
+  .pdk-cover-t { font-size: 38px; font-weight: 700; letter-spacing: -.8px; margin-left: 24px; }
+  .pdk-cover-s { font-size: 16px; margin: 8px 0 0 24px; color: var(--text-secondary, #5b6773); }
+  .pdk-cover-d { font-size: 12px; margin: 6px 0 22px 24px; color: var(--text-muted, #6f7882); }
+  .pdk-note { font-size: 13px; color: var(--text-secondary, #5b6773); margin: 0 0 10px; }
+  .pdk-comm { font-size: 13px; line-height: 20px; columns: 1; }
+  .pdk-comm ul, .pdk-comm ol { margin: 0; padding-left: 18px; }
+  .pdk-comm li { break-inside: avoid; margin-bottom: 8px; }
+  .pdk-agenda { margin: 0 0 0 44px; padding: 0; font-size: 14px; line-height: 24px; columns: 1; }
+  .pdk-deck .ri-btn, .pdk-deck .sc-col-btn, .pdk-deck .wp-filter-btn, .pdk-deck .ai-alert-close, .pdk-deck .wp-sort, .pdk-deck .cm-bell { display: none !important; }
+  .pdk-deck .ai-alert-text { -webkit-line-clamp: unset !important; display: block !important; }
+}

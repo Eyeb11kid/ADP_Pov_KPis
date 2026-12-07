@@ -406,6 +406,7 @@
 </style>
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -486,6 +487,33 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Field expense is $55.4M, $1.3M (2.5%) over Plan and +7.5% YoY. Total compensation is $1.0M (2.5%) over Plan, led by Traditional NAS salary at $0.5M over.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Field Expense Is the Driver</div>
+            <div class="ai-alert-text">Field expense is $55.4M, $1.3M (2.5%) over Plan and +7.5% YoY. Total compensation is $1.0M (2.5%) over Plan, led by Traditional NAS salary at $0.5M over.</div>
+            <div class="ai-alert-source">AI Insight · Expense Analysis · field expense by account</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="Total expense is only $0.4M (0.5%) over Plan in September and $1.9M (0.8%) under Plan YTD, while revenue is +3.4% to Plan. Other lines are offsetting the field overrun.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Total Expense Close to Plan Overall</div>
+            <div class="ai-alert-text">Total expense is only $0.4M (0.5%) over Plan in September and $1.9M (0.8%) under Plan YTD, while revenue is +3.4% to Plan. Other lines are offsetting the field overrun.</div>
+            <div class="ai-alert-source">AI Insight · Expense &amp; revenue cross-check</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Headline KPI strip omitted: RS-specific figures removed; NAS KPIs to be defined. -->
 
@@ -1050,5 +1078,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

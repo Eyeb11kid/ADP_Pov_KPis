@@ -3010,7 +3010,7 @@ window.getDefaultCommenter = function () {
     h += '<h2>Commentary (' + data.length + ')</h2>';
     if (!data.length) h += '<div class="empty">No commentary has been added yet.</div>';
     data.forEach(function (d) {
-      h += '<div class="item"><span class="tag' + (d.ai ? ' ai' : '') + '">' + esc(d.type) + '</span>' +
+      h += '<div class="item">' +
         (d.title ? '<h3>' + esc(d.title) + '</h3>' : '') +
         (d.html ? '<p>' + d.html + '</p>' : '') +
         (d.meta ? '<div class="meta">' + esc(d.meta) + '</div>' : '');
@@ -4299,5 +4299,6 @@ window.getDefaultCommenter = function () {
 })();
 </script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

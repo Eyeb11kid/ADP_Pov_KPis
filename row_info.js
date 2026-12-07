@@ -27,10 +27,10 @@
   }
 
   var st = document.createElement('style');
-  st.textContent = '.wp-grid .ri-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;vertical-align:-3px;border-radius:50%;color:#b7b0aa;cursor:help;flex:none}' +
-    '.wp-grid .ri-btn svg{width:14px;height:14px;display:block}' +
-    '.wp-grid tr:hover .ri-btn{color:#938c85}.wp-grid .ri-btn:hover,.wp-grid .ri-btn:focus-visible,.wp-grid .ri-btn[aria-expanded="true"]{color:#476bc3}' +
-    '.wp-grid .ri-btn:focus-visible{box-shadow:0 0 0 1px #fff,0 0 0 3px #476bc3}' +
+  st.textContent = '.ri-host .ri-btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:6px;vertical-align:-3px;border-radius:50%;color:#b7b0aa;cursor:help;flex:none}' +
+    '.ri-host .ri-btn svg{width:14px;height:14px;display:block}' +
+    '.ri-host tr:hover .ri-btn{color:#938c85}.ri-host .ri-btn:hover,.ri-host .ri-btn:focus-visible,.ri-host .ri-btn[aria-expanded="true"]{color:#476bc3}' +
+    '.ri-host .ri-btn:focus-visible{box-shadow:0 0 0 1px #fff,0 0 0 3px #476bc3}' +
     '.ri-tip{position:fixed;z-index:2147482000;width:260px;background:#fff;color:#262321;border:1px solid #e3dfda;border-radius:8px;box-shadow:0 8px 16px rgba(38,35,33,.16);padding:10px 12px;font:400 12px/1.4 var(--font-family,inherit);pointer-events:none}' +
     '.ri-tip[hidden]{display:none}.ri-tip h6{margin:0 0 6px;font:600 11px/1 var(--font-family,inherit);letter-spacing:.04em;text-transform:uppercase;color:#6b645f}' +
     '.ri-tip dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.ri-tip dt{color:#6b645f}.ri-tip dd{margin:0;font-weight:600;word-break:break-word}' +
@@ -57,16 +57,27 @@
 
   var SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".5" fill="currentColor"/></svg>';
   function scan() {
-    Array.prototype.forEach.call(document.querySelectorAll('table.wp-grid tbody tr'), function (tr) {
-      var lab = tr.querySelector('td:first-child .wp-lab');
-      if (!lab || lab.querySelector('.ri-btn') || tr.classList.contains('xk-sect') || tr.classList.contains('xk-band')) return;
-      var txt = lab.querySelector('.wp-ltx') || lab, label = (txt.textContent || '').replace(/\s+/g, ' ').replace(/^[−+-]\s*/, '').trim();
-      if (!label) return;
-      var m = /^(L-[A-Z]+-\d+)/.exec(lab.getAttribute('title') || ''), id = tr.getAttribute('data-id') || label;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ri-btn'; b.innerHTML = SVG;
-      b.setAttribute('aria-label', 'Audit info for ' + label + ': account and department'); b.setAttribute('aria-expanded', 'false');
-      b._ri = facts(label, id, m && m[1]);
-      txt.parentNode === lab && txt !== lab ? txt.insertAdjacentElement('afterend', b) : lab.appendChild(b);
+    Array.prototype.forEach.call(document.querySelectorAll('table.wp-grid, table.epm-table'), function (tbl) {
+      if (tbl.closest('[id*="transaction"]') || /transaction|txn/i.test(tbl.id || '')) return;
+      var any = false;
+      Array.prototype.forEach.call(tbl.querySelectorAll('tbody tr'), function (tr) {
+        var td = tr.cells && tr.cells[0];
+        if (!td || td.tagName !== 'TD' || td.colSpan > 1 || tr.classList.contains('xk-band')) return;
+        var lab = td.querySelector('.wp-lab, .xlab') || td;
+        if (td.querySelector('.ri-btn')) { any = true; return; }
+        var txt = lab.querySelector('.wp-ltx') || lab;
+        var clone = txt.cloneNode(true);
+        Array.prototype.forEach.call(clone.querySelectorAll('button,svg,.ri-btn'), function (n) { n.remove(); });
+        var label = (clone.textContent || '').replace(/\s+/g, ' ').replace(/^[\u2212+-]\s*/, '').trim();
+        if (!label) return;
+        var m = /^(L-[A-Z]+-\d+)/.exec(lab.getAttribute('title') || ''), id = tr.getAttribute('data-id') || label;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'ri-btn'; b.innerHTML = SVG;
+        b.setAttribute('aria-label', 'Audit info for ' + label + ': account and department'); b.setAttribute('aria-expanded', 'false');
+        b._ri = facts(label, id, m && m[1]);
+        txt.parentNode === lab && txt !== lab ? txt.insertAdjacentElement('afterend', b) : lab.appendChild(b);
+        any = true;
+      });
+      if (any) tbl.classList.add('ri-host');
     });
   }
   document.addEventListener('mouseover', function (e) { var b = e.target.closest && e.target.closest('.ri-btn'); if (b) { if (b !== cur) show(b); } else if (cur) hide(); });

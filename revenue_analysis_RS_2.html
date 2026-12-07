@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="revenue_analysis_2.css">
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -106,6 +107,33 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="September revenue is $85.3M, +$3.7M (+4.5%) vs Plan and +1.7% vs Forecast. Hard dollar fees contribute +$3.0M (+4.9%); asset revenue is +$0.6M (+3.1%).">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Revenue Beat Led by Hard Dollar Fees</div>
+            <div class="ai-alert-text">September revenue is $85.3M, +$3.7M (+4.5%) vs Plan and +1.7% vs Forecast. Hard dollar fees contribute +$3.0M (+4.9%); asset revenue is +$0.6M (+3.1%).</div>
+            <div class="ai-alert-source">AI Insight · Revenue Analysis · line-level actuals vs Plan</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="YTD revenue is +2.7% to Plan, but FY forecast is +$21.6M (+2.2%), so the pace of the monthly beat (+4.5%) is not carried through ROY. Check the ROY forecast assumptions.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Full-Year Outlook Only +2.2% to Plan</div>
+            <div class="ai-alert-text">YTD revenue is +2.7% to Plan, but FY forecast is +$21.6M (+2.2%), so the pace of the monthly beat (+4.5%) is not carried through ROY. Check the ROY forecast assumptions.</div>
+            <div class="ai-alert-source">AI Insight · YTD, ROY &amp; FY forecast columns</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Headline 5-KPI Strip -->
     <!-- <div class="headline-kpi-bar">
@@ -409,5 +437,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

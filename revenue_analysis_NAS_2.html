@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="revenue_analysis_2.css">
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -105,6 +106,33 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="Total revenue is $6.36M, +$212K (+3.4%) vs Plan and +1.7% vs Forecast. Processing, non-processing, project services and setup all land at +3.4%, which points to volume rather than mix.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Uniform +3.4% Beat Across Revenue Lines</div>
+            <div class="ai-alert-text">Total revenue is $6.36M, +$212K (+3.4%) vs Plan and +1.7% vs Forecast. Processing, non-processing, project services and setup all land at +3.4%, which points to volume rather than mix.</div>
+            <div class="ai-alert-source">AI Insight · Revenue Analysis · line-level actuals vs Plan</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="YTD revenue is +2.1% and FY forecast +1.8% to Plan, versus +3.4% in September. YoY growth is +5.9% for the month and +6.5% for FY.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Beat Narrows Over Longer Periods</div>
+            <div class="ai-alert-text">YTD revenue is +2.1% and FY forecast +1.8% to Plan, versus +3.4% in September. YoY growth is +5.9% for the month and +6.5% for FY.</div>
+            <div class="ai-alert-source">AI Insight · YTD &amp; FY forecast columns</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Headline 5-KPI Strip (hidden, same as revenue_analysis_RS_2.html; remove the comment markers to show again) -->
     <!-- <div class="headline-kpi-bar">
@@ -411,5 +439,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

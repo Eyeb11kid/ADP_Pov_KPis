@@ -399,7 +399,7 @@
     var help = h('a', { class: 'ctx-help', href: CONFIG.helpUrl, target: '_blank', rel: 'noopener' }, [svg('help', 13, 2), 'Help']);
 
     // Help sits in the top bar, to the left of the person icon; falls back to the filter row if a page has no avatar
-    var avatar = document.querySelector('.chrome .avatar');
+    var avatar = document.querySelector('.chrome .chrome-user') || document.querySelector('.chrome .avatar');
     if (avatar && avatar.parentNode) avatar.parentNode.insertBefore(help, avatar);
 
     var row1 = h('div', { class: 'ctx-row' }, row1Items);
@@ -735,9 +735,9 @@
   (function () {
     var st = document.createElement('style');
     st.textContent = '.wp-grid a.bu-link,.wp-grid a.line-link{color:var(--link,#324fa5);text-decoration:none;cursor:pointer}' +
-      '.wp-grid a.bu-link::after,.wp-grid a.line-link::after{content:"\\203A";display:inline-block;margin-left:6px;font-weight:700;font-size:1.2em;line-height:1;vertical-align:-1px;color:var(--link,#324fa5);opacity:0;transform:translateX(-3px);transition:opacity .12s,transform .12s}' +
+      '.wp-grid a.bu-link::after,.wp-grid a.line-link::after{content:"\\203A";display:inline-block;margin-left:6px;font-weight:700;font-size:1.2em;line-height:1;vertical-align:-1px;color:var(--link,#324fa5);opacity:0;transition:none}' +
       '.wp-grid tr:hover a.bu-link,.wp-grid tr:hover a.line-link,.wp-grid a.bu-link:hover,.wp-grid a.line-link:hover{text-decoration:underline}' +
-      '.wp-grid tr:hover a.bu-link::after,.wp-grid tr:hover a.line-link::after,.wp-grid a.bu-link:focus-visible::after,.wp-grid a.line-link:focus-visible::after{opacity:1;transform:none}' +
+      '.wp-grid tr:hover a.bu-link::after,.wp-grid tr:hover a.line-link::after,.wp-grid a.bu-link:focus-visible::after,.wp-grid a.line-link:focus-visible::after{opacity:1}' +
       '.wp-grid a.bu-link:focus-visible,.wp-grid a.line-link:focus-visible{outline:none;box-shadow:0 0 0 1px #fff,0 0 0 3px #476bc3;border-radius:2px}';
     document.head.appendChild(st);
   })();
@@ -795,6 +795,10 @@
       document.title = name + ' - ' + new Date().toISOString().slice(0, 10);
       var restore = function () { document.title = prev; window.removeEventListener('afterprint', restore); };
       window.addEventListener('afterprint', restore);
+      var deck = null;
+      try { deck = buildSlideDeck(name); } catch (err) { deck = null; } // fall back to a plain page print if the deck cannot be built
+      var cleanup = function () { if (deck && deck.parentNode) deck.parentNode.removeChild(deck); document.documentElement.classList.remove('pdk-printing'); window.removeEventListener('afterprint', cleanup); };
+      if (deck) { document.documentElement.classList.add('pdk-printing'); window.addEventListener('afterprint', cleanup); }
       window.print();
     });
     var sub = document.querySelector('.app-subbar .subbar-r');
@@ -804,6 +808,141 @@
     ui.printCtx = h('div', { class: 'pf-print-ctx', 'aria-hidden': 'true' });
     bar.appendChild(ui.printCtx);
   }
+  /* ============================================================ PDF as slides
+     The PDF button first re-flows the page into a slide deck, then prints it ("Save as PDF" in the print dialog gives the file). Sections, in order, nothing else:
+       Cover · KPIs · Commentary · Summary Tables (one slide per tab) · Charts.
+     Slides are built from clones and are only shown while printing. */
+  function buildSlideDeck(pageName) {
+    var main = document.querySelector('.main') || document.querySelector('main');
+    if (!main) return null;
+    var PW = 1000, PH = 560; // usable slide body in CSS px (landscape, 10mm margins)
+    var mainW = Math.max(main.clientWidth, 900);
+    var clean = function (t) { return (t || '').replace(/\s+/g, ' ').trim(); };
+    var ctxTxt = ui.printCtx ? ui.printCtx.textContent : '';
+    var page = clean((document.querySelector('.page-title') || {}).textContent) || pageName;
+
+    /* ---- collect ---- */
+    var kpis = Array.prototype.slice.call(main.querySelectorAll('.headline-kpi-bar')).filter(function (e) { return !e.parentNode.closest('.headline-kpi-bar'); });
+
+    // tab panes → one slide per tab (summary tables); a pane with no table but a chart goes to Charts
+    var tableItems = [], chartItems = [], panes = [];
+    Array.prototype.forEach.call(main.querySelectorAll('[role="tab"][data-pane]'), function (tab) {
+      var pane = document.getElementById(tab.getAttribute('data-pane'));
+      if (!pane || panes.indexOf(pane) !== -1 || !main.contains(pane)) return;
+      panes.push(pane);
+      var name = clean(tab.textContent), hasT = pane.querySelector('table'), hasC = pane.querySelector('svg[viewBox], canvas');
+      if (hasT) tableItems.push({ el: pane, title: name, pane: true });
+      else if (hasC) chartItems.push({ el: pane, title: name, pane: true });
+    });
+    var inPane = function (e) { return panes.some(function (p) { return p.contains(e); }); };
+    var holdsPane = function (e) { return panes.some(function (p) { return e.contains(p); }); };
+    var inKpi = function (e) { return kpis.some(function (k) { return k.contains(e); }); };
+    var cardTitle = function (c, d) { var t = c.querySelector('.wp-card-title, h2, h3'); return clean(t && t.textContent) || d; };
+
+    // tables that are not inside a tab pane: one slide per card
+    var seen = [];
+    Array.prototype.forEach.call(main.querySelectorAll('table.wp-grid, table.epm-table'), function (tb, i) {
+      if (inPane(tb) || inKpi(tb) || tb.closest('.pdk-deck')) return;
+      var card = tb.closest('.wp-card, .exp-an-wrap') || tb;
+      if (holdsPane(card) || seen.indexOf(card) !== -1 || !(card.offsetWidth || card.getClientRects().length)) return;
+      seen.push(card);
+      tableItems.push({ el: card, title: cardTitle(card, 'Summary table ' + (tableItems.length + 1)) });
+    });
+
+    // charts: sizeable SVG / canvas graphics that are not in a table, the KPI bar, or a table tab
+    var cseen = [];
+    Array.prototype.forEach.call(main.querySelectorAll('svg, canvas'), function (g) {
+      if (g.closest('table') || inKpi(g) || inPane(g) || g.closest('.pdk-deck, header, button, a, .ai-alerts, .titlebar, .ctx')) return;
+      var r = g.getBoundingClientRect(); if (r.width < 240 || r.height < 90) return;
+      var card = g.closest('.wp-card, .chart-card, [class*="chart"], [class*="card"], .box') || g;
+      if (card.querySelector('table') && card !== g) card = g.parentNode;
+      if (holdsPane(card) || cseen.some(function (c) { return c === card || c.contains(card) || card.contains(c); })) return;
+      cseen.push(card);
+      chartItems.push({ el: card, title: cardTitle(card, clean((g.getAttribute('aria-label') || '')) || 'Chart ' + (chartItems.length + 1)) });
+    });
+
+    // commentary: the Close Commentary list, when the page has the panel
+    var list = document.getElementById('pub-list'), commentary = null;
+    if (list) {
+      var items = Array.prototype.filter.call(list.children, function (li) { return clean(li.textContent); });
+      var ap = document.getElementById('pub-approved-note');
+      commentary = { list: list, count: items.length, note: ap && !ap.hidden ? clean(ap.textContent) : '' };
+    }
+
+    /* ---- build ---- */
+    var deck = document.createElement('div'); deck.className = 'pdk-deck'; deck.id = 'pdk-deck';
+    var mbox = document.createElement('div');
+    mbox.style.cssText = 'position:fixed;left:-30000px;top:0;visibility:hidden;width:' + mainW + 'px;';
+    deck.appendChild(mbox);
+    var slides = [];
+    function slide(title, cls) {
+      var d = document.createElement('section'); d.className = 'pdk-slide ' + (cls || '');
+      if (title != null) {
+        var hd = document.createElement('div'); hd.className = 'pdk-hd';
+        var h1 = document.createElement('div'); h1.className = 'pdk-h'; h1.textContent = title;
+        var h2 = document.createElement('div'); h2.className = 'pdk-sub'; h2.textContent = page + (ctxTxt ? '  |  ' + ctxTxt : '');
+        hd.appendChild(h1); hd.appendChild(h2); d.appendChild(hd);
+        var body = document.createElement('div'); body.className = 'pdk-body'; d.appendChild(body); d._body = body;
+      }
+      deck.appendChild(d); slides.push(d); return d;
+    }
+    function fit(body, el, forceShow) {
+      var cl = el.cloneNode(true);
+      Array.prototype.forEach.call(cl.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+      cl.removeAttribute('id'); cl.removeAttribute('hidden');
+      if (forceShow) { cl.style.display = 'block'; cl.classList.add('active'); }
+      Array.prototype.forEach.call(cl.querySelectorAll('[role="tablist"], .cfo-tabs, .cfl-tabs, .right-tabs'), function (n) { n.parentNode && n.parentNode.removeChild(n); });
+      var w = forceShow ? mainW : Math.max(el.offsetWidth, 300);
+      var wrap = document.createElement('div'); wrap.className = 'pdk-fit'; wrap.style.width = w + 'px';
+      wrap.appendChild(cl); mbox.appendChild(wrap);
+      var h = Math.max(wrap.offsetHeight, 1);
+      var z = Math.min(1, PW / w, PH / h); if (z < 0.55) z = Math.max(z, Math.min(1, PW / w), 0.55);
+      wrap.style.zoom = z.toFixed(3);
+      body.appendChild(wrap);
+    }
+
+    var sections = ['KPIs'];
+    var cover = slide(null, 'pdk-cover');
+    // KPIs
+    var ks = slide('KPIs');
+    if (kpis.length) kpis.forEach(function (k) { fit(ks._body, k); }); else ks._body.textContent = 'No KPIs on this page.';
+    // Commentary
+    if (commentary) {
+      sections.push('Commentary');
+      var cs = slide('Commentary');
+      if (commentary.note) { var n = document.createElement('div'); n.className = 'pdk-note'; n.textContent = commentary.note; cs._body.appendChild(n); }
+      if (commentary.count) {
+        var box = document.createElement('div'); box.className = 'pdk-comm';
+        var cl = commentary.list.cloneNode(true);
+        Array.prototype.forEach.call(cl.querySelectorAll('button, .pub-edit-ic, .pub-del, [draggable]'), function (b) { if (b.tagName === 'BUTTON') b.parentNode.removeChild(b); });
+        Array.prototype.forEach.call(cl.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+        box.appendChild(cl); cs._body.appendChild(box);
+      } else { var e = document.createElement('div'); e.className = 'pdk-note'; e.textContent = 'No close commentary has been added for this period.'; cs._body.appendChild(e); }
+    }
+    // Summary tables: one slide per tab / table card
+    if (tableItems.length) sections.push('Summary Tables');
+    tableItems.forEach(function (t) { var sl = slide(t.title); fit(sl._body, t.el, t.pane); });
+    // Charts
+    if (chartItems.length) sections.push('Charts');
+    chartItems.forEach(function (c) { var sl = slide(c.title); fit(sl._body, c.el, c.pane); });
+
+    // cover + footers
+    var stamp = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    [['pdk-cover-t', page], ['pdk-cover-s', ctxTxt], ['pdk-cover-d', 'Generated ' + stamp + ' · ADP Project Polaris']].forEach(function (p) {
+      var d = document.createElement('div'); d.className = p[0]; d.textContent = p[1]; cover.appendChild(d);
+    });
+    var ag = document.createElement('ol'); ag.className = 'pdk-agenda';
+    sections.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ag.appendChild(li); });
+    cover.appendChild(ag);
+    slides.forEach(function (sl, i) {
+      if (i === 0) return;
+      var ft = document.createElement('div'); ft.className = 'pdk-ft'; ft.textContent = 'ADP Project Polaris · ' + (i + 1) + ' / ' + slides.length; sl.appendChild(ft);
+    });
+    deck.removeChild(mbox);
+    document.body.appendChild(deck);
+    return deck;
+  }
+
   function updatePrintCtx() {
     if (!ui.printCtx) return;
     var parts = [(PBU ? CUR_BU : 'Corporate'), 'Fiscal period: ' + monthName(state.per) + ' ' + state.per.slice(0, 4) + ' \u00B7 ' + fyLabel(fiscalYearOf(state.per))];

@@ -404,6 +404,7 @@
 </style>
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -484,6 +485,33 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Expenses are $41.9M, $1.0M (2.5%) over Plan and $0.6M (1.5%) over Forecast. NDE accounts for $0.3M of the overrun and shared service allocations $0.1M.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Total Expense Over Plan in September</div>
+            <div class="ai-alert-text">Expenses are $41.9M, $1.0M (2.5%) over Plan and $0.6M (1.5%) over Forecast. NDE accounts for $0.3M of the overrun and shared service allocations $0.1M.</div>
+            <div class="ai-alert-source">AI Insight · Expense Analysis · line-level actuals vs Plan</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="Revenue is +4.5% to Plan against expense +2.5% over, so the expense ratio stays near plan. FY expense is projected $7.2M (1.5%) over Plan, a smaller percentage gap than September.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Revenue Beat Cushions the Overrun</div>
+            <div class="ai-alert-text">Revenue is +4.5% to Plan against expense +2.5% over, so the expense ratio stays near plan. FY expense is projected $7.2M (1.5%) over Plan, a smaller percentage gap than September.</div>
+            <div class="ai-alert-source">AI Insight · Expense &amp; revenue cross-check</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- 1. Headline KPIs Strip (5 Key Expense Performance Metrics) -->
     <!-- <div class="headline-kpi-bar">
@@ -1081,5 +1109,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

@@ -60,7 +60,7 @@
     return td.getAttribute('data-fc0');
   }
   function restore(td) {
-    if (td.hasAttribute('data-fc0')) { put(td, td.getAttribute('data-fc0')); td.className = td.getAttribute('data-fc0c'); }
+    if (td.hasAttribute('data-fc0')) { put(td, td.getAttribute('data-fc0')); var keep = ['cx', 'cv', 'cv-fc'].filter(function (k) { return td.classList.contains(k); }); td.className = td.getAttribute('data-fc0c').replace(/(^|\s)(cx|cv|cv-fc)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim(); keep.forEach(function (k) { td.classList.add(k); }); }
     if (td.hasAttribute('data-fc0p')) { td.setAttribute('data-vpct', td.getAttribute('data-fc0p')); }
   }
   function factor(r, c) { var h = Math.sin((r + 1) * 12.9898 + (c + 1) * 78.233) * 43758.5453; h -= Math.floor(h); return 1 + 0.004 + 0.012 * h; }

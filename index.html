@@ -445,6 +445,7 @@
 </style>
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="figma_tokens.css">
 <link rel="stylesheet" href="variance.css">
@@ -536,6 +537,34 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Adj EBIT margin is 27.5%, 240bps below Plan, as total expense is $80M over Plan while revenue beats by $62M (+1.2%). ES carries $56M of the overrun; PEO $24M.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Margin Squeeze — Expense Outpacing Revenue</div>
+            <div class="ai-alert-text">Adj EBIT margin is 27.5%, 240bps below Plan, as total expense is $80M over Plan while revenue beats by $62M (+1.2%). ES carries $56M of the overrun; PEO $24M.</div>
+            <div class="ai-alert-source">AI Insight · Close actuals, plan &amp; prior-year cadence</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+
+      <div class="ai-alert moderate" title="Client revenue retention is 92.1% (30bps below Plan) but New Business Bookings are +$16M and Net New Business +$62M to Plan, which more than offsets the retention gap this period.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Retention Slightly Soft — Bookings and NNB Ahead</div>
+            <div class="ai-alert-text">Client revenue retention is 92.1% (30bps below Plan) but New Business Bookings are +$16M and Net New Business +$62M to Plan, which more than offsets the retention gap this period.</div>
+            <div class="ai-alert-source">AI Insight · Retention, bookings &amp; starts / losses</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
 
       <!-- KPI Grid: 6 cards in a 5-column grid (wraps to 2 rows) -->
@@ -2684,6 +2713,7 @@ CFST:END -->
 <script src="rs_table_tools.js"></script>
 <script src="rs_close_panel.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 <script src="wp_sort.js" defer></script>
 </body>
 </html>

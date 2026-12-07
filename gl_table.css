@@ -1,10 +1,19 @@
 /* GL transaction ledger: sortable headers, pagination bar and row count (archived transaction detail pages) */
-#glTable thead th { cursor: pointer; user-select: none; position: relative; padding-right: 18px; }
-#glTable thead th:hover { background: #f2f0ed; }
-#glTable thead th:focus-visible { outline: 2px solid #476bc3; outline-offset: -2px; }
-#glTable thead th::after { content: "\2195"; position: absolute; right: 5px; color: #938c85; font-size: 12px; }
-#glTable thead th[aria-sort="ascending"]::after { content: "\25B2"; color: #476bc3; }
-#glTable thead th[aria-sort="descending"]::after { content: "\25BC"; color: #476bc3; }
+/* match the wp-grid summary tables: separate borders, AG-grid header fill, Waypoint sort affordance, row hover */
+#glTable { border-collapse: separate; border-spacing: 0; background: var(--surface, #fff); }
+#glTable th, #glTable td { background: var(--surface, #fff); border-bottom: 1px solid var(--border, #e3dfda); }
+#glTable thead th { height: 32px; background: var(--surface-alt, #f7f6f4); font-weight: 700; border-bottom: 1px solid var(--text-quaternary, #938c85); cursor: pointer; user-select: none; position: relative; padding-right: 22px; vertical-align: middle; }
+#glTable thead th.num { text-align: right; }
+#glTable thead th:hover { background: var(--surface-info, #e8effa); color: var(--action-active, #324fa5); }
+#glTable thead th:focus-visible { outline: 2px solid var(--action, #476bc3); outline-offset: -2px; }
+#glTable thead th::after { content: "\2195"; position: absolute; right: 5px; top: 50%; transform: translateY(-50%); font-size: 12px; opacity: 0; color: currentColor; }
+#glTable thead th:hover::after { opacity: .45; }
+#glTable thead th[aria-sort="ascending"], #glTable thead th[aria-sort="descending"] { color: var(--action-active, #324fa5); }
+#glTable thead th[aria-sort="ascending"]::after { content: "\25B2"; opacity: 1; }
+#glTable thead th[aria-sort="descending"]::after { content: "\25BC"; opacity: 1; }
+#glTable tbody tr:hover td { background: var(--surface-alt, #f7f6f4); }
+#glTable tbody tr:hover td:first-child { background: var(--surface-accent, #f2f0ed); }
+#glTable tbody tr.highlight td { background: #fef9c3; }
 #glTable tr.gl-f { display: none; }
 .gl-pager { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 12px; background: #f7f6f4; border-top: 1px solid #e3dfda; font-size: 12px; color: #393533; }
 .gl-pager .gl-count { font-weight: 500; color: #262321; }

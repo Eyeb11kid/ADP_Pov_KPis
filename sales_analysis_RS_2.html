@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="revenue_analysis_2.css">
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -113,6 +114,33 @@
 
     <!-- Polaris Context bar (period and Product filter apply to every tab), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="Total sales are $23.4M, $2.6M (12.4%) above Plan. Retirement is $13.0M, 55% of the total and $1.7M over Plan (+14.6%).">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Sales Dollars +12.4% to Plan</div>
+            <div class="ai-alert-text">Total sales are $23.4M, $2.6M (12.4%) above Plan. Retirement is $13.0M, 55% of the total and $1.7M over Plan (+14.6%).</div>
+            <div class="ai-alert-source">AI Insight · Sales by Channel &amp; Product</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="Simple is +16.4% to Plan and 401K Large +13.5%. 401K Small is the largest product at $5.7M, +11.4%. Major accounts is the slowest channel at +7.0%.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Simple and 401K Large Lead Product Growth</div>
+            <div class="ai-alert-text">Simple is +16.4% to Plan and 401K Large +13.5%. 401K Small is the largest product at $5.7M, +11.4%. Major accounts is the slowest channel at +7.0%.</div>
+            <div class="ai-alert-source">AI Insight · Sales by Product &amp; Channel</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <div id="cockpit-container">
       <div class="epm-layout-grid single">
@@ -405,5 +433,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="revenue_analysis_2.css">
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="variance.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -113,6 +114,33 @@
 
     <!-- Polaris Context bar (period and Product filter apply to every tab), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="Total sales are $16.6M, $0.5M (3.3%) above Plan. Direct enterprise sales force is $8.8M, 53% of the total, at +3.2%.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Sales Dollars +3.3% to Plan</div>
+            <div class="ai-alert-text">Total sales are $16.6M, $0.5M (3.3%) above Plan. Direct enterprise sales force is $8.8M, 53% of the total, at +3.2%.</div>
+            <div class="ai-alert-source">AI Insight · Sales by Channel &amp; Product</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="Payroll is +4.6% to Plan and Benefits +4.2%, while TLM is flat (+0.2%). Inside sales (+9.1%) and digital inbound (+5.3%) are the fastest-growing channels from a small base.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Payroll Strong, TLM Flat</div>
+            <div class="ai-alert-text">Payroll is +4.6% to Plan and Benefits +4.2%, while TLM is flat (+0.2%). Inside sales (+9.1%) and digital inbound (+5.3%) are the fastest-growing channels from a small base.</div>
+            <div class="ai-alert-source">AI Insight · Sales by Product &amp; Channel</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <div id="cockpit-container">
       <div class="epm-layout-grid single">
@@ -403,5 +431,6 @@ window.RS_TABLE_TOOLS = {
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

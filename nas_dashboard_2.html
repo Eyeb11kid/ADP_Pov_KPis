@@ -6,6 +6,7 @@
 <title>NAS Dashboard — National Account Services Monthly Close Dashboard — ADP Project Polaris</title>
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="figma_tokens.css">
 <link rel="stylesheet" href="polaris_theme.css">
@@ -88,6 +89,34 @@
 
     <!-- Polaris Context bar (filters), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Retention YoY is -2.3% in 2Q26 and forecast -1.2% in 3Q26, an improvement from -6.4% at the 2Q24 low. Forecast turns positive (+1.2%) in 4Q26; this depends on renewal pipeline conversion.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Retention Still Negative YoY — Recovery Expected 4Q26</div>
+            <div class="ai-alert-text">Retention YoY is -2.3% in 2Q26 and forecast -1.2% in 3Q26, an improvement from -6.4% at the 2Q24 low. Forecast turns positive (+1.2%) in 4Q26; this depends on renewal pipeline conversion.</div>
+            <div class="ai-alert-source">AI Insight · Retention trend &amp; renewal pipeline</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+
+      <div class="ai-alert moderate" title="Retention YoY slipped from -1.2% (4Q25) to -3.2% (1Q26) before recovering to -2.3% in 2Q26. Two straight quarters of improvement are needed before calling the trend structural.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">2025 Gains Partly Reversed in 1Q26</div>
+            <div class="ai-alert-text">Retention YoY slipped from -1.2% (4Q25) to -3.2% (1Q26) before recovering to -2.3% in 2Q26. Two straight quarters of improvement are needed before calling the trend structural.</div>
+            <div class="ai-alert-source">AI Insight · Quarterly retention actuals &amp; forecast</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Headline KPI strip: cards rendered by polaris_components.js from nas_dashboard_2.data.js -->
     <div class="headline-kpi-bar">
@@ -264,5 +293,6 @@
 <script src="wp_periods.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

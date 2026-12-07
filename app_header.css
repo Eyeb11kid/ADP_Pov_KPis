@@ -68,3 +68,7 @@ th[aria-sort="ascending"] > .wp-sort, th[aria-sort="descending"] > .wp-sort { co
 th[aria-sort="ascending"] .wp-sort-ic, th[aria-sort="descending"] .wp-sort-ic { visibility: visible; opacity: 1; }
 
 header.chrome .chrome-c { flex: 1 1 auto; display: flex; justify-content: center; align-items: center; min-width: 0; padding: 0 16px; }
+
+/* PDF button: right-aligned at the end of the second header bar */
+.app-subbar .subbar-r{flex:1 1 auto}
+.app-subbar .subbar-r .pf-pdf{margin-left:auto}

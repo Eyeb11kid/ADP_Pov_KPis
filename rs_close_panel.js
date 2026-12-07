@@ -1733,7 +1733,7 @@ window.getDefaultCommenter = function () {
         if (c.section) { h += '<h2>' + pubHtml(c.text) + '</h2>'; return; }
         var b = pubBadgeInfo(c), ref = (!c.note || c.kind) ? '<span class="ref">' + pubEsc(pubRef(c)) + ':</span> ' : '';
         var snap = c.kind === 'chart' ? '<div class="snap">' + c.svg + '</div>' : (c.kind === 'kpi' ? '<div class="kpidata">' + (c.data || []).map(function (l, i) { return '<div' + (i ? '' : ' class="v"') + '>' + pubEsc(l) + '</div>'; }).join('') + '</div>' : ''); // snapshots are this page's own markup
-        h += '<div class="item"><span class="tag ' + b.cls + '">' + pubEsc(b.label) + '</span><p>' + ref + pubHtml(c.text) + '</p>' + snap +
+        h += '<div class="item"><p>' + ref + pubHtml(c.text) + '</p>' + snap +
           (!c.note && c.p ? '<div class="meta">' + pubEsc(c.p) + pubEsc(c.role || '') + ' · ' + pubEsc(c.ts || '') + '</div>' : '') + '</div>';
       });
       h += '<div class="foot">' + n + (n === 1 ? ' comment' : ' comments') + ' · Illustrative figures · Project Polaris close assistant</div></div></body></html>';

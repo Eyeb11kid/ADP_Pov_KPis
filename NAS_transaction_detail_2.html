@@ -136,6 +136,7 @@
 <link rel="stylesheet" href="site_footer.css">
 <link rel="stylesheet" href="polaris_header.css">
 <link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
 
 <link rel="stylesheet" href="gl_table.css">
 <link rel="stylesheet" href="waypoint_theme.css">
@@ -211,6 +212,33 @@
 
     <!-- Polaris Context bar (filters; sticky within the content column), rendered by polaris_header.js -->
     <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="The 24 journal lines show $131.9K of credits and $112.5K of debits, a net $19.4K credit. Revenue billings are posted against expenses, allocations and adjustments.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Credits Exceed Debits by $19.4K</div>
+            <div class="ai-alert-text">The 24 journal lines show $131.9K of credits and $112.5K of debits, a net $19.4K credit. Revenue billings are posted against expenses, allocations and adjustments.</div>
+            <div class="ai-alert-source">AI Insight · Journal lines · NAS Transaction Detail</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="The lines include NDE, R&amp;D, product management, GETS, bad debt and other allocations. Confirm allocation entries tie to the Expense P&amp;L before close.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Allocations and Adjustments to Verify</div>
+            <div class="ai-alert-text">The lines include NDE, R&amp;D, product management, GETS, bad debt and other allocations. Confirm allocation entries tie to the Expense P&amp;L before close.</div>
+            <div class="ai-alert-source">AI Insight · GL category &amp; JE category analysis</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
 
     <!-- Interactive Search & Control Bar -->
     <div class="ctrl-bar">
@@ -917,5 +945,6 @@ window.RS_TABLE_TOOLS = {
 </script>
 <script src="rs_table_tools.js"></script>
 <script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
 </body>
 </html>

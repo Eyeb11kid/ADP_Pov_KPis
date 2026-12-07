@@ -649,7 +649,7 @@
       nBug = el('span', 'nt-bug'); nBug.hidden = true; nBug.setAttribute('aria-hidden', 'true'); nBtn.appendChild(nBug);
       nPanel = el('div', 'nt-panel'); nPanel.hidden = true; nPanel.setAttribute('role', 'region'); nPanel.setAttribute('aria-label', 'Mentions');
       nWrap.appendChild(nBtn); document.body.appendChild(nPanel);
-      var u = host.querySelector('.chrome-user'); host.insertBefore(nWrap, u || host.querySelector('.avatar'));
+      var u = host.querySelector('.ctx-help') || host.querySelector('.chrome-user'); host.insertBefore(nWrap, u || host.querySelector('.avatar'));
       nWrap.addEventListener('mouseenter', showN); nWrap.addEventListener('mouseleave', function () { hideN(false); });
       nPanel.addEventListener('mouseenter', function () { clearTimeout(nHide); }); nPanel.addEventListener('mouseleave', function () { hideN(false); });
       window.addEventListener('resize', function () { if (!nPanel.hidden) placeN(); });

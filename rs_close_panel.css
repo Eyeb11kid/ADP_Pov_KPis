@@ -453,7 +453,7 @@ textarea.pub-edit-field { resize: vertical; min-height: 96px; padding: 8px 12px;
   color: var(--text-inverse);
   cursor: pointer;
   opacity: 0;
-  transition: opacity .15s ease, background-color .15s ease, color .15s ease, transform .1s ease, border-color .15s ease;
+  transition: none;
   user-select: none;
   box-shadow: 0 1px 2px var(--shadow-inner);
 }
@@ -498,7 +498,7 @@ textarea.pub-edit-field { resize: vertical; min-height: 96px; padding: 8px 12px;
 }
 .sc-col-btn:hover,
 .sc-col-btn.has-comments:hover {
-  transform: scale(1.08);
+  transform: none;
 }
 .sc-col-btn:focus-visible,
 [data-sc-open] .sc-col-btn {

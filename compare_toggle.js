@@ -39,7 +39,7 @@
   (function wait(n) { if (!addYoy() && n < 40) setTimeout(function () { wait(n + 1); }, 150); })(0);
 
   var st = document.createElement('style');
-  st.textContent = '.wp-grid .cv{display:none !important}#compareMode{margin-left:12px}';
+  st.textContent = '.wp-grid .cv{display:none !important}#compareMode{margin-left:12px}#forecastVersion.is-disabled{opacity:.45}#forecastVersion.is-disabled button{cursor:not-allowed}';
   document.head.appendChild(st);
 
   var seg = document.createElement('div');
@@ -134,6 +134,15 @@
     });
   }
 
+  /* Working / Published only matters when a Forecast comparison (Act vs. Fcst or Fcst vs. Plan) is selected; otherwise it is disabled. */
+  function syncWf(list) {
+    var wf = document.getElementById('forecastVersion'); if (!wf) return;
+    var off = !(list.indexOf('AF') !== -1 || list.indexOf('FP') !== -1);
+    wf.classList.toggle('is-disabled', off);
+    wf.setAttribute('aria-disabled', off ? 'true' : 'false');
+    wf.title = off ? 'Select Act vs. Fcst or Fcst vs. Plan to choose Working or Published forecast' : '';
+    Array.prototype.forEach.call(wf.querySelectorAll('button'), function (b) { b.disabled = off; });
+  }
   function set(announce) {
     var list = M.map(function (m) { return m[0]; }).filter(function (k) { return on[k]; });
     if (yoyBtn) yoyBtn.setAttribute('aria-pressed', on.YY ? 'true' : 'false');
@@ -141,6 +150,7 @@
     document.documentElement.setAttribute('data-compare', list.join(' '));
     window.polarisCompare = list;
     try { sessionStorage.setItem(KEY, list.join(',')); sessionStorage.setItem(KEY + '.yoy', on.YY ? '1' : '0'); } catch (e) {}
+    syncWf(list);
     applyAll();
     if (announce) document.dispatchEvent(new CustomEvent('polaris:comparechange', { detail: { modes: list } }));
   }
@@ -148,7 +158,11 @@
   var busy = false, tm = null; /* busy guards against re-entry from our own DOM changes */
   function later() { clearTimeout(tm); tm = setTimeout(function () { busy = true; applyAll(); busy = false; }, 60); }
   document.addEventListener('cfo:periods', later);
-  if (window.MutationObserver) new MutationObserver(function () { if (!busy) later(); }).observe(document.body, { childList: true, subtree: true });
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (busy) return;
+    /* only table changes matter; ignore tooltips, popovers and panels added to the page */
+    for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.closest && t.closest('table') && !(t.classList && t.classList.contains('ri-btn'))) { later(); return; } }
+  }).observe(document.body, { childList: true, subtree: true });
 
   /* ── Smart default ──
      Closed period (any month before the latest, or the latest once it is Final and its close is done): Act vs. Plan only.
@@ -166,8 +180,9 @@
     '.cv-smart:hover{background:rgba(255,255,255,.24)}.cv-smart:focus-visible{box-shadow:0 0 0 1px #fff,0 0 0 3px #476bc3}',
     '.cv-smart i{width:8px;height:8px;border-radius:50%;background:#c2f2c3;flex:none}',
     '.cv-smart[data-st="active"] i{background:#db9431}.cv-smart[data-manual="1"]{opacity:.8;font-weight:500}',
-    'html[data-fcst-focus] .wp-grid th.cv-fc{box-shadow:inset 0 3px 0 #db9431;background-color:#fdf3e4}',
-    'html[data-fcst-focus] .wp-grid td.cv-fc{background-image:linear-gradient(rgba(219,148,49,.08),rgba(219,148,49,.08))}',
+    '/* smart (forecast) columns: original soft orange tint, drawn on every cell of the column (header + all body rows incl. section/total rows), no transitions */',
+    'html[data-fcst-focus] .wp-grid th.cv-fc{box-shadow:inset 0 3px 0 #db9431;background-color:#fdf3e4 !important;transition:none}',
+    'html[data-fcst-focus] .wp-grid td.cv-fc{background-image:linear-gradient(rgba(219,148,49,.08),rgba(219,148,49,.08)) !important;background-repeat:no-repeat;background-size:100% 100%;transition:none}',
     'html[data-fcst-focus] #compareMode button[data-m="AF"],html[data-fcst-focus] #compareMode button[data-m="FP"]{box-shadow:inset 0 -3px 0 #db9431}',
     '@media print{.cv-smart{display:none}}'
   ].join('');
@@ -223,4 +238,28 @@
     r.parentNode.insertBefore(w, r);
   }
   if (document.readyState === 'complete') move(); else window.addEventListener('load', move);
+})();
+
+/* Sub-bar order: Month / QTD / YTD / FY  |  Working / Published  |  comparison toggle (+ smart chip), with a thin vertical divider between the groups.
+   Done after load so every script that builds those controls has already placed them. */
+(function () {
+  var st = document.createElement('style');
+  st.textContent = '.app-subbar .sb-div{flex:none;align-self:center;width:1px;height:24px;background:rgba(255,255,255,.45);margin:0 4px}';
+  document.head.appendChild(st);
+  function div() { var d = document.createElement('span'); d.className = 'sb-div'; d.setAttribute('aria-hidden', 'true'); return d; }
+  function order() {
+    var wf = document.getElementById('forecastVersion'), per = document.getElementById('cfoPeriods') || document.getElementById('rsPeriod');
+    if (!wf || !per || wf.parentNode !== per.parentNode || document.querySelector('.app-subbar .sb-div')) return;
+    var cmp = document.getElementById('compareMode'), chip = document.getElementById('compareSmart');
+    per.style.marginLeft = '12px'; wf.style.marginLeft = '0'; wf.style.marginRight = '0';
+    var d1 = div(); per.insertAdjacentElement('afterend', d1);
+    d1.insertAdjacentElement('afterend', wf);
+    var last = wf;
+    if (cmp && cmp.parentNode === per.parentNode) {
+      cmp.style.marginLeft = '0';
+      var d2 = div(); last.insertAdjacentElement('afterend', d2); d2.insertAdjacentElement('afterend', cmp); last = cmp;
+      if (chip && chip.parentNode === per.parentNode) last.insertAdjacentElement('afterend', chip);
+    }
+  }
+  if (document.readyState === 'complete') setTimeout(order, 0); else window.addEventListener('load', function () { setTimeout(order, 0); });
 })();
