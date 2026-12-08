@@ -264,17 +264,16 @@
   /* ---------- table header: Line | comment | Month (Sep) | QTD | YTD | ROY | FY, same columns as the RS dashboard ---------- */
   var VPL = 'Variance to plan: Actual less Plan', VPF = 'Variance to plan: Fcst less Plan';
   var GROUPS = [
-    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', ''], ['Var $ vs PL', 'gv bs', VPL], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', ''], ['YoY %', 'ge']] },
-    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 1], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Var $ vs PL', 'gv bs', VPL], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['YoY $', ''], ['YoY %', 'ge']] },
-    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 1], ['Variance', 5]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Var $ vs PL', 'gv bs', VPL], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['% of FY plan achieved', ''], ['YoY $', ''], ['YoY %', 'ge']] },
-    { t: 'ROY', tip: 'Rest of year (FY less YTD)', bands: [['Forecast', 1], ['Comparison', 1], ['Variance', 6]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Var $ vs PL', 'gv bs', VPF], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Still to deliver (FY plan - YTD)', ''], ['Growth needed vs YTD run-rate', ''], ['YoY $', ''], ['YoY %', 'ge']] },
-    { t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 1], ['Variance', 4]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Var $ vs PL', 'gv bs', VPF], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['YoY $', ''], ['YoY %', 'ge']] }
+    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { n: 5, t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Fcst less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Fcst less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] }
   ];
   var CC_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg>';
   function headHtml(label) {
     var r1 = '<th rowspan="3">' + label + '</th><th rowspan="3" class="wp-cc" title="Row commentary">' + CC_ICON + '</th>', r2 = '', r3 = '';
     GROUPS.forEach(function (g, i) {
-      var n = i + 1;
+      var n = g.n || i + 1;
       r1 += '<th colspan="' + g.cols.length + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '"><span class="wp-gt-t"' + (g.tip ? ' title="' + g.tip + '"' : '') + '>' + g.t + '</span></th>';
       g.bands.forEach(function (b, j) {
         r2 += '<th class="wp-band' + (j === g.bands.length - 1 ? ' wend' : '') + '" data-grp="' + n + '" data-full="' + b[1] + '" colspan="' + b[1] + '">' + b[0] + '</th>';
@@ -294,21 +293,20 @@
 
   /* ---------- cell / row builders ---------- */
   function td(text, cls) { return el('td', cls || '', text); }
-  // the 37 period cells of a row, from its summed figures
+  // the 36 period cells of a row, from its summed figures
   function periodCells(tr, S) {
     function c(g, k, text, v) { tr.appendChild(td(text, 'g' + g + (k ? ' ' + k : '') + (v ? (v < 0 ? ' unf' : ' fav') : ''))); }
-    function vs(g, s) { var v = s.a - s.p; c(g, 'gv bs', varAmt(v), v); c(g, 'gv gz', varPct(v, s.p), v); }
-    function yoy(g, s) { var v = s.a - s.py; c(g, '', varAmt(v), v); c(g, 'ge', varPct(v, s.py), v); }
-    var m = S.m, q = S.q, y = S.y, ro = S.roy, fy = S.fy, v;
-    c(1, 'gk', amt(m.a)); c(1, 'gp bs', amt(m.p)); c(1, '', amt(m.f)); vs(1, m);
-    v = m.a - m.f; c(1, '', varAmt(v), v); c(1, '', varPct(v, m.f), v);
-    yoy(1, m);
-    c(2, 'gk', amt(q.a)); c(2, 'gp bs', amt(q.p)); vs(2, q); yoy(2, q);
-    c(3, 'gk', amt(y.a)); c(3, 'gp bs', amt(y.p)); vs(3, y); c(3, '', share(y.a, fy.p)); yoy(3, y);
-    var still = fy.p - y.a, run = y.a / 3;
-    c(4, 'gk', amt(ro.a)); c(4, 'gp bs', amt(ro.p)); vs(4, ro);
-    c(4, '', amt(still)); c(4, '', run ? growth(still / 9 / run - 1) : '\u2013'); yoy(4, ro);
-    c(5, 'gk', amt(fy.a)); c(5, 'gp bs', amt(fy.p)); vs(5, fy); yoy(5, fy);
+    // one period: Actual (Fcst for FY), Plan, Fcst, variance to plan $ and %, variance to forecast $ and %, YoY $ and %
+    function per(g, s, fc) {
+      var vp = s.a - s.p, vf = s.a - fc, vy = s.a - s.py;
+      c(g, 'gk', amt(s.a)); c(g, 'gp bs', amt(s.p)); c(g, '', amt(fc));
+      c(g, 'gv bs', varAmt(vp), vp); c(g, 'gv gz', varPct(vp, s.p), vp);
+      c(g, '', varAmt(vf), vf); c(g, '', varPct(vf, fc), vf);
+      c(g, '', varAmt(vy), vy); c(g, 'ge', varPct(vy, s.py), vy);
+    }
+    function fcOf(s) { return Math.round(s.p + (s.a - s.p) * 0.6); } // placeholder forecast, 60% of the way from plan to actual
+    var m = S.m, q = S.q, y = S.y, fy = S.fy;
+    per(1, m, m.f); per(2, q, fcOf(q)); per(3, y, fcOf(y)); per(5, fy, fy.p);
   }
   function labelCell(text, indent, toggleId, sub) {
     var cell = el('td'), lab = el('span', 'wp-lab');

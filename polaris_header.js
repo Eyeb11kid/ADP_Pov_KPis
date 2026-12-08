@@ -28,6 +28,7 @@
     { code: 'P04', label: 'Revenue Analysis',  area: 'bu',     file: { RS: 'revenue_analysis_RS_2.html', NAS: 'revenue_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null },
     { code: 'P05', label: 'Expense P&L',       area: 'bu',     file: { RS: 'expense_pl_RS_2.html', NAS: 'expense_pl_NAS_2.html' }, product: true, func: true, toggle: true, views: null },
     { code: 'P07', label: 'Transaction Detail', area: 'detail', file: { RS: 'rs_transaction_detail_2.html', NAS: 'NAS_transaction_detail_2.html' }, product: true, func: false, toggle: false, views: null },
+    { code: 'P08', label: 'NAS P&L Summary (Ref)', area: 'bu', hidden: true, file: { NAS: 'nas_pl_summary_2.html' }, product: true, func: false, toggle: true, views: null },
     { code: 'P09', label: 'Sales Analysis', area: 'bu', file: { RS: 'sales_analysis_RS_2.html', NAS: 'sales_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null }
   ];
 
@@ -662,7 +663,7 @@
   var KNOWN_FILES = (function () { var s = []; PAGES.forEach(function (p) { for (var k in p.file) s.push(p.file[k]); }); return s; })();
   function crumbLabel(p) { return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Executive CFO Dashboard' : p.label; }
   // Hierarchy: Corporate CFO (P01) > BU Dashboard (P03) > Revenue / Expense / Sales (P04, P05, P09) > Transaction Detail (P07)
-  var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P07: 'P04', P09: 'P03' };
+  var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P07: 'P04', P08: 'P03', P09: 'P03' };
   function pageByCode(c) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].code === c) return PAGES[i]; return null; }
   function crumbFor(p) { return { code: p.code, label: crumbLabel(p), file: pageFile(p, CUR_BU), snap: snapshot() }; }
   function defaultChain(p) {
@@ -968,4 +969,43 @@
     window.PolarisHeader = { getState: snapshot, access: function () { return !DENIED; }, latest: function () { return DATA.latest; } };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* Summary tables: row labels (first column of every table.wp-grid) in title case. Acronyms / words with capitals or digits are kept (NOI, T&E, W2, ZMPT);
+   short joining words stay lower case unless first. Display only: runs on load and again whenever a table is rebuilt. */
+(function () {
+  var SMALL = /^(a|an|and|as|at|but|by|for|in|of|on|the|to|vs|via|per|with|nor|from|into|over)$/i;
+  function tc(str) {
+    var idx = 0;
+    return str.replace(/[^\s\/]+/g, function (w) {
+      var first = idx++ === 0, m = /^([^A-Za-z0-9]*)(.*?)([^A-Za-z0-9.]*)$/.exec(w), pre = m[1], core = m[2], post = m[3];
+      if (!core) return w;
+      if (/[A-Z0-9&]/.test(core.slice(1)) || /\d/.test(core)) return w;      // acronym, mixed case, or has digits: leave
+      if (core === core.toUpperCase() && core.length > 1 && /[A-Z]/.test(core)) return w;
+      var lower = core.toLowerCase();
+      if (!first && !pre && SMALL.test(lower)) return pre + lower + post;
+      return pre + lower.charAt(0).toUpperCase() + lower.slice(1) + post;
+    });
+  }
+  function fix(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll('table.wp-grid tbody tr > td:first-child'), function (td) {
+      var w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT, null), n, nodes = [];
+      while ((n = w.nextNode())) {
+        if (n.parentNode.closest('.wp-xt, button, .wp-sub, .ri-btn')) continue;
+        if (n.nodeValue.trim().length < 2 || /^[\s−+\-–]+$/.test(n.nodeValue)) continue;
+        nodes.push(n);
+      }
+      nodes.forEach(function (t, i) { var v = tc(t.nodeValue); if (v !== t.nodeValue) t.nodeValue = v; });
+    });
+  }
+  var tm = null;
+  function later() { clearTimeout(tm); tm = setTimeout(function () { fix(); }, 80); }
+  function start() {
+    fix();
+    if (window.MutationObserver) new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.closest && t.closest('table.wp-grid') && ms[i].type === 'childList' && ms[i].addedNodes.length) { later(); return; } }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  window.addEventListener('load', later);
 })();

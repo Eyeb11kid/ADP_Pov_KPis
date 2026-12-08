@@ -10,7 +10,7 @@
   var fy = document.querySelector('.app-subbar .fy-btn');
   if (!fy || document.getElementById('rsPeriod') || document.getElementById('cfoPeriods')) return;
 
-  var ALL = [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['5', 'FY']];
+  var ALL = window.WP_PERIODS || [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['5', 'FY']]; /* a page may override the buttons, e.g. Sep / YTD / ROY / FY */
   var LBL = { '1': 'Month \u00B7 September', '2': 'QTD', '3': 'YTD', '4': 'ROY forecast', '5': 'FY forecast' };
 
   function grids() {

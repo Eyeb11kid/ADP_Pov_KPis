@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAS P&amp;L Summary (Reference) — ADP Project Polaris</title>
+<link rel="stylesheet" href="polaris_header.css">
+<link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
+
+<link rel="stylesheet" href="figma_tokens.css">
+<link rel="stylesheet" href="polaris_theme.css">
+<link rel="stylesheet" href="polaris_components.css">
+<link rel="stylesheet" href="variance.css">
+<link rel="stylesheet" href="waypoint_theme.css">
+<link rel="stylesheet" href="side_nav.css">
+<script src="side_nav.js"></script>
+<link rel="stylesheet" href="wp_grid.css">
+<link rel="stylesheet" href="rs_filter_select.css">
+<link rel="stylesheet" href="rs_close_panel.css">
+<script src="yoy_neutral.js" defer></script>
+<script src="forecast_toggle.js" defer></script>
+<script src="compare_toggle.js" defer></script>
+<script src="cell_comments.js" defer></script>
+<style>
+.ps-corner{text-align:left!important;vertical-align:bottom!important;padding:6px 10px!important;line-height:1.3}
+.ps-corner div{font-weight:700}.ps-corner .ps-sub{font-weight:400;font-size:12px;color:var(--text-secondary)}
+#ps-table thead tr:first-child th:first-child,#ps-table tbody td:first-child{width:196px;min-width:196px;max-width:196px;padding-left:6px!important;padding-right:4px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ps-table .wp-cc{left:196px!important;width:30px!important;min-width:30px!important;max-width:30px!important}
+#ps-table .wp-xt,#ps-table .wp-sp{margin-right:4px}
+#ps-table tr.ps-i1 td:first-child{padding-left:20px!important}#ps-table tr.ps-i2 td:first-child{padding-left:32px!important}
+.ps-corner .ps-sub{white-space:normal}
+#ps-table thead tr.wp-col-row th:first-child{position:static;width:78px;min-width:78px;max-width:78px;padding-left:4px!important;padding-right:8px!important}
+#ps-table td{height:26px}
+#ps-table tr.ps-r.b td{font-weight:700}
+#ps-table tr.ps-r.sm td{font-size:11px;font-style:italic;color:var(--text-tertiary)}
+#ps-table tr.ps-r.rule td{border-top:1px solid var(--text-quaternary)}
+#ps-table tr.ps-memo td{font-weight:700;border-bottom:0}
+#ps-table tr.ps-memo td:first-child .wp-lab{text-decoration:underline}
+#ps-table .nt{font-size:11px;color:var(--text-tertiary);margin-left:6px}
+#ps-table tr.ps-r td.fav,#ps-table tr.ps-r td.unf{font-weight:inherit}
+.ps-note{padding:6px 14px;font-size:12px;color:var(--text-tertiary);background:var(--surface-alt);border-top:1px solid var(--border)}
+</style>
+</head>
+<body data-pf-page="P08" data-pf-bu="NAS">
+
+<!-- Top Global Chrome -->
+<header class="chrome">
+  <div class="chrome-l">
+    <!-- ADP logo hidden for now; remove the comment markers to restore: <img class="chrome-logo" src="images/ADP-logo.png" alt="ADP"> -->
+    <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
+    <nav class="chrome-tabs" aria-label="Dashboards">
+      <a class="chrome-tab" href="index.html">Executive</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html">RS</a>
+      <a class="chrome-tab" href="nas_dashboard_2.html" aria-current="true">NAS</a>
+    </nav>
+  </div>
+  <div class="chrome-r">
+    <span>Cycle: <b>September Close (FY27 Q1)</b></span>
+    <span class="chrome-user">FP&amp;A Lead</span>
+    <div class="avatar" title="FP&amp;A Lead">JL</div>
+  </div>
+</header>
+<div class="app-subbar" id="appSubbar" role="region" aria-label="Period selection">
+  <div class="subbar-l" id="subbarL"></div>
+  <div class="subbar-r" id="subbarR">
+    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
+      Fiscal Period
+      </button>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar side-nav" aria-label="Navigation">
+    <div class="sn-title">Close Review &middot; September</div>
+    <div class="sn-divider"></div>
+    <div class="sn-section">Corporate</div>
+    <a class="sn-item sn-bu" href="index.html">CFO Dashboard</a>
+    <div class="sn-divider"></div>
+    <div class="sn-section">BU Close Review</div>
+    <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
+    <a class="sn-item sn-sub" href="revenue_analysis_NAS_2.html">Revenue Analysis</a>
+    <a class="sn-item sn-sub2" href="NAS_transaction_detail_2.html">NAS Transaction Detail</a>
+    <a class="sn-item sn-sub" href="expense_pl_NAS_2.html">Expense P&amp;L</a>
+    <a class="sn-item sn-sub" href="sales_analysis_NAS_2.html">Sales Analysis</a>
+    <a class="sn-item sn-sub is-selected" href="nas_pl_summary_2.html" aria-current="page">NAS P&amp;L Summary (Ref)</a>
+    <a class="sn-item sn-sub" href="nas_pl_summary_2.html">NAS P&amp;L Summary (Ref)</a>
+    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
+    <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
+    <div class="sn-divider"></div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main">
+    <div class="titlebar">
+      <nav class="breadcrumb pf-bc" id="pf-breadcrumb"></nav>
+      <div class="title-row"><div><div class="page-title">NAS P&amp;L Summary (Reference)</div></div></div>
+    </div>
+    <div class="ctx" id="pf-context"></div>
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Retention YoY is -2.3% in 2Q26 and forecast -1.2% in 3Q26, an improvement from -6.4% at the 2Q24 low. Forecast turns positive (+1.2%) in 4Q26; this depends on renewal pipeline conversion.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Retention Still Negative YoY — Recovery Expected 4Q26</div>
+            <div class="ai-alert-text">Retention YoY is -2.3% in 2Q26 and forecast -1.2% in 3Q26, an improvement from -6.4% at the 2Q24 low. Forecast turns positive (+1.2%) in 4Q26; this depends on renewal pipeline conversion.</div>
+            <div class="ai-alert-source">AI Insight · Retention trend &amp; renewal pipeline</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+
+      <div class="ai-alert moderate" title="Retention YoY slipped from -1.2% (4Q25) to -3.2% (1Q26) before recovering to -2.3% in 2Q26. Two straight quarters of improvement are needed before calling the trend structural.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">2025 Gains Partly Reversed in 1Q26</div>
+            <div class="ai-alert-text">Retention YoY slipped from -1.2% (4Q25) to -3.2% (1Q26) before recovering to -2.3% in 2Q26. Two straight quarters of improvement are needed before calling the trend structural.</div>
+            <div class="ai-alert-source">AI Insight · Quarterly retention actuals &amp; forecast</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
+
+    <div class="headline-kpi-bar">
+      <div class="hkpi-top-row">
+        <div class="hkpi-bar-title">
+          <span>Headline KPIs</span>
+          
+        </div>
+      </div>
+      <div class="kpis kpis-5 kpis-6" id="headline-kpis" data-cmp="pva" data-fmt="both"></div>
+    </div>
+
+    
+    <div id="cockpit-container">
+      <div class="epm-layout-grid">
+        <div class="left-col">
+          <div class="wp-card" id="wp-pl3-box">
+            <div class="wp-card-hdr"><span class="wp-card-title">NAS P&amp;L SUMMARY ($K)</span><span class="wp-card-sub">Sep, YTD Sep, ROY and Full Year: Act or Fcst, vs Plan, vs LY, Gr %</span><button type="button" class="wp-link" id="psToggleAll">Expand / Collapse All</button></div>
+            <div class="wp-scroll"><table class="wp-grid" id="ps-table" data-nosort data-static><thead><tr><th rowspan="2" class="ps-corner"><div>$K</div><div class="ps-sub">Favorable / (Unfavorable)</div></th><th rowspan="2" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th><th colspan="4" class="wp-grp g1"><span class="wp-gt-t">Sep</span></th><th colspan="4" class="wp-grp g3"><span class="wp-gt-t">YTD Sep</span></th><th colspan="4" class="wp-grp g4"><span class="wp-gt-t">ROY</span></th><th colspan="4" class="wp-grp g5"><span class="wp-gt-t">Full Year</span></th></tr><tr class="wp-col-row"><th class="g1 gk">Act</th><th class="g1 bs" title="Variance to plan">vs Plan</th><th class="g1" title="Variance to last year (YoY)">vs LY</th><th class="g1 ge" title="Growth vs last year (YoY %)">Gr %</th><th class="g3 gk">Act</th><th class="g3 bs" title="Variance to plan">vs Plan</th><th class="g3" title="Variance to last year (YoY)">vs LY</th><th class="g3 ge" title="Growth vs last year (YoY %)">Gr %</th><th class="g4 gk">Fcst</th><th class="g4 bs" title="Variance to plan">vs Plan</th><th class="g4" title="Variance to last year (YoY)">vs LY</th><th class="g4 ge" title="Growth vs last year (YoY %)">Gr %</th><th class="g5 gk">Fcst</th><th class="g5 bs" title="Variance to plan">vs Plan</th><th class="g5" title="Variance to last year (YoY)">vs LY</th><th class="g5 ge" title="Growth vs last year (YoY %)">Gr %</th></tr></thead><tbody><tr class="xr ps-r b ps-i0" data-id="r0" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>GES Sales</span></td><td class="wp-cc"></td><td class="g1 gk">22,208</td><td class="g1 bs fav">+1,152</td><td class="g1 fav">+2,389</td><td class="g1 ge fav">+12.1%</td><td class="g3 gk">65,736</td><td class="g3 bs fav">+2,567</td><td class="g3 fav">+7,392</td><td class="g3 ge fav">+12.7%</td><td class="g4 gk">195,928</td><td class="g4 bs fav">+6,422</td><td class="g4 fav">+20,543</td><td class="g4 ge fav">+11.7%</td><td class="g5 gk">261,664</td><td class="g5 bs fav">+8,989</td><td class="g5 fav">+27,936</td><td class="g5 ge fav">+12.0%</td></tr><tr class="xr ps-r  ps-i0" data-id="r1" data-parent=""><td><span class="wp-lab"><button type="button" class="wp-xt" aria-expanded="true" aria-label="Expand or collapse Inc Sum Sales">−</button>Inc Sum Sales</span></td><td class="wp-cc"></td><td class="g1 gk">13,591</td><td class="g1 bs fav">+536</td><td class="g1 fav">+1,145</td><td class="g1 ge fav">+9.2%</td><td class="g3 gk">40,230</td><td class="g3 bs fav">+1,066</td><td class="g3 fav">+3,591</td><td class="g3 ge fav">+9.8%</td><td class="g4 gk">119,908</td><td class="g4 bs fav">+2,414</td><td class="g4 fav">+9,766</td><td class="g4 ge fav">+8.9%</td><td class="g5 gk">160,138</td><td class="g5 bs fav">+3,480</td><td class="g5 fav">+13,357</td><td class="g5 ge fav">+9.1%</td></tr><tr class="xr ps-r sm ps-i1 xnu" data-id="r2" data-parent="r1"><td><span class="wp-lab"><span class="wp-sp"></span>Inc Sum Sales % of GES</span></td><td class="wp-cc"></td><td class="g1 gk">61.2%</td><td class="g1 bs unf">−80 bps</td><td class="g1 unf">−160 bps</td><td class="g1 ge">-</td><td class="g3 gk">61.2%</td><td class="g3 bs unf">−80 bps</td><td class="g3 unf">−160 bps</td><td class="g3 ge">-</td><td class="g4 gk">61.2%</td><td class="g4 bs unf">−80 bps</td><td class="g4 unf">−160 bps</td><td class="g4 ge">-</td><td class="g5 gk">61.2%</td><td class="g5 bs unf">−80 bps</td><td class="g5 unf">−160 bps</td><td class="g5 ge">-</td></tr><tr class="xr ps-r  ps-i2" data-id="r3" data-parent="r5"><td><span class="wp-lab"><span class="wp-sp"></span>Starts</span></td><td class="wp-cc"></td><td class="g1 gk">13,591</td><td class="g1 bs fav">+536</td><td class="g1 fav">+1,145</td><td class="g1 ge fav">+9.2%</td><td class="g3 gk">40,230</td><td class="g3 bs fav">+1,066</td><td class="g3 fav">+3,591</td><td class="g3 ge fav">+9.8%</td><td class="g4 gk">119,908</td><td class="g4 bs fav">+2,414</td><td class="g4 fav">+9,766</td><td class="g4 ge fav">+8.9%</td><td class="g5 gk">160,138</td><td class="g5 bs fav">+3,480</td><td class="g5 fav">+13,357</td><td class="g5 ge fav">+9.1%</td></tr><tr class="xr ps-r  ps-i2" data-id="r4" data-parent="r5"><td><span class="wp-lab"><span class="wp-sp"></span>Losses</span></td><td class="wp-cc"></td><td class="g1 gk">8,704</td><td class="g1 bs unf">(211)</td><td class="g1 unf">(607)</td><td class="g1 ge unf">+7.5%</td><td class="g3 gk">25,763</td><td class="g3 bs unf">(284)</td><td class="g3 unf">(1,708)</td><td class="g3 ge unf">+7.1%</td><td class="g4 gk">77,576</td><td class="g4 bs unf">(1,137)</td><td class="g4 unf">(5,858)</td><td class="g4 ge unf">+8.2%</td><td class="g5 gk">103,340</td><td class="g5 bs unf">(1,421)</td><td class="g5 unf">(7,566)</td><td class="g5 ge unf">+7.9%</td></tr><tr class="xr ps-r rule ps-i0" data-id="r5" data-parent=""><td><span class="wp-lab"><button type="button" class="wp-xt" aria-expanded="true" aria-label="Expand or collapse Net New Business">−</button>Net New Business</span></td><td class="wp-cc"></td><td class="g1 gk">4,828</td><td class="g1 bs fav">+715</td><td class="g1 fav">+386</td><td class="g1 ge fav">+8.7%</td><td class="g3 gk">14,292</td><td class="g3 bs fav">+1,953</td><td class="g3 fav">+1,071</td><td class="g3 ge fav">+8.1%</td><td class="g4 gk">40,238</td><td class="g4 bs fav">+3,219</td><td class="g4 fav">+3,108</td><td class="g4 ge fav">+8.4%</td><td class="g5 gk">54,530</td><td class="g5 bs fav">+5,172</td><td class="g5 fav">+4,179</td><td class="g5 ge fav">+8.3%</td></tr><tr class="xr ps-r b ps-i0 xnu" data-id="r6" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>Retention %</span></td><td class="wp-cc"></td><td class="g1 gk">91.4%</td><td class="g1 bs fav">+50 bps</td><td class="g1 fav">+91 bps</td><td class="g1 ge">-</td><td class="g3 gk">91.3%</td><td class="g3 bs fav">+40 bps</td><td class="g3 fav">+94 bps</td><td class="g3 ge">-</td><td class="g4 gk">91.0%</td><td class="g4 bs fav">+13 bps</td><td class="g4 fav">+86 bps</td><td class="g4 ge">-</td><td class="g5 gk">91.1%</td><td class="g5 bs fav">+20 bps</td><td class="g5 fav">+88 bps</td><td class="g5 ge">-</td></tr><tr class="xr ps-r  ps-i1" data-id="r7" data-parent="r9"><td><span class="wp-lab"><span class="wp-sp"></span>Processing Rev</span></td><td class="wp-cc"></td><td class="g1 gk">98,180</td><td class="g1 bs fav">+3,273</td><td class="g1 fav">+5,470</td><td class="g1 ge fav">+5.9%</td><td class="g3 gk">290,611</td><td class="g3 bs fav">+5,891</td><td class="g3 fav">+15,931</td><td class="g3 ge fav">+5.8%</td><td class="g4 gk">868,889</td><td class="g4 bs fav">+14,727</td><td class="g4 fav">+52,788</td><td class="g4 ge fav">+6.5%</td><td class="g5 gk">1,159,500</td><td class="g5 bs fav">+20,618</td><td class="g5 fav">+68,719</td><td class="g5 ge fav">+6.3%</td></tr><tr class="xr ps-r  ps-i1" data-id="r8" data-parent="r9"><td><span class="wp-lab"><span class="wp-sp"></span>Non-Processing Rev</span></td><td class="wp-cc"></td><td class="g1 gk">9,120</td><td class="g1 bs fav">+304</td><td class="g1 fav">+508</td><td class="g1 ge fav">+5.9%</td><td class="g3 gk">26,997</td><td class="g3 bs fav">+547</td><td class="g3 fav">+1,480</td><td class="g3 ge fav">+5.8%</td><td class="g4 gk">80,716</td><td class="g4 bs fav">+1,368</td><td class="g4 fav">+4,904</td><td class="g4 ge fav">+6.5%</td><td class="g5 gk">107,713</td><td class="g5 bs fav">+1,915</td><td class="g5 fav">+6,384</td><td class="g5 ge fav">+6.3%</td></tr><tr class="xr ps-r b rule ps-i0" data-id="r9" data-parent=""><td><span class="wp-lab"><button type="button" class="wp-xt" aria-expanded="true" aria-label="Expand or collapse Revenue">−</button>Revenue</span></td><td class="wp-cc"></td><td class="g1 gk">107,300</td><td class="g1 bs fav">+3,577</td><td class="g1 fav">+5,978</td><td class="g1 ge fav">+5.9%</td><td class="g3 gk">317,608</td><td class="g3 bs fav">+6,438</td><td class="g3 fav">+17,411</td><td class="g3 ge fav">+5.8%</td><td class="g4 gk">949,605</td><td class="g4 bs fav">+16,095</td><td class="g4 fav">+57,691</td><td class="g4 ge fav">+6.5%</td><td class="g5 gk">1,267,213</td><td class="g5 bs fav">+22,533</td><td class="g5 fav">+75,103</td><td class="g5 ge fav">+6.3%</td></tr><tr class="xr ps-r  ps-i1" data-id="r10" data-parent="r12"><td><span class="wp-lab"><span class="wp-sp"></span>EE Related Expense</span></td><td class="wp-cc"></td><td class="g1 gk">51,558</td><td class="g1 bs unf">(1,247)</td><td class="g1 unf">(3,597)</td><td class="g1 ge unf">+7.5%</td><td class="g3 gk">152,611</td><td class="g3 bs unf">(1,680)</td><td class="g3 unf">(10,117)</td><td class="g3 ge unf">+7.1%</td><td class="g4 gk">459,528</td><td class="g4 bs unf">(6,736)</td><td class="g4 unf">(34,701)</td><td class="g4 ge unf">+8.2%</td><td class="g5 gk">612,139</td><td class="g5 bs unf">(8,416)</td><td class="g5 unf">(44,818)</td><td class="g5 ge unf">+7.9%</td></tr><tr class="xr ps-r  ps-i1" data-id="r11" data-parent="r12"><td><span class="wp-lab"><span class="wp-sp"></span>Non-EE Related Expense</span></td><td class="wp-cc"></td><td class="g1 gk">3,881</td><td class="g1 bs unf">(94)</td><td class="g1 unf">(271)</td><td class="g1 ge unf">+7.5%</td><td class="g3 gk">11,487</td><td class="g3 bs unf">(126)</td><td class="g3 unf">(762)</td><td class="g3 ge unf">+7.1%</td><td class="g4 gk">34,588</td><td class="g4 bs unf">(507)</td><td class="g4 unf">(2,612)</td><td class="g4 ge unf">+8.2%</td><td class="g5 gk">46,075</td><td class="g5 bs unf">(633)</td><td class="g5 unf">(3,373)</td><td class="g5 ge unf">+7.9%</td></tr><tr class="xr ps-r rule ps-i0" data-id="r12" data-parent=""><td><span class="wp-lab"><button type="button" class="wp-xt" aria-expanded="true" aria-label="Expand or collapse Expense (Controllable)">−</button>Expense (Controllable)</span></td><td class="wp-cc"></td><td class="g1 gk">55,438</td><td class="g1 bs unf">(1,341)</td><td class="g1 unf">(3,868)</td><td class="g1 ge unf">+7.5%</td><td class="g3 gk">164,098</td><td class="g3 bs unf">(1,806)</td><td class="g3 unf">(10,878)</td><td class="g3 ge unf">+7.1%</td><td class="g4 gk">494,116</td><td class="g4 bs unf">(7,243)</td><td class="g4 unf">(37,313)</td><td class="g4 ge unf">+8.2%</td><td class="g5 gk">658,214</td><td class="g5 bs unf">(9,049)</td><td class="g5 unf">(48,192)</td><td class="g5 ge unf">+7.9%</td></tr><tr class="xr ps-r  ps-i0" data-id="r13" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>Shared Services Expense</span></td><td class="wp-cc"></td><td class="g1 gk">19,672</td><td class="g1 bs fav">+1,073</td><td class="g1 unf">(628)</td><td class="g1 ge unf">+3.3%</td><td class="g3 gk">58,228</td><td class="g3 bs fav">+4,006</td><td class="g3 unf">(1,806)</td><td class="g3 ge unf">+3.2%</td><td class="g4 gk">181,874</td><td class="g4 bs fav">+4,828</td><td class="g4 unf">(4,507)</td><td class="g4 ge unf">+2.5%</td><td class="g5 gk">240,102</td><td class="g5 bs fav">+8,834</td><td class="g5 unf">(6,312)</td><td class="g5 ge unf">+2.7%</td></tr><tr class="xr ps-r  ps-i0" data-id="r14" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>NDE</span></td><td class="wp-cc"></td><td class="g1 gk">7,153</td><td class="g1 bs unf">(179)</td><td class="g1 unf">(554)</td><td class="g1 ge unf">+8.4%</td><td class="g3 gk">21,174</td><td class="g3 bs unf">(250)</td><td class="g3 unf">(1,730)</td><td class="g3 ge unf">+8.9%</td><td class="g4 gk">63,575</td><td class="g4 bs unf">(805)</td><td class="g4 unf">(5,124)</td><td class="g4 ge unf">+8.8%</td><td class="g5 gk">84,749</td><td class="g5 bs unf">(1,055)</td><td class="g5 unf">(6,855)</td><td class="g5 ge unf">+8.8%</td></tr><tr class="xr ps-r b rule ps-i0" data-id="r15" data-parent=""><td><span class="wp-lab"><button type="button" class="wp-xt" aria-expanded="true" aria-label="Expand or collapse NOI">−</button>NOI</span></td><td class="wp-cc"></td><td class="g1 gk">25,037</td><td class="g1 bs fav">+3,130</td><td class="g1 fav">+1,192</td><td class="g1 ge fav">+5.0%</td><td class="g3 gk">74,108</td><td class="g3 bs fav">+8,387</td><td class="g3 fav">+3,730</td><td class="g3 ge fav">+5.3%</td><td class="g4 gk">210,040</td><td class="g4 bs fav">+12,876</td><td class="g4 fav">+9,284</td><td class="g4 ge fav">+4.6%</td><td class="g5 gk">284,148</td><td class="g5 bs fav">+21,263</td><td class="g5 fav">+13,014</td><td class="g5 ge fav">+4.8%</td></tr><tr class="xr ps-r  ps-i1 xnu" data-id="r16" data-parent="r15"><td><span class="wp-lab"><span class="wp-sp"></span>NOI Margin</span></td><td class="wp-cc"></td><td class="g1 gk">23.3%</td><td class="g1 bs fav">+220 bps</td><td class="g1 fav">+69 bps</td><td class="g1 ge">-</td><td class="g3 gk">23.1%</td><td class="g3 bs fav">+200 bps</td><td class="g3 fav">+68 bps</td><td class="g3 ge">-</td><td class="g4 gk">21.8%</td><td class="g4 bs fav">+67 bps</td><td class="g4 fav">+67 bps</td><td class="g4 ge">-</td><td class="g5 gk">22.1%</td><td class="g5 bs fav">+100 bps</td><td class="g5 fav">+67 bps</td><td class="g5 ge">-</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r17" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>FTEs</span></td><td class="wp-cc"></td><td class="g1 gk">9,979</td><td class="g1 bs fav">+322</td><td class="g1 fav">+393</td><td class="g1 ge fav">+4.1%</td><td class="g3 gk">9,979</td><td class="g3 bs fav">+191</td><td class="g3 fav">+430</td><td class="g3 ge fav">+4.5%</td><td class="g4 gk">9,979</td><td class="g4 bs fav">+110</td><td class="g4 fav">+454</td><td class="g4 ge fav">+4.8%</td><td class="g5 gk">9,979</td><td class="g5 bs fav">+130</td><td class="g5 fav">+448</td><td class="g5 ge fav">+4.7%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r18" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>Headcount (xTemps)</span></td><td class="wp-cc"></td><td class="g1 gk">10,420</td><td class="g1 bs fav">+336</td><td class="g1 fav">+410</td><td class="g1 ge fav">+4.1%</td><td class="g3 gk">10,420</td><td class="g3 bs fav">+200</td><td class="g3 fav">+449</td><td class="g3 ge fav">+4.5%</td><td class="g4 gk">10,420</td><td class="g4 bs fav">+115</td><td class="g4 fav">+474</td><td class="g4 ge fav">+4.8%</td><td class="g5 gk">10,420</td><td class="g5 bs fav">+136</td><td class="g5 fav">+468</td><td class="g5 ge fav">+4.7%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r19" data-parent=""><td><span class="wp-lab"><span class="wp-sp"></span>Rev / FTE</span></td><td class="wp-cc"></td><td class="g1 gk">10.8</td><td class="g1 bs fav">+0.3</td><td class="g1 fav">+0.6</td><td class="g1 ge fav">+5.9%</td><td class="g3 gk">10.8</td><td class="g3 bs fav">+0.2</td><td class="g3 fav">+0.6</td><td class="g3 ge fav">+5.9%</td><td class="g4 gk">10.8</td><td class="g4 bs fav">+0.2</td><td class="g4 fav">+0.6</td><td class="g4 ge fav">+5.9%</td><td class="g5 gk">10.8</td><td class="g5 bs fav">+0.2</td><td class="g5 fav">+0.6</td><td class="g5 ge fav">+5.9%</td></tr><tr class="xr ps-memo xnu" data-id="memo"><td><span class="wp-lab"><button type="button" class="wp-xt" aria-expanded="true" aria-label="Expand or collapse Memo">−</button>Memo</span></td><td class="wp-cc"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class="xr ps-r  ps-i0" data-id="r21" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Implementation Expense</span></td><td class="wp-cc"></td><td class="g1 gk">3,881</td><td class="g1 bs unf">(94)</td><td class="g1 unf">(271)</td><td class="g1 ge unf">+7.5%</td><td class="g3 gk">11,487</td><td class="g3 bs unf">(126)</td><td class="g3 unf">(762)</td><td class="g3 ge unf">+7.1%</td><td class="g4 gk">34,588</td><td class="g4 bs unf">(507)</td><td class="g4 unf">(2,612)</td><td class="g4 ge unf">+8.2%</td><td class="g5 gk">46,075</td><td class="g5 bs unf">(633)</td><td class="g5 unf">(3,373)</td><td class="g5 ge unf">+7.9%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r22" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Lyric FTEs</span></td><td class="wp-cc"></td><td class="g1 gk">412</td><td class="g1 bs unf">(18)</td><td class="g1 fav">+32</td><td class="g1 ge fav">+8.4%</td><td class="g3 gk">414</td><td class="g3 bs unf">(16)</td><td class="g3 fav">+39</td><td class="g3 ge fav">+10.5%</td><td class="g4 gk">418</td><td class="g4 bs unf">(12)</td><td class="g4 fav">+51</td><td class="g4 ge fav">+14.0%</td><td class="g5 gk">417</td><td class="g5 bs unf">(13)</td><td class="g5 fav">+48</td><td class="g5 ge fav">+13.1%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r23" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Lyric All-in SRs <span class="nt">(MyData)</span></span></td><td class="wp-cc"></td><td class="g1 gk">18.6</td><td class="g1 bs unf">(0.8)</td><td class="g1 fav">+1.7</td><td class="g1 ge fav">+10.1%</td><td class="g3 gk">18.7</td><td class="g3 bs unf">(0.7)</td><td class="g3 fav">+2.0</td><td class="g3 ge fav">+12.2%</td><td class="g4 gk">18.9</td><td class="g4 bs unf">(0.5)</td><td class="g4 fav">+2.6</td><td class="g4 ge fav">+15.7%</td><td class="g5 gk">18.8</td><td class="g5 bs unf">(0.6)</td><td class="g5 fav">+2.4</td><td class="g5 ge fav">+14.8%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r24" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Lyric Clients (EoP)</span></td><td class="wp-cc"></td><td class="g1 gk">1,840</td><td class="g1 bs fav">+50</td><td class="g1 fav">+320</td><td class="g1 ge fav">+21.1%</td><td class="g3 gk">1,847</td><td class="g3 bs fav">+57</td><td class="g3 fav">+350</td><td class="g3 ge fav">+23.4%</td><td class="g4 gk">1,867</td><td class="g4 bs fav">+77</td><td class="g4 fav">+400</td><td class="g4 ge fav">+27.3%</td><td class="g5 gk">1,862</td><td class="g5 bs fav">+72</td><td class="g5 fav">+388</td><td class="g5 ge fav">+26.3%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r25" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Lyric Sales Units</span></td><td class="wp-cc"></td><td class="g1 gk">1,240</td><td class="g1 bs fav">+60</td><td class="g1 fav">+150</td><td class="g1 ge fav">+13.8%</td><td class="g3 gk">3,757</td><td class="g3 bs fav">+241</td><td class="g3 fav">+596</td><td class="g3 ge fav">+18.9%</td><td class="g4 gk">11,247</td><td class="g4 bs fav">+603</td><td class="g4 fav">+1,764</td><td class="g4 ge fav">+18.6%</td><td class="g5 gk">15,004</td><td class="g5 bs fav">+844</td><td class="g5 fav">+2,360</td><td class="g5 ge fav">+18.7%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r26" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Lyric Start Units</span></td><td class="wp-cc"></td><td class="g1 gk">910</td><td class="g1 bs fav">+30</td><td class="g1 fav">+120</td><td class="g1 ge fav">+15.2%</td><td class="g3 gk">2,757</td><td class="g3 bs fav">+135</td><td class="g3 fav">+466</td><td class="g3 ge fav">+20.4%</td><td class="g4 gk">8,254</td><td class="g4 bs fav">+316</td><td class="g4 fav">+1,381</td><td class="g4 ge fav">+20.1%</td><td class="g5 gk">11,011</td><td class="g5 bs fav">+451</td><td class="g5 fav">+1,847</td><td class="g5 ge fav">+20.2%</td></tr><tr class="xr ps-r  ps-i0" data-id="r27" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Controllable NOI</span></td><td class="wp-cc"></td><td class="g1 gk">51,862</td><td class="g1 bs fav">+2,235</td><td class="g1 fav">+2,233</td><td class="g1 ge fav">+4.5%</td><td class="g3 gk">153,510</td><td class="g3 bs fav">+4,632</td><td class="g3 fav">+7,031</td><td class="g3 ge fav">+4.8%</td><td class="g4 gk">455,488</td><td class="g4 bs fav">+8,852</td><td class="g4 fav">+21,969</td><td class="g4 ge fav">+5.1%</td><td class="g5 gk">608,999</td><td class="g5 bs fav">+13,484</td><td class="g5 fav">+29,000</td><td class="g5 ge fav">+5.0%</td></tr><tr class="xr ps-r  ps-i0 xnu" data-id="r28" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>Controllable NOI Margin</span></td><td class="wp-cc"></td><td class="g1 gk">48.3%</td><td class="g1 bs fav">+50 bps</td><td class="g1 fav">+91 bps</td><td class="g1 ge">-</td><td class="g3 gk">48.2%</td><td class="g3 bs fav">+40 bps</td><td class="g3 fav">+94 bps</td><td class="g3 ge">-</td><td class="g4 gk">47.9%</td><td class="g4 bs fav">+13 bps</td><td class="g4 fav">+86 bps</td><td class="g4 ge">-</td><td class="g5 gk">48.0%</td><td class="g5 bs fav">+20 bps</td><td class="g5 fav">+88 bps</td><td class="g5 ge">-</td></tr><tr class="xr ps-r  ps-i0" data-id="r29" data-parent="memo"><td><span class="wp-lab"><span class="wp-sp"></span>NOI MBO (less Lyric Alloc)</span></td><td class="wp-cc"></td><td class="g1 gk">26,610</td><td class="g1 bs fav">+3,044</td><td class="g1 fav">+1,242</td><td class="g1 ge fav">+4.9%</td><td class="g3 gk">78,767</td><td class="g3 bs fav">+8,067</td><td class="g3 fav">+3,875</td><td class="g3 ge fav">+5.2%</td><td class="g4 gk">224,590</td><td class="g4 bs fav">+12,490</td><td class="g4 fav">+9,645</td><td class="g4 ge fav">+4.5%</td><td class="g5 gk">303,356</td><td class="g5 bs fav">+20,557</td><td class="g5 fav">+13,519</td><td class="g5 ge fav">+4.7%</td></tr></tbody></table></div>
+            <div class="ps-note">Illustrative placeholder data. Derived from the NAS dashboard where a line exists there; GES Sales, Lyric lines and NOI MBO are placeholders. ROY = Full Year less YTD (additive lines) or month-weighted (ratios and counts). Variances are favorable / (unfavorable); Gr % is growth vs LY.</div>
+          </div>
+        </div>
+        <div class="right-col"><div class="charts-row" id="mount-charts"></div></div>
+      </div>
+    </div>
+    <!-- Retention Trend Chart — below the P&L table, Waypoint component pattern -->
+    <div style="padding: 0 20px 20px;">
+      <div class="epm-box" id="nas-ret-chart">
+        <div class="epm-box-hdr light">
+          <span>RETENTION TREND (YOY GROWTH %)</span>
+          <span style="font-size:12px;color:#726c66;">Quarterly &amp; Annual · Actuals and Forecast · NAS</span>
+        </div>
+        <div class="epm-box-body">
+          <div class="chart-sub">YoY Growth % · bars below zero line are unfavourable · 1% = one scale unit</div>
+          <div class="chart-legend">
+            <span><i style="background:#7967ae"></i> Actual</span>
+            <span><i style="background:#BDB4DC"></i> Forecast</span>
+            <span><i style="background:#529c42"></i> Favourable (above zero)</span>
+          </div>
+          <!-- SVG: viewBox 0 0 760 200. Zero axis y=130. Scale: 1% = 10px. Bar w=26, gap=4 inner, 14 between groups, 30 sep.
+               y-axis labels: -7% to +2% in steps of 1%, left margin 36px, chart right edge 756px.
+               Bars hang DOWN from y=130 for negatives; rise UP for positives. -->
+          <!-- Scale: zero y=46, 1%=21px (×1.3 from 16px)
+               y(v)=46−v×21 · +2%→4 · 0%→46 · −7%→193
+               viewBox height=260  x-labels y=240  separator y=6–232
+               Bar x positions unchanged. Heights = |v|×21 -->
+          <svg viewBox="0 0 760 260" role="group" aria-label="Retention YoY growth % trend chart"
+               style="display:block; width:100%; max-width:none;">
+
+            <!-- gridlines: y(v)=46−v×21 -->
+            <line x1="36" x2="748" y1="4"   y2="4"   stroke="#e3dfda"/><!-- +2% -->
+            <line x1="36" x2="748" y1="25"  y2="25"  stroke="#e3dfda"/><!-- +1% -->
+            <line x1="36" x2="748" y1="46"  y2="46"  stroke="#cdc7c2"/><!-- 0%  -->
+            <line x1="36" x2="748" y1="67"  y2="67"  stroke="#e3dfda"/><!-- −1% -->
+            <line x1="36" x2="748" y1="88"  y2="88"  stroke="#e3dfda"/><!-- −2% -->
+            <line x1="36" x2="748" y1="109" y2="109" stroke="#e3dfda"/><!-- −3% -->
+            <line x1="36" x2="748" y1="130" y2="130" stroke="#e3dfda"/><!-- −4% -->
+            <line x1="36" x2="748" y1="151" y2="151" stroke="#e3dfda"/><!-- −5% -->
+            <line x1="36" x2="748" y1="172" y2="172" stroke="#e3dfda"/><!-- −6% -->
+            <line x1="36" x2="748" y1="193" y2="193" stroke="#e3dfda"/><!-- −7% -->
+
+            <!-- y-axis labels -->
+            <text x="32" y="8"   text-anchor="end" font-size="9" fill="#938c85">+2%</text>
+            <text x="32" y="29"  text-anchor="end" font-size="9" fill="#938c85">+1%</text>
+            <text x="32" y="50"  text-anchor="end" font-size="9" fill="#938c85">0%</text>
+            <text x="32" y="71"  text-anchor="end" font-size="9" fill="#938c85">−1%</text>
+            <text x="32" y="92"  text-anchor="end" font-size="9" fill="#938c85">−2%</text>
+            <text x="32" y="113" text-anchor="end" font-size="9" fill="#938c85">−3%</text>
+            <text x="32" y="134" text-anchor="end" font-size="9" fill="#938c85">−4%</text>
+            <text x="32" y="155" text-anchor="end" font-size="9" fill="#938c85">−5%</text>
+            <text x="32" y="176" text-anchor="end" font-size="9" fill="#938c85">−6%</text>
+            <text x="32" y="197" text-anchor="end" font-size="9" fill="#938c85">−7%</text>
+
+            <!-- ── FY24 quarterly  cx=58,104,150,196 ── -->
+            <!-- h=|v|×21: −5.2→109.2  −6.4→134.4  −5.7→119.7  −5.4→113.4 -->
+            <rect class="nd" data-tip="1Q24 · Retention YoY −5.2%" x="42"  y="46" width="32" height="109.2" fill="#7967ae"/>
+            <text x="58"  text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="164">(5.2)%</text>
+            <text x="58"  text-anchor="middle" font-size="9" fill="#726c66" y="240">1Q24</text>
+
+            <rect class="nd" data-tip="2Q24 · Retention YoY −6.4%" x="88"  y="46" width="32" height="134.4" fill="#7967ae"/>
+            <text x="104" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="190">(6.4)%</text>
+            <text x="104" text-anchor="middle" font-size="9" fill="#726c66" y="240">2Q24</text>
+
+            <rect class="nd" data-tip="3Q24 · Retention YoY −5.7%" x="134" y="46" width="32" height="119.7" fill="#7967ae"/>
+            <text x="150" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="175">(5.7)%</text>
+            <text x="150" text-anchor="middle" font-size="9" fill="#726c66" y="240">3Q24</text>
+
+            <rect class="nd" data-tip="4Q24 · Retention YoY −5.4%" x="180" y="46" width="32" height="113.4" fill="#7967ae"/>
+            <text x="196" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="169">(5.4)%</text>
+            <text x="196" text-anchor="middle" font-size="9" fill="#726c66" y="240">4Q24</text>
+
+            <!-- ── FY25 quarterly  cx=244,290,336,382 ── -->
+            <!-- h: −2.1→44.1  −2.2→46.2  −2.5→52.5  −1.2→25.2 -->
+            <rect class="nd" data-tip="1Q25 · Retention YoY −2.1%" x="228" y="46" width="32" height="44.1" fill="#7967ae"/>
+            <text x="244" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="100">(2.1)%</text>
+            <text x="244" text-anchor="middle" font-size="9" fill="#726c66" y="240">1Q25</text>
+
+            <rect class="nd" data-tip="2Q25 · Retention YoY −2.2%" x="274" y="46" width="32" height="46.2" fill="#7967ae"/>
+            <text x="290" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="102">(2.2)%</text>
+            <text x="290" text-anchor="middle" font-size="9" fill="#726c66" y="240">2Q25</text>
+
+            <rect class="nd" data-tip="3Q25 · Retention YoY −2.5%" x="320" y="46" width="32" height="52.5" fill="#7967ae"/>
+            <text x="336" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="109">(2.5)%</text>
+            <text x="336" text-anchor="middle" font-size="9" fill="#726c66" y="240">3Q25</text>
+
+            <rect class="nd" data-tip="4Q25 · Retention YoY −1.2%" x="366" y="46" width="32" height="25.2" fill="#7967ae"/>
+            <text x="382" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="81">(1.2)%</text>
+            <text x="382" text-anchor="middle" font-size="9" fill="#726c66" y="240">4Q25</text>
+
+            <!-- ── FY26 quarterly  cx=430,476,522,568 ── -->
+            <!-- h: −3.2→67.2  −2.3→48.3  −1.2→25.2  +1.2→25.2 above -->
+            <rect class="nd" data-tip="1Q26 · Retention YoY −3.2%" x="414" y="46" width="32" height="67.2" fill="#7967ae"/>
+            <text x="430" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="123">(3.2)%</text>
+            <text x="430" text-anchor="middle" font-size="9" fill="#726c66" y="240">1Q26</text>
+
+            <rect class="nd" data-tip="2Q26 · Retention YoY −2.3%" x="460" y="46" width="32" height="48.3" fill="#7967ae"/>
+            <text x="476" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="104">(2.3)%</text>
+            <text x="476" text-anchor="middle" font-size="9" fill="#726c66" y="240">2Q26</text>
+
+            <!-- 3Q26 Forecast -->
+            <rect class="nd" data-tip="3Q26 · Retention YoY −1.2% (Forecast)" x="506" y="46" width="32" height="25.2" fill="#BDB4DC"/>
+            <text x="522" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="81">(1.2)%</text>
+            <text x="522" text-anchor="middle" font-size="9" fill="#726c66" y="240">3Q26</text>
+
+            <!-- 4Q26 Fcst +1.2  bar y=46−25.2=20.8 -->
+            <rect class="nd" data-tip="4Q26 Fcst · Retention YoY +1.2% (Forecast)" x="552" y="20.8" width="32" height="25.2" fill="#529c42"/>
+            <text x="568" text-anchor="middle" font-size="9" font-weight="600" fill="#14562a" y="15">1.2%</text>
+            <text x="568" text-anchor="middle" font-size="9" fill="#726c66" y="233">4Q26</text>
+            <text x="568" text-anchor="middle" font-size="9" fill="#726c66" y="240">Fcst</text>
+
+            <!-- ── quarterly / annual separator ── -->
+            <line x1="592" x2="592" y1="6" y2="232" stroke="#e3dfda" stroke-dasharray="4 3"/>
+
+            <!-- ── Annual bars  cx=620,666,712 ── -->
+            <!-- h: −5.7→119.7  −2.0→42  −1.4→29.4 -->
+            <rect class="nd" data-tip="FY24 · Retention YoY −5.7%" x="604" y="46" width="32" height="119.7" fill="#7967ae"/>
+            <text x="620" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="175">(5.7)%</text>
+            <text x="620" text-anchor="middle" font-size="9" fill="#726c66" y="240">FY24</text>
+
+            <rect class="nd" data-tip="FY25 · Retention YoY −2.0%" x="650" y="46" width="32" height="42" fill="#7967ae"/>
+            <text x="666" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="98">(2.0)%</text>
+            <text x="666" text-anchor="middle" font-size="9" fill="#726c66" y="240">FY25</text>
+
+            <!-- FY26 Fcst annual -->
+            <rect class="nd" data-tip="FY26 Fcst · Retention YoY −1.4% (Forecast)" x="696" y="46" width="32" height="29.4" fill="#BDB4DC"/>
+            <text x="712" text-anchor="middle" font-size="9" font-weight="600" fill="#9f1d17" y="85">(1.4)%</text>
+            <text x="712" text-anchor="middle" font-size="9" fill="#726c66" y="233">FY26</text>
+            <text x="712" text-anchor="middle" font-size="9" fill="#726c66" y="240">Fcst</text>
+
+          </svg>
+          <div class="chart-cap">NAS Retention YoY Growth % · Quarterly actuals through 2Q26 · 3Q26 and 4Q26 are forecasts · Annual bars show full-year growth rate · Plan callouts show budget target vs actual forecast</div>
+        </div>
+      </div>
+    </div>
+
+  
+  </main>
+</div>
+<footer class="site-footer"><div><b>ADP Project Polaris</b> · NAS P&amp;L Summary (Reference) · September Close Review</div></footer>
+<div class="tip" id="tip"></div>
+<script>(function () { /* row expand / collapse: children may sit above their total row, so rows are matched by data-parent, not by position */
+  var tbl = document.getElementById('ps-table'); if (!tbl) return;
+  function kids(id) { return tbl.querySelectorAll('tbody tr[data-parent="' + id + '"]'); }
+  function set(b, open) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); b.textContent = open ? '\u2212' : '+'; }
+  function refresh() {
+    Array.prototype.forEach.call(tbl.querySelectorAll('tbody tr.xr'), function (r) {
+      var p = r.getAttribute('data-parent'), pr = p && tbl.querySelector('tbody tr[data-id="' + p + '"] .wp-xt');
+      r.classList.toggle('xh', !!(pr && pr.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+  tbl.addEventListener('click', function (e) { var b = e.target.closest('.wp-xt'); if (!b) return; set(b, b.getAttribute('aria-expanded') !== 'true'); refresh(); });
+  var all = document.getElementById('psToggleAll');
+  if (all) all.addEventListener('click', function () {
+    var bs = tbl.querySelectorAll('.wp-xt'), closed = Array.prototype.some.call(bs, function (b) { return b.getAttribute('aria-expanded') !== 'true'; });
+    Array.prototype.forEach.call(bs, function (b) { set(b, closed); }); refresh();
+  });
+  refresh();
+})();</script>
+<script src="nas_dashboard_2.data.js"></script>
+<script src="polaris_components.js"></script>
+<script>Polaris.mount(window.NAS_DATA);</script>
+<script>window.RS_PANEL_BU = 'NAS';</script>
+<script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
+<script src="rs_close_panel.js"></script>
+<script>window.RS_TABLE_TOOLS = { card: '#wp-pl3-box', title: 'NAS P&L SUMMARY ($K)', file: 'NAS_PL_Summary_Sep2026' };</script>
+<script src="rs_table_tools.js"></script>
+<script>window.WP_PERIODS = [['1','Sep'],['3','YTD'],['4','ROY'],['5','FY']];</script>
+<script src="wp_periods.js"></script>
+<script src="wp_sort.js"></script>
+<script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
+</body>
+</html>

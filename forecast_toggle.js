@@ -9,7 +9,7 @@
   var fy = document.querySelector('.app-subbar .fy-btn');
   if (!fy || document.getElementById('forecastVersion')) return;
 
-  var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast'], ['PF', 'Published Forecast']];
+  var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast', 'WrkFcst'], ['PF', 'Published Forecast', 'PubFcst']]; /* [value, tooltip, button label] */
   var cur = 'WF';
   try { var qf = /[?&]fv=(WF|PF)\b/.exec(location.search); if (qf) sessionStorage.setItem(KEY, qf[1]); } catch (e) {}
   try { var s = sessionStorage.getItem(KEY); if (s === 'WF' || s === 'PF') cur = s; } catch (e) {}
@@ -21,7 +21,7 @@
 
   var btns = V.map(function (v) {
     var b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('data-v', v[0]); b.textContent = v[0];
+    b.type = 'button'; b.setAttribute('data-v', v[0]); b.textContent = v[2];
     b.title = v[1]; b.setAttribute('aria-label', v[1]);
     b.addEventListener('click', function () { set(v[0], true); });
     seg.appendChild(b);
@@ -72,6 +72,7 @@
     if (host !== th) host.setAttribute('aria-label', 'Sort by ' + label);
   }
   function table(tbl) {
+    if (tbl.hasAttribute('data-static')) return;
     var leaf = tbl.querySelector('thead tr.wp-col-row'); if (!leaf) return;
     var ths = Array.prototype.slice.call(leaf.children), PF = cur === 'PF';
     var label = PF ? 'Published Fcst' : 'Working Fcst', vs = PF ? 'PF' : 'WF';

@@ -59,6 +59,7 @@
 
   function kind(th) {
     var t = (th.textContent || '').replace(/\s+/g, ' ').trim(), ti = th.getAttribute('title') || '';
+    if (th.getAttribute('data-kind') === 'y') return 'y';
     if (/vs (FC|WF|PF)\b/i.test(t) || /to forecast/i.test(ti)) return 'vf';
     if (/vs PL\b|^vs Plan/i.test(t) || /to plan/i.test(ti)) return /Fcst less Plan/i.test(ti) ? 'vpf' : 'vp';
     if (/^Actual$/i.test(t)) return 'a';
@@ -262,4 +263,67 @@
     }
   }
   if (document.readyState === 'complete') setTimeout(order, 0); else window.addEventListener('load', function () { setTimeout(order, 0); });
+})();
+
+/* $K / $M unit toggle: left of the comparison filter. Rescales dollar cells in every .wp-grid table whose card title says ($K).
+   Originals are kept in data-k0 (and data-k0t for titles). Rows marked .xnu (counts, ratios) and %, bps, "-" cells are never scaled. */
+(function () {
+  var KEY = 'polaris.unit', unit = 'K';
+  try { unit = sessionStorage.getItem(KEY) === 'M' ? 'M' : 'K'; } catch (e) {}
+  var seg = document.createElement('div');
+  seg.className = 'wp-seg'; seg.id = 'unitMode'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Dollar units');
+  seg.style.marginLeft = '12px';
+  var bs = ['K', 'M'].map(function (u) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = '$' + u; b.setAttribute('data-u', u);
+    b.title = u === 'K' ? 'Show dollars in thousands' : 'Show dollars in millions';
+    b.addEventListener('click', function () { unit = u; try { sessionStorage.setItem(KEY, u); } catch (e) {} paint(); });
+    seg.appendChild(b); return b;
+  });
+  var NUM = /^([+(−-]?)\$?([\d,]+(?:\.\d+)?)(\)?)$/;
+  function conv(t) {
+    var m = NUM.exec(t); if (!m) return t;
+    var x = parseFloat(m[2].replace(/,/g, '')) / 1000;
+    var s = x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return m[1] + s + m[3];
+  }
+  function cardOf(tbl) { var n = tbl, i = 0; while (n && i++ < 5) { if (n.classList && n.classList.contains('wp-card')) return n; n = n.parentNode; } return tbl.parentNode; }
+  function titleNodes(card) {
+    var out = [], w = document.createTreeWalker(card, NodeFilter.SHOW_TEXT, null);
+    while (w.nextNode()) { var n = w.currentNode; if (n.parentNode.closest('table')) continue; if (/\(\$[KM]\)/.test(n.nodeValue)) out.push(n); }
+    return out;
+  }
+  var busy = false;
+  function paint() {
+    busy = true;
+    bs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-u') === unit ? 'true' : 'false'); });
+    Array.prototype.forEach.call(document.querySelectorAll('table.wp-grid'), function (tbl) {
+      var card = cardOf(tbl), tn = titleNodes(card);
+      if (!tn.length) return;
+      tn.forEach(function (n) {
+        if (n.__k0 == null) n.__k0 = n.nodeValue;
+        n.nodeValue = unit === 'M' ? n.__k0.replace(/\(\$K\)/g, '($M)') : n.__k0;
+      });
+      Array.prototype.forEach.call(tbl.tBodies, function (tb) {
+        Array.prototype.forEach.call(tb.rows, function (tr) {
+          if (tr.classList.contains('xnu')) return;
+          Array.prototype.forEach.call(tr.cells, function (td, i) {
+            if (i < 2) return;
+            if (td.getAttribute('data-k0') == null) { if (td.children.length) return; td.setAttribute('data-k0', td.textContent); }
+            var o = td.getAttribute('data-k0');
+            td.textContent = unit === 'M' ? conv(o) : o;
+          });
+        });
+      });
+    });
+    busy = false;
+    document.dispatchEvent(new CustomEvent('polaris:unitchange', { detail: { unit: unit } }));
+  }
+  var cmp = document.getElementById('compareMode');
+  if (cmp) cmp.insertAdjacentElement('beforebegin', seg);
+  window.addEventListener('load', function () { setTimeout(function () { var c = document.getElementById('compareMode'); if (c && seg.nextSibling !== c) c.insertAdjacentElement('beforebegin', seg); seg.style.marginLeft = '0'; paint(); }, 50); });
+  var tm; if (window.MutationObserver) new MutationObserver(function (ms) {
+    if (busy || unit === 'K') return;
+    for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.closest && t.closest('table')) { clearTimeout(tm); tm = setTimeout(paint, 80); return; } }
+  }).observe(document.body, { childList: true, subtree: true });
+  paint();
 })();
