@@ -29,7 +29,7 @@
 
   function init(tbl) {
     var thead = tbl.tHead, tbody = tbl.tBodies[0];
-    if (!thead || !tbody || thead.querySelector('.wp-sort')) return;
+    if (!thead || !tbody || thead.querySelector('.wp-sort') || tbl.hasAttribute('data-nosort')) return;
     var hrow = thead.querySelector('tr.wp-col-row') || thead.rows[thead.rows.length - 1];
     if (!hrow || !tbody.rows.length) return;
     var heads = Array.prototype.slice.call(hrow.cells), rows, kids, flat, rowSet;

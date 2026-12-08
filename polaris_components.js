@@ -30,7 +30,7 @@
 
   /* ---------- KPI card + strip ---------- */
   function kpiCard(k) {
-    var h = '<a class="kpi nd" id="' + k.id + '" href="' + k.href + '"' + (k.attrs ? ' ' + k.attrs : '') +
+    var h = '<a class="kpi nd" id="' + k.id + '"' + (k.href ? ' href="' + k.href + '"' : '') + (k.attrs ? ' ' + k.attrs : '') +
       ' data-tip="' + attr(k.tip) + '">';
     h += '<div class="kpi-val"><span class="m-pva">' + k.val + '</span><span class="m-plan">' + k.planVal + '</span></div>';
     h += '<div class="kpi-label">' + k.label + '</div>' + (k.desc ? '<div class="kpi-desc">' + k.desc + '</div>' : '');
@@ -43,7 +43,7 @@
       h += '<div class="kpi-sec m-pva"><span>' + s.label + '</span><span class="kpi-sec-v"><b>' + s.val + '</b> ' + span(s['var']) + '</span></div>';
       h += '<div class="kpi-sec m-plan"><span>' + s.label + '</span><span class="kpi-sec-v"><b>' + s.planVal + '</b></span></div>';
     });
-    return h + '<span class="kpi-link">' + k.link + ' &rarr;</span></a>';
+    return h + (k.link ? '<span class="kpi-link">' + k.link + ' &rarr;</span>' : '') + '</a>';
   }
   function kpiStrip(list) { return list.map(kpiCard).join(''); }
 
@@ -174,7 +174,7 @@
         });
         off += sizes[gi];
       });
-      return '<tr class="xr ' + r.kind + ' xl' + r.lvl + (r.hidden ? ' xh' : '') + '" data-id="' + r.id + '" data-parent="' + r.parent + '"><td><span class="wp-lab">' +
+      return '<tr class="xr ' + r.kind + ' xl' + r.lvl + (r.hidden ? ' xh' : '') + (r.nu ? ' xnu' : '') + '" data-id="' + r.id + '" data-parent="' + r.parent + '"><td><span class="wp-lab">' +
         ctl + r.label + '</span></td><td class="wp-cc"></td>' + tds + '</tr>';
     }).join('');
     var t = '<table class="wp-grid" id="wp-pl3-table"><thead><tr>' + r1 + '</tr><tr class="wp-band-row">' + rb + '</tr><tr class="wp-col-row">' + r2 + '</tr></thead><tbody>' + body + '</tbody></table>';

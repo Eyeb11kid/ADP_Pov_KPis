@@ -111,9 +111,7 @@ window.NAS_DATA = {
     },
     {
       "id": "hkpi-hc",
-      "href": "expense_pl_NAS_2.html#headcount",
       "attrs": "data-pf-unsupported=\"product\"",
-      "link": "Headcount and FTE",
       "tip": "<b>Headcount / FTE</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable",
       "val": "860",
       "planVal": "850",

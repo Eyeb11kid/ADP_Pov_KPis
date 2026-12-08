@@ -201,3 +201,14 @@
 .wp-grid tr.xk-sect td.fav, .wp-grid tr.xk-sect td.unf, .wp-grid tr.xk-sum td.fav, .wp-grid tr.xk-sum td.unf { font-weight: 700; }
 .wp-grid tr.xk-sect:hover td, .wp-grid tr.xk-sum:hover td { background: var(--surface-accent); }
 .wp-card .exp-an-foot { padding: 6px 14px; font-size: var(--fs-12); color: var(--text-tertiary); background: var(--surface-alt); border-top: 1px solid var(--border); }
+
+/* NAS Landing row hierarchy: bold / italic / spacer row kinds */
+.wp-grid tr.xk-bold td, .wp-grid tr.xk-bold td.fav, .wp-grid tr.xk-bold td.unf { font-weight: 700; }
+.wp-grid tr.xk-ital td, .wp-grid tr.xk-ital td .wp-lab { font-style: italic; }
+.wp-grid tr.xk-spacer td { height: 10px; padding: 0; border: 0; background: transparent; }
+
+
+/* NAS Revenue Summary: Lyric row hierarchy */
+.wp-grid tr.xk-hdr td { font-weight: 700; border-bottom: 1px solid var(--text-quaternary); }
+.wp-grid tr.xk-sub td { background: var(--surface-alt); }
+.wp-grid tr.xk-sub td.fav, .wp-grid tr.xk-sub td.unf { font-weight: inherit; }
