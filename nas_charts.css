@@ -1,0 +1,12 @@
+/* Chart cards for the NAS pages: same look and behaviour as the CFO and RS dashboards
+   (white rounded card, large title, chart, caption, legend at the bottom).
+   Link after polaris_components.css. Charts fill the card, so an expanded chart (chart_expand.js, two cards wide) gets wider too. */
+.charts-row { gap: 20px; align-items: stretch; }
+.charts-row .epm-box { border: 1px solid var(--surface-accent); border-radius: 8px; box-shadow: var(--elevation-2); display: flex; flex-direction: column; }
+.charts-row .epm-box-hdr.light { background: var(--surface); border-bottom: 0; padding: 16px 18px 4px; font-size: var(--fs-16); font-weight: var(--fw-bold); letter-spacing: 0; color: var(--text-primary); gap: 8px; }
+.charts-row .epm-box-hdr .t-sub { font-weight: var(--fw-regular); }
+.charts-row .epm-box-body { display: flex; flex-direction: column; padding: 6px 18px 16px; flex: 1; }
+.charts-row .epm-box-body > svg { order: 1; margin-top: 8px; max-width: none; }
+.charts-row .chart-sub { order: 2; text-align: center; font-size: var(--fs-12); color: var(--text-tertiary); margin: 10px 0 8px; }
+.charts-row .chart-legend { order: 3; gap: 16px; font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-tertiary); margin: 0; }
+.charts-row .chart-legend i { width: 11px; height: 11px; border-radius: 1px; margin-right: 6px; vertical-align: -1px; }

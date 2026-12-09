@@ -363,7 +363,9 @@
   .wp-grid tr.xl1 td:first-child { padding-left: 24px; }
   .wp-grid tr.xl2 td:first-child { padding-left: 38px; }
   .wp-grid tr.xk-total td { font-weight: var(--fw-bold); border-top: 1px solid var(--text-quaternary); border-bottom: 1px solid var(--text-quaternary); }
-  .wp-grid tr.xk-total td:first-child, .wp-grid tr.xk-total .wp-cc, .wp-grid tr.xk-parent td:first-child, .wp-grid tr.xk-parent .wp-cc { background: var(--surface-alt); }
+  /* grey band runs across the whole row, not just the first column */
+  .wp-grid tr.xk-total td, .wp-grid tr.xk-parent td { background: var(--surface-alt); }
+  .wp-grid tbody tr.xk-total:hover td, .wp-grid tbody tr.xk-parent:hover td { background: var(--surface-accent); }
   .wp-grid tr.xk-parent td { font-weight: var(--fw-bold); }
   .wp-grid tr.xk-child td:first-child .wp-lab { font-weight: var(--fw-regular); }
   .wp-grid tbody tr:hover td { background: var(--surface-alt); }
