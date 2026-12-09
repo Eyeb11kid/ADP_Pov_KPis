@@ -47,6 +47,7 @@
     var dl = document.createElement('dl');
     [['LOB – LE', f.lob], ['Account', f.acct + ' · ' + f.acctName], ['Department', f.dept]].forEach(function (r) { row(r[0], r[1]).forEach(function (n) { dl.appendChild(n); }); });
     tip.appendChild(dl);
+    var n = document.createElement('div'); n.className = 'ri-note'; n.textContent = 'Illustrative values for the prototype.'; tip.appendChild(n);
     tip.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'riTip');
     var r = btn.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
     var left = Math.max(8, Math.min(innerWidth - w - 8, r.left - 8)), top = r.bottom + 8;

@@ -1700,7 +1700,7 @@
       b._cols = cols.filter(function (c) { return c.g === g; }).slice(o, o + n);
       off[g] = o + n;
     });
-    var st = { p: { '1': true }, v: 'all' }; // Month on load; Period comes from the header toggle (wp_periods.js)
+    var st = { p: { '1': true, '2': true }, v: 'all' }; // Month and QTD on load; Period comes from the header toggle (wp_periods.js)
     function shown(c) {
       if (!st.p[c.g]) return false;
       return st.v === 'all' || c.cmp === 'base' || c.cmp === st.v || (st.v === 'pf' && c.pf);

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAS Sales Analysis — National Account Services — ADP Project Polaris</title>
+<link rel="stylesheet" href="figma_tokens.css">
+<link rel="stylesheet" href="revenue_analysis_2.css">
+<link rel="stylesheet" href="polaris_header.css">
+<link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
+
+<link rel="stylesheet" href="variance.css">
+<link rel="stylesheet" href="waypoint_theme.css">
+<link rel="stylesheet" href="wp_grid.css">
+<style>
+  /* Sales Analysis: Waypoint card with three tabs (same look as the Revenue Analysis card) */
+  .epm-layout-grid .wp-card { margin-top: 0; }
+  .wp-card .right-tabstrip { background: var(--surface); border-bottom: 1px solid var(--border); }
+  .wp-card .right-tab { font-family: var(--font-family); font-size: var(--fs-14); font-weight: var(--fw-medium); color: var(--text-tertiary); padding: 8px 16px; text-transform: none; letter-spacing: 0; }
+  .wp-card .right-tab:hover { color: var(--text-primary); background: var(--surface-alt); }
+  .wp-card .right-tab.active { color: var(--text-primary); border-bottom-color: var(--link); background: var(--surface); font-weight: var(--fw-medium); }
+  .wp-card .right-tab:focus-visible { outline: 2px solid var(--action); outline-offset: -2px; }
+  .wp-grid th.txt, .wp-grid td.txt { text-align: left; white-space: normal; min-width: 120px; }
+  .wp-grid thead th { text-align: right; }
+  .wp-grid thead th:first-child, .wp-grid thead th.txt { text-align: left; }
+  .wp-grid tr.sa-total td { font-weight: var(--fw-bold); background: var(--surface-alt); }
+  .wp-grid tr.sa-total td.fav, .wp-grid tr.sa-total td.unf { font-weight: 700; }
+  /* on-page filters: channel select */
+  .sa-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--border); font-family: var(--font-family); font-size: var(--fs-14); color: var(--text-primary); }
+  .sa-field { display: inline-flex; align-items: center; gap: 8px; }
+  /* Channel filter: Waypoint "Select Simple" (Figma 533:91872), same spec as the filter row and Transaction Detail selects:
+     40px, 2px --text-quaternary stroke, radius 8, 8/12px padding, Body 02 value, filled --link caret; hover stroke --action; focus ring */
+  .sa-field label { font-size: var(--fs-14); line-height: 21px; font-weight: var(--fw-medium); letter-spacing: 0; color: var(--text-primary); }
+  .sa-field select { box-sizing: border-box; height: 40px; min-width: 96px; max-width: 100%; padding: 8px 40px 8px 12px; font: inherit; font-size: var(--fs-16); line-height: 24px; font-weight: var(--fw-regular); color: var(--text-primary); background-color: var(--surface); border: 2px solid var(--text-quaternary); border-radius: 8px; cursor: pointer; -webkit-appearance: none; appearance: none; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 10px center; background-size: 20px 20px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.83333 8.33333L10 12.5L14.1667 8.33333H5.83333Z' fill='%23324FA5'/%3E%3C/svg%3E"); }
+  .sa-field select:hover { border-color: var(--action); }
+  .sa-field select:focus { outline: none; }
+  .sa-field select:focus-visible { outline: none; border-color: var(--text-quaternary); box-shadow: var(--focus-ring); }
+  .sa-filt-note { margin-left: auto; font-size: var(--fs-12); color: var(--text-muted); }
+  .sa-empty { padding: 16px 14px; font-size: var(--fs-14); color: var(--text-tertiary); }
+</style>
+<link rel="stylesheet" href="side_nav.css">
+<script src="side_nav.js"></script>
+<link rel="stylesheet" href="rs_filter_select.css">
+<link rel="stylesheet" href="rs_close_panel.css">
+<script src="yoy_neutral.js" defer></script>
+<script src="forecast_toggle.js" defer></script>
+<script src="compare_toggle.js" defer></script>
+<script src="cell_comments.js" defer></script>
+<script src="row_info.js" defer></script>
+</head>
+<body class="bu-nas" data-pf-page="P09" data-pf-bu="NAS">
+
+<!-- Top Chrome -->
+<header class="chrome">
+  <div class="chrome-l">
+    <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
+    <nav class="chrome-tabs" aria-label="Dashboards">
+      <a class="chrome-tab" href="index.html">Executive</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html">RS</a>
+      <a class="chrome-tab" href="nas_dashboard_2.html" aria-current="true">NAS</a>
+    </nav>
+  </div>
+  <div class="chrome-r">
+    <span>Cycle: <b>September Close (FY27 Q1)</b></span>
+    <span class="chrome-user">FP&amp;A Lead</span>
+    <div class="avatar" title="FP&amp;A Lead">JL</div>
+  </div>
+</header>
+<div class="app-subbar" id="appSubbar" role="region" aria-label="Period selection">
+  <div class="subbar-l" id="subbarL"></div>
+  <div class="subbar-r" id="subbarR">
+    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
+      Fiscal Period
+      </button>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar side-nav" aria-label="Navigation">
+    <div class="sn-title">Close Review &middot; September</div>
+    <div class="sn-divider"></div>
+    <div class="sn-section">Corporate</div>
+    <a class="sn-item sn-bu" href="index.html">CFO Dashboard</a>
+    <div class="sn-divider"></div>
+    <div class="sn-section">BU Close Review</div>
+    <a class="sn-item sn-bu is-branch" href="nas_dashboard_2.html">NAS Dashboard</a>
+    <a class="sn-item sn-sub" href="revenue_analysis_NAS_2.html">Revenue Analysis</a>
+    <a class="sn-item sn-sub2" href="NAS_transaction_detail_2.html">NAS Transaction Detail</a>
+    <a class="sn-item sn-sub" href="expense_pl_NAS_2.html">Expense P&amp;L</a>
+    <a class="sn-item sn-sub is-selected" href="sales_analysis_NAS_2.html" aria-current="page">Sales Analysis</a>
+    <a class="sn-item sn-sub" href="nas_pl_summary_2.html">NAS P&amp;L Summary (Ref)</a>
+    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
+    <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
+    <div class="sn-divider"></div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main">
+
+    <!-- Title Bar -->
+    <div class="titlebar">
+      <nav class="breadcrumb pf-bc" id="pf-breadcrumb"></nav>
+      <div class="title-row">
+        <div>
+          <div class="page-title">
+            <span>NAS Sales Analysis</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Polaris Context bar (period and Product filter apply to every tab), rendered by polaris_header.js -->
+    <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert moderate" title="Total sales are $16.6M, $0.5M (3.3%) above Plan. Direct enterprise sales force is $8.8M, 53% of the total, at +3.2%.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Sales Dollars +3.3% to Plan</div>
+            <div class="ai-alert-text">Total sales are $16.6M, $0.5M (3.3%) above Plan. Direct enterprise sales force is $8.8M, 53% of the total, at +3.2%.</div>
+            <div class="ai-alert-source">AI Insight · Sales by Channel &amp; Product</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+      <div class="ai-alert moderate" title="Payroll is +4.6% to Plan and Benefits +4.2%, while TLM is flat (+0.2%). Inside sales (+9.1%) and digital inbound (+5.3%) are the fastest-growing channels from a small base.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Payroll Strong, TLM Flat</div>
+            <div class="ai-alert-text">Payroll is +4.6% to Plan and Benefits +4.2%, while TLM is flat (+0.2%). Inside sales (+9.1%) and digital inbound (+5.3%) are the fastest-growing channels from a small base.</div>
+            <div class="ai-alert-source">AI Insight · Sales by Product &amp; Channel</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
+
+    <div id="cockpit-container">
+      <div class="epm-layout-grid single">
+
+        <div class="wp-card" id="sales-analysis-box">
+          <div class="wp-card-hdr">
+            <span class="wp-card-title">SALES ANALYSIS ($K)</span>
+            <span class="wp-card-sub">September Close</span>
+          </div>
+
+          <!-- On-page filters; the header Product filter above also applies -->
+          <div class="sa-controls" role="group" aria-label="Sales Analysis filters">
+            <div class="sa-field">
+              <label for="sa-channel">Channel</label>
+              <select id="sa-channel"></select>
+            </div>
+            <span class="sa-filt-note" id="sa-filt-note" aria-live="polite"></span>
+          </div>
+
+          <div class="right-tabstrip" role="tablist">
+            <button type="button" class="right-tab active" role="tab" aria-selected="true" data-pane="tab-sa-channel">Sales by Channel</button>
+            <button type="button" class="right-tab" role="tab" aria-selected="false" data-pane="tab-sa-product">Sales by Product</button>
+          </div>
+
+          <div class="right-tab-pane active" id="tab-sa-channel">
+            <div class="wp-scroll"><table class="wp-grid" id="sa-t-channel"></table></div>
+          </div>
+
+          <div class="right-tab-pane" id="tab-sa-product">
+            <div class="wp-scroll"><table class="wp-grid" id="sa-t-product"></table></div>
+          </div>
+
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Site Footer -->
+<footer class="site-footer">
+  <div><b>ADP Project Polaris</b> · NAS Sales Analysis · September Close Review · Illustrative Figures for Internal Review</div>
+</footer>
+
+<!-- Tooltip Container -->
+<div class="tip" id="tip"></div>
+
+<script src="revenue_analysis_2.js"></script>
+<script>
+// SALES ANALYSIS: two views of the same sales numbers (channel, product).
+// Month values are held in tenths of $K so the product split adds up exactly to each channel line. QTD, YTD, ROY, FY, forecast and
+// prior-year figures are illustrative: they are derived from the month figures per channel x product cell and then summed, so every
+// total still equals the sum of its rows. The period columns and the Month / QTD / YTD / ROY / FY / All selector match the RS dashboard.
+(function () {
+  'use strict';
+
+  var CH = [
+    { n: 'Direct enterprise sales force', bu: 'NAS' }, { n: 'Major accounts team', bu: 'NAS' }, { n: 'Advisor & consultant channel', bu: 'Partner' }, { n: 'Digital inbound sales', bu: 'Digital' }, { n: 'Inside sales', bu: 'Digital' }
+  ];
+  var PR = ['Payroll', 'TLM', 'Benefits', 'Talent'];
+  var PID = ['payroll', 'tlm', 'benefits', 'talent']; // ids used by the header Product filter
+  var ACT = [[39433, 21907, 17526, 8762], [15201, 6688, 5472, 3041], [11892, 6796, 11892, 3398], [4918, 1788, 1341, 895], [2146, 1610, 1073, 536]];
+  var PLAN = [[37376, 22086, 16989, 8495], [14459, 6787, 5311, 2951], [11910, 6617, 11249, 3308], [4587, 1784, 1274, 850], [2016, 1426, 984, 492]];
+
+  var selChannel = document.getElementById('sa-channel');
+  var note = document.getElementById('sa-filt-note');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- number formats (same conventions as the other RS tables) ---------- */
+  function num(t) { return (Math.abs(t) / 10).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function amt(t) { return t < 0 ? '(' + num(t) + ')' : num(t); }
+  function varAmt(v) { return v < 0 ? '(' + num(v) + ')' : (v > 0 ? '+' : '') + num(v); }
+  function varPct(v, p) {
+    if (!p) return '\u2013';
+    var r = Math.round(v / p * 1000) / 10;
+    return (r > 0 ? '+' : r < 0 ? '\u2212' : '') + Math.abs(r).toFixed(1) + '%';
+  }
+  function share(a, tot) { return tot ? (Math.round(a / tot * 1000) / 10).toFixed(1) + '%' : '\u2013'; }
+  function growth(x) { var r = Math.round(x * 1000) / 10; return r < 0 ? '(' + Math.abs(r).toFixed(1) + '%)' : (r > 0 ? '+' : '') + r.toFixed(1) + '%'; }
+
+  /* ---------- period figures: one cell (channel x product) at a time, then summed ---------- */
+  // a = actual (forecast for ROY and FY), p = plan, f = forecast (Month only), py = prior year
+  var cache = {};
+  function base(r, c) {
+    var k = r * 100 + c;
+    if (cache[k]) return cache[k];
+    var a = ACT[r][c], p = PLAN[r][c], g = 0.04 + ((r * 7 + c * 3) % 9) / 100; // prior-year growth, 4% to 12%
+    var qa = Math.round(a * 2.92), qp = Math.round(p * 2.97), fp = Math.round(p * 12.12), fa = Math.round(fp * (1 + 0.2 * (a - p) / p)); // full-year forecast follows the month's performance to plan
+    var qpy = Math.round(qa / (1 + g - 0.005)), fpy = Math.round(fa / (1 + g + 0.002));
+    return (cache[k] = {
+      m: { a: a, p: p, f: p + Math.round((a - p) * 0.6), py: Math.round(a / (1 + g)) },
+      q: { a: qa, p: qp, f: 0, py: qpy },
+      y: { a: qa, p: qp, f: 0, py: qpy },                       // the fiscal year starts in July, so Sep YTD = QTD
+      roy: { a: fa - qa, p: fp - qp, f: 0, py: fpy - qpy },
+      fy: { a: fa, p: fp, f: 0, py: fpy }
+    });
+  }
+  function agg(rows, cols) {
+    var S = {};
+    ['m', 'q', 'y', 'roy', 'fy'].forEach(function (k) { S[k] = { a: 0, p: 0, f: 0, py: 0 }; });
+    rows.forEach(function (r) {
+      cols.forEach(function (c) {
+        var b = base(r, c);
+        for (var k in S) { var s = S[k], x = b[k]; s.a += x.a; s.p += x.p; s.f += x.f; s.py += x.py; }
+      });
+    });
+    return S;
+  }
+
+  /* ---------- table header: Line | comment | Month (Sep) | QTD | YTD | ROY | FY, same columns as the RS dashboard ---------- */
+  var VPL = 'Variance to plan: Actual less Plan', VPF = 'Variance to plan: Fcst less Plan';
+  var GROUPS = [
+    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { n: 5, t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Fcst less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Fcst less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] }
+  ];
+  var CC_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg>';
+  function headHtml(label) {
+    var r1 = '<th rowspan="3">' + label + '</th><th rowspan="3" class="wp-cc" title="Row commentary">' + CC_ICON + '</th>', r2 = '', r3 = '';
+    GROUPS.forEach(function (g, i) {
+      var n = g.n || i + 1;
+      r1 += '<th colspan="' + g.cols.length + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '"><span class="wp-gt-t"' + (g.tip ? ' title="' + g.tip + '"' : '') + '>' + g.t + '</span></th>';
+      g.bands.forEach(function (b, j) {
+        r2 += '<th class="wp-band' + (j === g.bands.length - 1 ? ' wend' : '') + '" data-grp="' + n + '" data-full="' + b[1] + '" colspan="' + b[1] + '">' + b[0] + '</th>';
+      });
+      g.cols.forEach(function (c) {
+        r3 += '<th class="g' + n + (c[1] ? ' ' + c[1] : '') + '"' + (c[2] ? ' title="' + c[2] + '"' : '') + '>' + c[0] + '</th>';
+      });
+    });
+    return '<tr>' + r1 + '</tr><tr class="wp-band-row">' + r2 + '</tr><tr class="wp-col-row">' + r3 + '</tr>';
+  }
+  function head(table, rowsHtml) {
+    table.textContent = '';
+    var thead = el('thead'); thead.innerHTML = rowsHtml; table.appendChild(thead);
+    var tb = el('tbody'); table.appendChild(tb);
+    return tb;
+  }
+
+  /* ---------- cell / row builders ---------- */
+  function td(text, cls) { return el('td', cls || '', text); }
+  // the 36 period cells of a row, from its summed figures
+  function periodCells(tr, S) {
+    function c(g, k, text, v) { tr.appendChild(td(text, 'g' + g + (k ? ' ' + k : '') + (v ? (v < 0 ? ' unf' : ' fav') : ''))); }
+    // one period: Actual (Fcst for FY), Plan, Fcst, variance to plan $ and %, variance to forecast $ and %, YoY $ and %
+    function per(g, s, fc) {
+      var vp = s.a - s.p, vf = s.a - fc, vy = s.a - s.py;
+      c(g, 'gk', amt(s.a)); c(g, 'gp bs', amt(s.p)); c(g, '', amt(fc));
+      c(g, 'gv bs', varAmt(vp), vp); c(g, 'gv gz', varPct(vp, s.p), vp);
+      c(g, '', varAmt(vf), vf); c(g, '', varPct(vf, fc), vf);
+      c(g, '', varAmt(vy), vy); c(g, 'ge', varPct(vy, s.py), vy);
+    }
+    function fcOf(s) { return Math.round(s.p + (s.a - s.p) * 0.6); } // placeholder forecast, 60% of the way from plan to actual
+    var m = S.m, q = S.q, y = S.y, fy = S.fy;
+    per(1, m, m.f); per(2, q, fcOf(q)); per(3, y, fcOf(y)); per(5, fy, fy.p);
+  }
+  function labelCell(text, indent, toggleId, sub) {
+    var cell = el('td'), lab = el('span', 'wp-lab');
+    lab.setAttribute('title', sub ? text + ' (selling BU: ' + sub + ')' : text);
+    if (toggleId) {
+      var b = el('button', 'wp-xt', '\u2212');
+      b.type = 'button';
+      b.setAttribute('aria-expanded', 'true');
+      b.setAttribute('aria-label', 'Expand or collapse ' + text);
+      lab.appendChild(b);
+    } else if (indent) lab.appendChild(el('span', 'wp-sp'));
+    lab.appendChild(document.createTextNode(text));
+    if (sub) { var s = el('span', '', '\u00A0\u00B7\u00A0' + sub); s.style.color = 'var(--text-tertiary)'; lab.appendChild(s); }
+    cell.appendChild(lab);
+    return cell;
+  }
+  function row(cls, id, parent, label) {
+    var tr = el('tr', cls);
+    if (label) tr.setAttribute('data-sc-label', label); // unique comment label (product rows repeat under each channel)
+    if (id) tr.setAttribute('data-id', id);
+    tr.setAttribute('data-parent', parent || '');
+    return tr;
+  }
+  function cc() { return el('td', 'wp-cc'); }                     // row-commentary cell; the icon is added by rs_close_panel.js
+
+  /* ---------- filters ---------- */
+  function chIdx() { var v = selChannel.value; return v === '' ? CH.map(function (c, i) { return i; }) : [+v]; }
+  function prodIdx() {
+    var s = (window.PolarisHeader && window.PolarisHeader.getState) ? window.PolarisHeader.getState().prod : [];
+    var out = [];
+    PID.forEach(function (id, i) { if (!s.length || s.indexOf(id) > -1) out.push(i); });
+    return out;
+  }
+
+  /* ---------- tab 1: Sales by Channel (a channel expands to its products) ---------- */
+  function renderChannel(rows, cols) {
+    var tb = head(document.getElementById('sa-t-channel'), headHtml('Channel'));
+    var tot = row('xr xk-sect xl0 sa-total', 'sc-t', '');
+    tot.appendChild(labelCell('Total sales', false)); tot.appendChild(cc()); periodCells(tot, agg(rows, cols));
+    tb.appendChild(tot);
+    rows.forEach(function (r) {
+      var id = 'sc-' + r, tr = row('xr xk-parent xl1', id, 'sc-t', CH[r].n + ' (sales by channel)');
+      tr.appendChild(labelCell(CH[r].n, true, id, CH[r].bu)); tr.appendChild(cc()); periodCells(tr, agg([r], cols));
+      tb.appendChild(tr);
+      cols.forEach(function (c) {
+        var cr = row('xr xk-child xl2', id + '-' + c, id, CH[r].n + ' \u00B7 ' + PR[c]);
+        cr.appendChild(labelCell(PR[c], true)); cr.appendChild(cc()); periodCells(cr, agg([r], [c]));
+        tb.appendChild(cr);
+      });
+    });
+    refreshRows(document.getElementById('sa-t-channel'));
+  }
+  function refreshRows(tbl) {
+    var shown = {};
+    Array.prototype.forEach.call(tbl.querySelectorAll('tbody tr.xr'), function (r) {
+      var p = r.getAttribute('data-parent'), vis = !p || shown[p] === 'open';
+      r.classList.toggle('xh', !vis);
+      var b = r.querySelector('.wp-xt');
+      shown[r.getAttribute('data-id')] = (vis && (!b || b.getAttribute('aria-expanded') === 'true')) ? 'open' : 'closed';
+    });
+  }
+  document.getElementById('sa-t-channel').addEventListener('click', function (e) {
+    var b = e.target.closest('.wp-xt');
+    if (!b) return;
+    var open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? '\u2212' : '+';
+    refreshRows(this);
+  });
+
+  /* ---------- tab 2: Sales by Product ---------- */
+  function renderProduct(rows, cols) {
+    var tb = head(document.getElementById('sa-t-product'), headHtml('Product'));
+    var tot = row('xr xk-sect xl0 sa-total', 'sp-t', '');
+    tot.appendChild(labelCell('Total sales', false)); tot.appendChild(cc()); periodCells(tot, agg(rows, cols));
+    tb.appendChild(tot);
+    cols.forEach(function (c) {
+      var tr = row('xr xk-child xl1', 'sp-' + c, 'sp-t', PR[c] + ' (sales by product)');
+      tr.appendChild(labelCell(PR[c], true)); tr.appendChild(cc()); periodCells(tr, agg(rows, [c]));
+      tb.appendChild(tr);
+    });
+  }
+
+  function reapplyPeriod() { // rebuilt tables lose the hidden-column state: re-apply the header period toggle
+    if (window.wpApplyPeriods) window.wpApplyPeriods();
+  }
+  function render() {
+    var rows = chIdx(), cols = prodIdx();
+    var tabs = ['sa-t-channel', 'sa-t-product'];
+    if (!cols.length) {
+      tabs.forEach(function (id) { var t = document.getElementById(id); t.textContent = ''; });
+      return;
+    }
+    renderChannel(rows, cols); renderProduct(rows, cols);
+    var bits = [];
+    if (cols.length < PR.length) bits.push(cols.length + ' of ' + PR.length + ' products');
+    if (rows.length < CH.length) bits.push(CH[rows[0]].n);
+    note.textContent = bits.length ? 'Filtered: ' + bits.join(' \u00B7 ') : '';
+    reapplyPeriod();
+    if (window.rsUpdateBadges) window.rsUpdateBadges(); // comment icons for the rebuilt rows
+  }
+
+  /* ---------- wiring ---------- */
+  selChannel.appendChild(el('option', '', 'All channels')).value = '';
+  CH.forEach(function (c, i) { var o = el('option', '', c.n); o.value = String(i); selChannel.appendChild(o); });
+  selChannel.addEventListener('change', render);
+
+  // header Product filter changes re-cut every tab
+  document.addEventListener('polaris:contextchange', render);
+  render(); // built now so rs_table_tools.js (loaded after this script) finds the period groups and adds the selector
+  window.addEventListener('load', render); // again once the header Product filter and comment icons are ready
+})();
+</script>
+<script>
+window.RS_TABLE_TOOLS = {
+  card: '#sales-analysis-box', expandAll: true, title: 'SALES ANALYSIS ($K)', file: 'NAS_Sales_Analysis_Sep2026'
+};
+</script>
+<script src="rs_table_tools.js"></script>
+<script>window.RS_PANEL_BU = 'NAS';</script>
+<script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
+<script src="rs_close_panel.js"></script>
+<script src="wp_periods.js"></script>
+<script src="wp_sort.js"></script>
+<script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
+</body>
+</html>

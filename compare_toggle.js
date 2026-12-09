@@ -39,7 +39,7 @@
   (function wait(n) { if (!addYoy() && n < 40) setTimeout(function () { wait(n + 1); }, 150); })(0);
 
   var st = document.createElement('style');
-  st.textContent = '.wp-grid .cv{display:none !important}#compareMode{margin-left:12px}#forecastVersion.is-disabled{opacity:.45}#forecastVersion.is-disabled button{cursor:not-allowed}';
+  st.textContent = '.wp-grid .cv{display:none !important}.wp-grid th.pdiv,.wp-grid td.pdiv{border-right:1px solid #726c66 !important}#compareMode{margin-left:12px}#forecastVersion.is-disabled{opacity:.45}#forecastVersion.is-disabled button{cursor:not-allowed}';
   document.head.appendChild(st);
 
   var seg = document.createElement('div');
@@ -127,6 +127,24 @@
       x.th.classList.toggle('cv', vis === 0);
       if (vis > 0) x.th.colSpan = vis;
     });
+    /* period divider: keep the keyline on the last VISIBLE column of each period, top to bottom, whichever columns are switched off */
+    var lastOf = {};
+    leafCells.forEach(function (x) { if (!x.th.classList.contains('cx') && !x.th.classList.contains('cv')) lastOf[grp(x.th)] = x.col; });
+    var keep = {}; Object.keys(lastOf).forEach(function (g) { keep[lastOf[g]] = true; });
+    leafCells.forEach(function (x) { x.th.classList.toggle('pdiv', !!keep[x.col]); }); /* column-label row: its cells are matched directly (the label columns sit in rowspan cells above) */
+    var rowsAll = [];
+    Array.prototype.forEach.call(tbl.tBodies, function (tb) { rowsAll = rowsAll.concat(Array.prototype.slice.call(tb.rows)); });
+    rowsAll.forEach(function (tr) {
+      if (tr.cells.length < leafCells.length) return;
+      leafCells.forEach(function (x) { var c = tr.cells[x.col]; if (c) c.classList.toggle('pdiv', !!keep[x.col]); });
+    });
+    /* upper header rows (period title, Actual | Comparison | Variance band): the cell that covers a period's last visible column carries the line too */
+    h.cells.forEach(function (x) {
+      if (x.th.parentNode === leaf) return;
+      var hit = false;
+      if (!x.th.classList.contains('cx') && !x.th.classList.contains('cv')) Object.keys(keep).forEach(function (c) { if (+c >= x.col && +c < x.col + x.cs) hit = true; });
+      x.th.classList.toggle('pdiv', hit);
+    });
   }
 
   function applyAll() {
@@ -159,6 +177,7 @@
   var busy = false, tm = null; /* busy guards against re-entry from our own DOM changes */
   function later() { clearTimeout(tm); tm = setTimeout(function () { busy = true; applyAll(); busy = false; }, 60); }
   document.addEventListener('cfo:periods', later);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.wp-gt')) setTimeout(later, 30); });
   if (window.MutationObserver) new MutationObserver(function (ms) {
     if (busy) return;
     /* only table changes matter; ignore tooltips, popovers and panels added to the page */
@@ -265,8 +284,8 @@
 /* $K / $M unit toggle: left of the comparison filter. Rescales dollar cells in every .wp-grid table whose card title says ($K).
    Originals are kept in data-k0 (and data-k0t for titles). Rows marked .xnu (counts, ratios) and %, bps, "-" cells are never scaled. */
 (function () {
-  var KEY = 'polaris.unit', unit = 'K';
-  try { unit = sessionStorage.getItem(KEY) === 'M' ? 'M' : 'K'; } catch (e) {}
+  var KEY = 'polaris.unit', unit = 'M'; /* default $M; a $K choice is remembered for the session */
+  try { unit = sessionStorage.getItem(KEY) === 'K' ? 'K' : 'M'; } catch (e) {}
   var seg = document.createElement('div');
   seg.className = 'wp-seg'; seg.id = 'unitMode'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Dollar units');
   seg.style.marginLeft = '12px';
