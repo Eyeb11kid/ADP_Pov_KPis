@@ -1,7 +1,7 @@
-/* KPI card tooltip delay: the shared #tip box appears 0.5 s after the pointer rests on a .kpi card (other tooltips are unchanged).
+/* KPI card tooltip delay: the shared #tip box appears 1 s after the pointer rests on a .kpi card (other tooltips are unchanged).
    Works with each page's existing tooltip handler: when that handler shows #tip for a KPI card, this holds it back and re-shows it after the delay. */
 (function () {
-  var DELAY = 500, tip = null, onKpi = false, timer = null, x = 0, y = 0, releasing = false;
+  var DELAY = 2000, tip = null, onKpi = false, timer = null, x = 0, y = 0, releasing = false;
   function place() {
     var px = x + 14, py = y + 14;
     if (px + tip.offsetWidth > window.innerWidth - 12) px = x - tip.offsetWidth - 14;

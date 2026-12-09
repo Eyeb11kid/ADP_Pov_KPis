@@ -519,7 +519,7 @@
       <div class="title-row">
         <div>
           <div class="page-title">
-            Executive CFO Dashboard 2
+            Executive CFO Dashboard
           </div>
         </div>
         <div class="cockpit-view-ctrls" style="display:none;" hidden>
@@ -578,7 +578,7 @@
 
         <!-- 1. Revenue -->
         <a class="kpi nd" id="hkpi-rev-new" href="#cfl-card" data-pane="cfl-tab-bu"
-           data-tip="<b>Total Revenue</b><br>Actual: $5.24B vs Plan $5.18B (+$62M / +1.2%)<br>YoY: +5.1%">
+           data-tip="<b>Total Revenue</b><br><b>How it&#39;s calculated</b><br>Sum of ES and PEO revenue across all business units. Var = Actual − Plan; Var % = Var ÷ Plan; YoY = (Actual ÷ same period last year) − 1">
           <div class="kpi-hdr">
             <div class="kpi-val">$5.24B</div>
             <div class="kpi-label">Total Revenue</div>
@@ -601,7 +601,7 @@
 
         <!-- 2. Expense -->
         <a class="kpi nd" id="hkpi-exp-new" href="#cfl-card" data-pane="cfl-tab-cfo"
-           data-tip="<b>Total Expense</b><br>Actual: $3.80B vs Plan $3.72B (−$80M unfavorable)<br>YoY: +4.8%">
+           data-tip="<b>Total Expense</b><br><b>How it&#39;s calculated</b><br>Sum of field expense, non-direct expense and shared service allocations across all business units. Var = Plan − Actual (higher spend is unfavorable); YoY = (Actual ÷ same period last year) − 1">
           <div class="kpi-hdr">
             <div class="kpi-val">$3.80B</div>
             <div class="kpi-label">Total Expense</div>
@@ -624,7 +624,7 @@
 
         <!-- 3. Adj EBIT Margin $ -->
         <a class="kpi nd" id="hkpi-ebit-dlr-new" href="#cfl-card" data-pane="cfl-tab-cfo"
-           data-tip="<b>Adj EBIT Margin ($)</b><br>Actual: $1.44B vs Plan $1.46B (−$18M)<br>YoY: +4.2%">
+           data-tip="<b>Adj EBIT Margin ($)</b><br><b>How it&#39;s calculated</b><br>Total revenue − total expense, adjusted for non-recurring items. Var = Actual − Plan; YoY = (Actual ÷ same period last year) − 1">
           <div class="kpi-hdr">
             <div class="kpi-val">$1.44B</div>
             <div class="kpi-label">Adj EBIT Margin $</div>
@@ -647,7 +647,7 @@
 
         <!-- 4. Adj EBIT Margin % -->
         <a class="kpi nd" id="hkpi-ebit-pct-new" href="#cfl-card" data-pane="cfl-tab-cfo"
-           data-tip="<b>Adj EBIT Margin (%)</b><br>Actual: 27.5% vs Plan 29.9% (−240 bps)<br>YoY: −30 bps">
+           data-tip="<b>Adj EBIT Margin (%)</b><br><b>How it&#39;s calculated</b><br>Adj EBIT Margin ($) ÷ Total revenue. Var in bps = Actual % − Plan %; YoY in bps = Actual % − same period last year %">
           <div class="kpi-hdr">
             <div class="kpi-val">27.5%</div>
             <div class="kpi-label">Adj EBIT Margin %</div>
@@ -670,7 +670,7 @@
 
         <!-- 5. New Business Bookings -->
         <a class="kpi nd" id="hkpi-nbb-new" href="#cfl-card" data-pane="cfl-tab-sales"
-           data-tip="<b>New Business Bookings</b><br>Actual: $486M vs Plan $470M (+$16M / +3.4%)<br>YoY: +6.8%">
+           data-tip="<b>New Business Bookings</b><br><b>How it&#39;s calculated</b><br>Sum of new business bookings across all sales channels. Var = Actual − Plan; Var % = Var ÷ Plan; YoY = (Actual ÷ same period last year) − 1">
           <div class="kpi-hdr">
             <div class="kpi-val">$486M</div>
             <div class="kpi-label">New Business Bookings</div>
@@ -693,7 +693,7 @@
 
         <!-- 6. Retention % -->
         <div class="kpi nd" id="hkpi-ret-new"
-             data-tip="<b>Client Revenue Retention</b><br>Actual: 92.1% vs Plan 92.4% (−30 bps)<br>YoY: −10 bps">
+             data-tip="<b>Client Revenue Retention</b><br><b>How it&#39;s calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %; YoY in bps = Actual % − same period last year %">
           <div class="kpi-hdr">
             <div class="kpi-val">92.1%</div>
             <div class="kpi-label">Retention %</div>
@@ -715,7 +715,7 @@
 
         <!-- 7. Net New Business -->
         <div class="kpi nd" id="hkpi-nnb-new"
-             data-tip="<b>Net New Business</b><br>Actual: $224M vs Plan $162M (+$62M)<br>YoY: +5.1%<br>Starts: $528M (+$62M vs plan)<br>Losses: $304M (+$62M vs plan)">
+             data-tip="<b>Net New Business</b><br><b>How it&#39;s calculated</b><br>Starts − Losses. Starts = new client revenue booked; Losses = revenue lost from terminated clients. Var = Actual − Plan; YoY = (Actual ÷ same period last year) − 1">
           <div class="kpi-hdr">
             <div class="kpi-val">$224M</div>
             <div class="kpi-label">Net New Business</div>
@@ -737,7 +737,7 @@
 
         <!-- 8. Same Store Pays Per Control Growth % -->
         <div class="kpi nd" id="hkpi-ssppc-new"
-             data-tip="<b>Same Store Pays Per Control Growth %</b><br>Actual: 1.5% vs Plan 1.8% (−30 bps)<br>YoY: −10 bps">
+             data-tip="<b>Same Store Pays Per Control Growth %</b><br><b>How it&#39;s calculated</b><br>Year-over-year growth in pays per control for clients on the platform in both periods: (Current pays per control ÷ prior-year pays per control) − 1. Var in bps = Actual % − Plan %">
           <div class="kpi-hdr">
             <div class="kpi-val">1.5%</div>
             <div class="kpi-label">Same Store Pays Per Control Gr %</div>
@@ -751,7 +751,7 @@
 
         <!-- 8. Average WSEs -->
         <div class="kpi nd" id="hkpi-wse-new"
-             data-tip="<b>Average WSEs (Workplace Solution Employees)</b><br>Actual: 712K vs Plan 718K (−6K / −0.8%)<br>YoY: +2.4%">
+             data-tip="<b>Average WSEs (Workplace Solution Employees)</b><br><b>How it&#39;s calculated</b><br>Average of month-start and month-end worksite employees (WSEs) on the PEO platform. Var = Actual − Plan; Var % = Var ÷ Plan">
           <div class="kpi-hdr">
             <div class="kpi-val">712K</div>
             <div class="kpi-label">Average WSEs</div>
@@ -765,7 +765,7 @@
 
         <!-- 9. Total FTEs -->
         <div class="kpi nd" id="hkpi-fte-new"
-             data-tip="<b>Average Total FTEs</b><br>Actual: 64,820 vs Plan 65,300 (480 lower / −0.7%)<br>YoY: −0.7%">
+             data-tip="<b>Average Total FTEs</b><br><b>How it&#39;s calculated</b><br>Average of month-start and month-end total FTEs. Shown as higher / lower than plan, not favorable / unfavorable; YoY = (Actual ÷ same period last year) − 1">
           <div class="kpi-hdr">
             <div class="kpi-val">64,820</div>
             <div class="kpi-label">Total FTEs</div>
