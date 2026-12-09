@@ -29,7 +29,6 @@
     { code: 'P05', label: 'Expense P&L',       area: 'bu',     file: { RS: 'expense_pl_RS_2.html', NAS: 'expense_pl_NAS_2.html' }, product: true, func: true, toggle: true, views: null },
     { code: 'P07', label: 'Transaction Detail', area: 'detail', file: { RS: 'rs_transaction_detail_2.html', NAS: 'NAS_transaction_detail_2.html' }, product: true, func: false, toggle: false, views: null },
     { code: 'P08', label: 'NAS P&L Summary (Ref)', area: 'bu', hidden: true, file: { NAS: 'nas_pl_summary_2.html' }, product: true, func: false, toggle: true, views: null },
-    { code: 'P10', label: 'NAS P&L Point to Point', area: 'bu', hidden: true, file: { NAS: 'nas_pl_point_to_point.html' }, product: true, func: false, toggle: true, views: null },
     { code: 'P09', label: 'Sales Analysis', area: 'bu', file: { RS: 'sales_analysis_RS_2.html', NAS: 'sales_analysis_NAS_2.html' }, product: true, func: false, toggle: true, views: null }
   ];
 
@@ -664,7 +663,7 @@
   var KNOWN_FILES = (function () { var s = []; PAGES.forEach(function (p) { for (var k in p.file) s.push(p.file[k]); }); return s; })();
   function crumbLabel(p) { return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Executive CFO Dashboard' : p.label; }
   // Hierarchy: Corporate CFO (P01) > BU Dashboard (P03) > Revenue / Expense / Sales (P04, P05, P09) > Transaction Detail (P07)
-  var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P07: 'P04', P08: 'P03', P09: 'P03', P10: 'P03' };
+  var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P07: 'P04', P08: 'P03', P09: 'P03' };
   function pageByCode(c) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].code === c) return PAGES[i]; return null; }
   function crumbFor(p) { return { code: p.code, label: crumbLabel(p), file: pageFile(p, CUR_BU), snap: snapshot() }; }
   function defaultChain(p) {
@@ -678,7 +677,7 @@
   }
   function cleanTrail(t) {
     if (!Array.isArray(t)) return [];
-    return t.filter(function (c) { return c && typeof c.label === 'string' && c.label.length < 80 && (c.ctx || (/^P(0[1-9]|10)$/.test(c.code) && inList(KNOWN_FILES, c.file))); })
+    return t.filter(function (c) { return c && typeof c.label === 'string' && c.label.length < 80 && (c.ctx || (/^P0[1-9]$/.test(c.code) && inList(KNOWN_FILES, c.file))); })
       .map(function (c) { var s = defaults(); applySrc(s, c.snap, true); return { code: c.code, label: c.label, file: c.file, ctx: !!c.ctx, snap: s }; });
   }
   function resolveTrail() {
