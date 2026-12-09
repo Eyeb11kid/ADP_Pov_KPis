@@ -335,20 +335,24 @@
   }
 
   function lineChart(d) {
-    var y = scaleY(d.axis, 30, 170), h = svgOpen(d.aria) + grid(d.axis, 30, 170, '%'), n = d.months.length, last = n - 1;
-    function px(i) { return 60 + i * 62; }
-    function pts(a) { return a.map(function (v, i) { return px(i) + ',' + f1(y(v)); }).join(' '); }
+    var y = scaleY(d.axis, 30, 170), h = svgOpen(d.aria) + grid(d.axis, 30, 170, '%'), n = d.months.length, na = d.actual.length, last = na - 1;
+    var step = n > 6 ? 330 / (n - 1) : 62, x0 = n > 6 ? 56 : 60, fs = n > 6 ? 10 : 12;
+    function px(i) { return f1(x0 + i * step); }
+    function pts(a, off) { return a.map(function (v, i) { return px(i + (off || 0)) + ',' + f1(y(v)); }).join(' '); }
     h += '<polyline points="' + pts(d.plan) + '" fill="none" stroke="' + C.blue + '" stroke-width="2" stroke-linejoin="round"/>';
+    if (d.forecast) h += '<polyline points="' + pts(d.forecast, na - 1) + '" fill="none" stroke="' + C.actual + '" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round"/>';
     h += '<polyline points="' + pts(d.actual) + '" fill="none" stroke="' + C.actual + '" stroke-width="2.4" stroke-linejoin="round"/>';
     d.months.forEach(function (m, i) {
-      var tip = '<b>' + m + '</b> \u00b7 Actual YoY +' + f1(d.actual[i]) + '% \u00b7 Plan +' + f1(d.plan[i]) + '%';
-      h += '<circle class="nd" data-tip="' + attr(tip) + '" cx="' + px(i) + '" cy="' + f1(y(d.actual[i])) + '" r="4" fill="' + C.actual + '" stroke="#fff" stroke-width="1.5"/>';
+      var isA = i < na, v = isA ? d.actual[i] : (d.forecast ? d.forecast[i - na + 1] : null);
+      if (v == null) return;
+      var tip = '<b>' + m + '</b> \u00b7 ' + (isA ? 'Actual' : 'Forecast') + ' YoY +' + f1(v) + '% \u00b7 Plan +' + f1(d.plan[i]) + '%';
+      h += '<circle class="nd" data-tip="' + attr(tip) + '" cx="' + px(i) + '" cy="' + f1(y(v)) + '" r="' + (n > 6 ? 3.5 : 4) + '" fill="' + (isA ? C.actual : '#fff') + '" stroke="' + (isA ? '#fff' : C.actual) + '" stroke-width="1.5"/>';
     });
     d.months.forEach(function (m, i) {
-      h += txt(px(i), f1(y(d.actual[i]) + (d.actual[i] < d.plan[i] ? 17 : -9)), f1(d.actual[i]) + '%', i === last ? { bold: true, fill: '#262321' } : {});
-      h += txt(px(i), 188, m);
+      if (i < na) h += txt(px(i), f1(y(d.actual[i]) + (d.actual[i] < d.plan[i] ? 17 : -9)), f1(d.actual[i]) + '%', i === last ? { bold: true, fill: '#262321', size: fs } : { size: fs });
+      h += txt(px(i), 188, m, { size: fs });
     });
-    h += txt(px(last), f1(y(d.plan[last]) + 17), f1(d.plan[last]) + '%', { fill: C.blue });
+    h += txt(px(n - 1), f1(y(d.plan[n - 1]) + 17), f1(d.plan[n - 1]) + '%', { fill: C.blue, size: fs });
     return h + '</svg>';
   }
 
@@ -356,7 +360,7 @@
     return chartCard(c.bridge, legendItem(C.plan, 'Plan') + legendItem(C.fav, '\u25b2 Favorable (+)') +
         legendItem(C.unf, '\u25bc Unfavorable ( ) / \u2212') + legendItem(C.actual, 'Actual'), waterfall(c.bridge)) +
       chartCard(c.mix, legendItem(C.actual, 'Actual') + legendItem(C.plan, 'Plan'), groupedBar(c.mix)) +
-      chartCard(c.trend, legendItem(C.actual, 'Actual YoY') + legendItem(C.blue, 'Plan YoY'), lineChart(c.trend));
+      chartCard(c.trend, legendItem(C.actual, 'Actual YoY') + (c.trend.forecast ? legendItem(C.actual, 'Forecast (dashed)') : '') + legendItem(C.blue, 'Plan YoY'), lineChart(c.trend));
   }
 
   /* ---------- behaviour: tooltip + column-group toggle (same as RS) ---------- */

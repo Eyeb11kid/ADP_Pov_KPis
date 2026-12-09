@@ -112,10 +112,10 @@ window.NAS_DATA = {
     {
       "id": "hkpi-hc",
       "attrs": "data-pf-unsupported=\"product\"",
-      "tip": "<b>Headcount / FTE</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable",
+      "tip": "<b>FTEs</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable",
       "val": "860",
       "planVal": "850",
-      "label": "Headcount / FTE",
+      "label": "FTEs",
       "var": [
         "+10 / +1.2% higher",
         "neu up"
@@ -2396,37 +2396,17 @@ window.NAS_DATA = {
     },
     "trend": {
       "title": "Monthly Revenue Trend <span class=\"t-sub\">· YoY Growth</span>",
-      "sub": "% YoY · last 6 months to September close",
+      "sub": "% YoY · July\u2013June fiscal year · actual through September close, forecast Oct\u2013Jun",
       "axis": {
         "min": 2,
         "max": 8,
         "step": 2
       },
-      "aria": "Year-over-year revenue growth, April to September: actual rises from 3.1 percent to 5.9 percent, plan 3.5 to 3.7 percent",
-      "months": [
-        "Apr",
-        "May",
-        "Jun",
-        "Jul",
-        "Aug",
-        "Sep"
-      ],
-      "actual": [
-        3.1,
-        3.6,
-        4.2,
-        4.8,
-        5.3,
-        5.9
-      ],
-      "plan": [
-        3.5,
-        3.5,
-        3.6,
-        3.6,
-        3.7,
-        3.7
-      ]
+      "aria": "Year-over-year revenue growth, July to June: actual rises from 4.8 percent in July to 5.9 percent in September; forecast and plan continue through June",
+      "months": ["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"],
+      "actual": [4.8, 5.3, 5.9],
+      "forecast": [5.9, 5.8, 5.7, 5.6, 5.5, 5.4, 5.3, 5.2, 5.1],
+      "plan": [3.6, 3.7, 3.7, 3.7, 3.8, 3.8, 3.8, 3.9, 3.9, 4.0, 4.0, 4.0]
     }
   }
 };

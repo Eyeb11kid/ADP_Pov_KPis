@@ -143,7 +143,7 @@
     { name: 'Marcus Vance', role: 'RS BU CFO' }, { name: 'Sarah Jenkins', role: 'Revenue Operations Lead' },
     { name: 'Derek Osman', role: 'Director of Retirement Ops' }];
   var VAL = /\d/;
-  var CARD_SEL = '.kpis .kpi, #headline-kpis .kpi, #headline-kpis-new .kpi, .m-card', CHART_SEL = '.charts-row .epm-box';
+  var CARD_SEL = '.kpis .kpi, #headline-kpis .kpi, #headline-kpis-new .kpi, .m-card', CHART_SEL = '.charts-row .epm-box, #nas-ret-chart';
   function eligible(td) {
     if (!td || td.tagName !== 'TD' || !td.closest('table.wp-grid')) return false;
     var tr = td.parentNode;

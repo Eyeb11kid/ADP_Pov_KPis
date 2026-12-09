@@ -174,7 +174,7 @@
   var SM = 'polaris.compare.manual', FQ_END = { '09': 1, '12': 1, '03': 1, '06': 1 }; // fiscal year starts July
   var chip = document.createElement('button');
   chip.type = 'button'; chip.className = 'cv-smart'; chip.id = 'compareSmart';
-  seg.insertAdjacentElement('afterend', chip);
+  // chip kept detached (not shown in the header); smart default logic still runs
   st.textContent += [
     '.cv-smart{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:28px;margin-left:8px;padding:0 10px;border-radius:14px;cursor:pointer;',
     'font:700 12px/18px var(--font-family,inherit);background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);white-space:nowrap}',
@@ -182,9 +182,6 @@
     '.cv-smart i{width:8px;height:8px;border-radius:50%;background:#c2f2c3;flex:none}',
     '.cv-smart[data-st="active"] i{background:#db9431}.cv-smart[data-manual="1"]{opacity:.8;font-weight:500}',
     '/* smart (forecast) columns: original soft orange tint, drawn on every cell of the column (header + all body rows incl. section/total rows), no transitions */',
-    'html[data-fcst-focus] .wp-grid th.cv-fc{box-shadow:inset 0 3px 0 #db9431;background-color:#fdf3e4 !important;transition:none}',
-    'html[data-fcst-focus] .wp-grid td.cv-fc{background-image:linear-gradient(rgba(219,148,49,.08),rgba(219,148,49,.08)) !important;background-repeat:no-repeat;background-size:100% 100%;transition:none}',
-    'html[data-fcst-focus] #compareMode button[data-m="AF"]{box-shadow:inset 0 -3px 0 #db9431}',
     '@media print{.cv-smart{display:none}}'
   ].join('');
   function ctx() {
@@ -313,6 +310,15 @@
             td.textContent = unit === 'M' ? conv(o) : o;
           });
         });
+      });
+    });
+    /* KPI cards: figures are authored in $M; $K view shows thousands */
+    Array.prototype.forEach.call(document.querySelectorAll('.kpi'), function (k) {
+      var w = document.createTreeWalker(k, NodeFilter.SHOW_TEXT, null), ns = [];
+      while (w.nextNode()) if (/\$[\d,.]+M/.test(w.currentNode.__k0 != null ? w.currentNode.__k0 : w.currentNode.nodeValue)) ns.push(w.currentNode);
+      ns.forEach(function (n) {
+        if (n.__k0 == null) n.__k0 = n.nodeValue;
+        n.nodeValue = unit === 'K' ? n.__k0.replace(/\$([\d,.]+)M/g, function (m, v) { return '$' + Math.round(parseFloat(v.replace(/,/g, '')) * 1000).toLocaleString('en-US') + 'K'; }) : n.__k0;
       });
     });
     busy = false;
