@@ -25,6 +25,11 @@
 
   var on = {};
   on[P[0][0]] = true; // first period (Month) on load
+  var PKEY = 'polaris.periods'; // shared by every linked page, so the Month / QTD / YTD / FY choice follows you
+  try {
+    var saved = (sessionStorage.getItem(PKEY) || '').split(',').filter(function (k) { return P.some(function (p) { return p[0] === k; }); });
+    if (saved.length) { on = {}; saved.forEach(function (k) { on[k] = true; }); }
+  } catch (e) {}
 
   /* ---------- columns ---------- */
   function setColumns(list) {
@@ -102,6 +107,7 @@
   });
   function sync() {
     var list = P.map(function (p) { return p[0]; }).filter(function (k) { return on[k]; });
+    try { sessionStorage.setItem(PKEY, list.join(',')); } catch (e) {}
     btns.forEach(function (b) { b.setAttribute('aria-pressed', on[b.getAttribute('data-p')] ? 'true' : 'false'); });
     if (window.cfoSetPeriods) window.cfoSetPeriods(list); else setColumns(list);
     setKpiRows(list);

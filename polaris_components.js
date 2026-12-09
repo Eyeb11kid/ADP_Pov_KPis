@@ -129,7 +129,7 @@
         return (ORDER.indexOf(colKey(g.cols[x])) - ORDER.indexOf(colKey(g.cols[y]))) || (x - y);
       });
     });
-    var r1 = '<th rowspan="3">Line</th><th rowspan="3" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>', rb = '', r2 = '';
+    var r1 = '<th rowspan="3"><span class="wp-varlbl">Variance vs Plan / Fcst<br><span>Favorable / (Unfavorable)</span></span></th><th rowspan="3" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>', rb = '', r2 = '';
     d.groups.forEach(function (g, i) {
       var n = i + 1, keys = perm[i].map(function (k) { return colKey(g.cols[k]); });
       r1 += '<th colspan="' + g.cols.length + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '">' +

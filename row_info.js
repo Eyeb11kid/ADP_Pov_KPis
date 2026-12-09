@@ -1,4 +1,4 @@
-/* Row-label audit info icon (prototype). A small, light "i" after each table row label; hover or focus it to see the GL account and department behind the line.
+/* Row-label audit info icon (prototype). A small, light "i" after each table row label; hover or focus it to see the LOB – LE, account and department behind the line.
    Account / department values are illustrative: they are derived from the row, so the same line always shows the same values.
    Add with: <script src="row_info.js" defer></script>. Works on every table.wp-grid and survives rebuilt / sorted tables. */
 (function () {
@@ -12,6 +12,7 @@
     [/margin|ebit|noi|income|earnings|cash|capex|tax|interest/i, 'Finance & Accounting', 'FA'],
     [/tech|it |software|infra|data/i, 'Technology', 'TE']
   ];
+  var LES = ['LE 1010 (ADP, Inc.)', 'LE 1020 (ADP Retirement Services)', 'LE 1030 (ADP Broker-Dealer)', 'LE 1040 (ADP Canada)'];
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h; }
   function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
   function facts(label, id, code) {
@@ -21,7 +22,7 @@
       acct: acctType + pad(h % 9000 + 1000, 4) + '-' + pad((h >> 7) % 90 + 10, 2),
       acctName: label,
       dept: d[1],
-      cc: BU + '-' + d[2] + '-' + pad((h >> 3) % 900 + 100, 3),
+      lob: (BU === 'NAS' ? 'NAS' : 'RS') + ' – ' + LES[(h >> 5) % LES.length],
       src: code || ''
     };
   }
@@ -44,9 +45,8 @@
     var f = btn._ri; cur = btn; tip.textContent = '';
     var h = document.createElement('h6'); h.textContent = 'Audit information'; tip.appendChild(h);
     var dl = document.createElement('dl');
-    [['GL account', f.acct], ['Account name', f.acctName], ['Department', f.dept], ['Cost center', f.cc]].concat(f.src ? [['Source line', f.src]] : []).forEach(function (r) { row(r[0], r[1]).forEach(function (n) { dl.appendChild(n); }); });
+    [['LOB – LE', f.lob], ['Account', f.acct + ' · ' + f.acctName], ['Department', f.dept]].forEach(function (r) { row(r[0], r[1]).forEach(function (n) { dl.appendChild(n); }); });
     tip.appendChild(dl);
-    var n = document.createElement('div'); n.className = 'ri-note'; n.textContent = 'Illustrative values for the prototype.'; tip.appendChild(n);
     tip.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', 'riTip');
     var r = btn.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
     var left = Math.max(8, Math.min(innerWidth - w - 8, r.left - 8)), top = r.bottom + 8;
@@ -72,7 +72,7 @@
         if (!label) return;
         var m = /^(L-[A-Z]+-\d+)/.exec(lab.getAttribute('title') || ''), id = tr.getAttribute('data-id') || label;
         var b = document.createElement('button'); b.type = 'button'; b.className = 'ri-btn'; b.innerHTML = SVG;
-        b.setAttribute('aria-label', 'Audit info for ' + label + ': account and department'); b.setAttribute('aria-expanded', 'false');
+        b.setAttribute('aria-label', 'Audit info for ' + label + ': LOB – LE, account and department'); b.setAttribute('aria-expanded', 'false');
         b._ri = facts(label, id, m && m[1]);
         txt.parentNode === lab && txt !== lab ? txt.insertAdjacentElement('afterend', b) : lab.appendChild(b);
         any = true;

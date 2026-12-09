@@ -350,7 +350,16 @@
   .wp-xt:hover { background: var(--surface-info); color: var(--action-active); border-color: var(--action-active); }
   .wp-xt:focus-visible { outline: 2px solid var(--action); outline-offset: 1px; }
   .wp-grid tr.xh { display: none; }
-  .wp-grid tr.xl0 td:first-child { padding-left: 10px; }
+
+  /* Row emphasis: bold only for expand nodes (rows with a +/- button) and main sections (total / section / sum rows). Everything else is regular weight. */
+  .wp-grid tr.xk-parent td, .wp-grid tr.xk-parent td.fav, .wp-grid tr.xk-parent td.unf,
+  .wp-grid tr.xk-bold td, .wp-grid tr.xk-bold td.fav, .wp-grid tr.xk-bold td.unf { font-weight: var(--fw-regular, 400); }
+  .wp-grid tr.xk-total td, .wp-grid tr.xk-total td.fav, .wp-grid tr.xk-total td.unf,
+  .wp-grid tr.xk-sect td, .wp-grid tr.xk-sect td.fav, .wp-grid tr.xk-sect td.unf,
+  .wp-grid tr.xk-sum td, .wp-grid tr.xk-sum td.fav, .wp-grid tr.xk-sum td.unf,
+  .wp-grid tbody tr:has(.wp-xt) td, .wp-grid tbody tr:has(.wp-xt) td.fav, .wp-grid tbody tr:has(.wp-xt) td.unf,
+  .wp-grid tbody tr:has(.wp-xt) td:first-child .wp-lab { font-weight: 700; }
+    .wp-grid tr.xl0 td:first-child { padding-left: 10px; }
   .wp-grid tr.xl1 td:first-child { padding-left: 24px; }
   .wp-grid tr.xl2 td:first-child { padding-left: 38px; }
   .wp-grid tr.xk-total td { font-weight: var(--fw-bold); border-top: 1px solid var(--text-quaternary); border-bottom: 1px solid var(--text-quaternary); }
@@ -477,6 +486,8 @@
 <script src="cell_comments.js" defer></script>
 <script src="row_info.js" defer></script>
 <link rel="stylesheet" href="ai_insights.css">
+<style>.wp-varlbl{display:inline-block;line-height:1.25;font-weight:700}.wp-varlbl>span{font-weight:400;font-size:11px;color:#5d5752}</style>
+<style> /* Table variance cells: no direction arrow (sign, colour and +/( ) remain). Charts and KPI text keep their arrows. */ .wp-grid td.fav::before, .wp-grid td.unf::before, .wp-grid td.neu::before, .epm-table td.fav::before, .epm-table td.unf::before, .epm-table td.neu::before, td.yoy-neu::before, td.yoy-neu.fav::before, td.yoy-neu.unf::before, td.yoy-neu.neu::before { content: none !important; display: none !important; } </style>
 </head>
 <body data-pf-page="P03" data-pf-bu="RS">
 
@@ -888,7 +899,7 @@
               <table class="wp-grid" id="wp-pl3-table">
                 <thead>
                   <tr>
-                    <th rowspan="3">Line</th>
+                    <th rowspan="3"><span class="wp-varlbl">Variance vs Plan / Fcst<br><span>Favorable / (Unfavorable)</span></span></th>
                     <th rowspan="3" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>
                     <th colspan="10" class="wp-grp" data-grp="1" data-cols="10"><span class="wp-gt-t">Month (Sep)</span></th>
                     <th colspan="7" class="wp-grp" data-grp="2" data-cols="7"><span class="wp-gt-t">QTD</span></th>
@@ -1750,7 +1761,7 @@
     }
     btn.addEventListener('click', function () {
       var sub = Array.prototype.slice.call(tbl.querySelectorAll('thead tr.wp-col-row th'));
-      var head1 = '<tr><th rowspan="3" style="text-align:left">Line</th>';
+      var head1 = '<tr><th rowspan="3" style="text-align:left"><span class="wp-varlbl">Variance vs Plan / Fcst<br><span>Favorable / (Unfavorable)</span></span></th>';
       Array.prototype.forEach.call(tbl.querySelectorAll('thead tr:first-child th.wp-grp'), function (th) {
         var g = th.getAttribute('data-grp');
         var n = sub.filter(function (h) { return h.classList.contains('g' + g); }).length;
