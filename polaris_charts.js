@@ -49,6 +49,7 @@
     var fyMax = d.fy[2] * 1.12;
     function yf(v) { return bot - v / fyMax * (bot - top); }
     var pitch = 24, bw = 16, x0 = L + 6, s = '';
+    function attr(t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/&lt;b&gt;/g, '<b>').replace(/&lt;\/b&gt;/g, '</b>').replace(/&lt;br&gt;/g, '<br>'); }
     var ticks = 4, ti;
     for (ti = 0; ti <= ticks; ti++) {
       var tv = mn + (mx - mn) * ti / ticks, ty = y(tv);
@@ -58,9 +59,10 @@
     var line = [];
     d.m.forEach(function (v, k) {
       var cx = x0 + k * pitch + bw / 2, c = k < 3 ? CORAL : CYAN, yy = y(v);
-      s += '<rect x="' + (cx - bw / 2) + '" y="' + yy.toFixed(1) + '" width="' + bw + '" height="' + (bot - yy).toFixed(1) + '" fill="' + c + '"><title>' +
-           MONTHS[k] + (k < 3 ? ' actual ' : ' forecast ') + fmt(v) + ' · plan ' + fmt(d.plan[k]) + ' ($M)</title></rect>' +
-           '<text x="' + cx + '" y="' + (yy + 10).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">' + fmt(v) + '</text>' +
+      s += '<g class="pc-col" data-tip="' + attr('<b>' + MONTHS[k] + (k < 3 ? ' actual ' : ' forecast ') + fmt(v) + '</b><br>plan ' + fmt(d.plan[k]) + ' ($M)') + '">' +
+           '<rect class="pc-hit" x="' + (cx - pitch / 2) + '" y="' + top + '" width="' + pitch + '" height="' + (bot - top) + '" fill="transparent"/>' +
+           '<rect class="pc-bar" x="' + (cx - bw / 2) + '" y="' + yy.toFixed(1) + '" width="' + bw + '" height="' + (bot - yy).toFixed(1) + '" fill="' + c + '"/>' +
+           '<text x="' + cx + '" y="' + (yy + 10).toFixed(1) + '" text-anchor="middle" font-size="7.5" font-weight="700" fill="#000" pointer-events="none">' + fmt(v) + '</text></g>' +
            '<text x="' + cx + '" y="' + (bot + 12) + '" text-anchor="middle" font-size="9" fill="#726c66">' + MONTHS[k] + '</text>';
       line.push(cx.toFixed(1) + ',' + y(d.plan[k]).toFixed(1));
     });
@@ -71,8 +73,10 @@
     var fl = ['FY25A', 'FY26A', 'FY27F'], fx0 = sepx + 8, fp = 30;
     d.fy.forEach(function (v, k) {
       var cx = fx0 + k * fp + 11, yy = yf(v), c = k < 2 ? CORAL : CYAN;
-      s += '<rect x="' + (cx - 11) + '" y="' + yy.toFixed(1) + '" width="22" height="' + (bot - yy).toFixed(1) + '" fill="' + c + '"><title>' + fl[k] + ' ' + fmt(v) + ' ($M)' + (k === 2 ? ' · FY plan ' + fmt(d.fyplan) : '') + '</title></rect>' +
-           '<text x="' + cx + '" y="' + (yy - 3).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#262321">$' + fmt(v) + '</text>' +
+      s += '<g class="pc-col" data-tip="' + attr('<b>' + fl[k] + ' ' + fmt(v) + ' ($M)</b>' + (k === 2 ? '<br>FY plan ' + fmt(d.fyplan) : '')) + '">' +
+           '<rect class="pc-hit" x="' + (cx - 14) + '" y="' + top + '" width="28" height="' + (bot - top) + '" fill="transparent"/>' +
+           '<rect class="pc-bar" x="' + (cx - 11) + '" y="' + yy.toFixed(1) + '" width="22" height="' + (bot - yy).toFixed(1) + '" fill="' + c + '"/>' +
+           '<text x="' + cx + '" y="' + (yy - 3).toFixed(1) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#000" pointer-events="none">$' + fmt(v) + '</text></g>' +
            '<text x="' + cx + '" y="' + (bot + 12) + '" text-anchor="middle" font-size="9" fill="#726c66">' + fl[k] + '</text>';
     });
     s += '<line x1="' + L + '" x2="' + R + '" y1="' + bot + '" y2="' + bot + '" stroke="#cdc7c2"/>';

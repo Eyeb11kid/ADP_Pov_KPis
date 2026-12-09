@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAS P&amp;L Point to Point — ADP Project Polaris</title>
+<link rel="stylesheet" href="polaris_header.css">
+<link rel="stylesheet" href="app_header.css">
+<link rel="stylesheet" href="ai_insights.css">
+
+<link rel="stylesheet" href="figma_tokens.css">
+<link rel="stylesheet" href="polaris_theme.css">
+<link rel="stylesheet" href="polaris_components.css">
+<link rel="stylesheet" href="nas_charts.css">
+<link rel="stylesheet" href="variance.css">
+<link rel="stylesheet" href="waypoint_theme.css">
+<link rel="stylesheet" href="side_nav.css">
+<script src="side_nav.js"></script>
+<link rel="stylesheet" href="wp_grid.css">
+<link rel="stylesheet" href="rs_filter_select.css">
+<link rel="stylesheet" href="rs_close_panel.css">
+<script src="yoy_neutral.js" defer></script>
+<script src="forecast_toggle.js" defer></script>
+<script src="compare_toggle.js" defer></script>
+<script src="cell_comments.js" defer></script>
+<script src="chart_expand.js" defer></script>
+</head>
+<body data-pf-page="P03" data-pf-bu="NAS">
+
+<!-- Top Global Chrome -->
+<header class="chrome">
+  <div class="chrome-l">
+    <!-- ADP logo hidden for now; remove the comment markers to restore: <img class="chrome-logo" src="images/ADP-logo.png" alt="ADP"> -->
+    <a href="index.html" title="Go to CFO Dashboard" style="color:inherit;text-decoration:none">Project Polaris</a>
+    <nav class="chrome-tabs" aria-label="Dashboards">
+      <a class="chrome-tab" href="index.html">Executive</a>
+      <a class="chrome-tab" href="Rs_Dashboord_3_v3.html">RS</a>
+      <a class="chrome-tab" href="nas_dashboard_2.html">NAS</a>
+    </nav>
+  </div>
+  <div class="chrome-r">
+    <span>Cycle: <b>September Close (FY27 Q1)</b></span>
+    <span class="chrome-user">FP&amp;A Lead</span>
+    <div class="avatar" title="FP&amp;A Lead">JL</div>
+  </div>
+</header>
+<div class="app-subbar" id="appSubbar" role="region" aria-label="Period selection">
+  <div class="subbar-l" id="subbarL"></div>
+  <div class="subbar-r" id="subbarR">
+    <button type="button" class="fy-btn" data-pf-open="period" aria-haspopup="dialog" aria-expanded="false">
+      <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2"/><path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3"/></svg>
+      Fiscal Period
+      </button>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar side-nav" aria-label="Navigation">
+    <div class="sn-title">Close Review &middot; September</div>
+    <div class="sn-divider"></div>
+    <div class="sn-section">Corporate</div>
+    <a class="sn-item sn-bu" href="index.html">CFO Dashboard</a>
+    <div class="sn-divider"></div>
+    <div class="sn-section">BU Close Review</div>
+    <a class="sn-item sn-bu" href="nas_dashboard_2.html">NAS Dashboard</a>
+    <a class="sn-item sn-sub" href="revenue_analysis_NAS_2.html">Revenue Analysis</a>
+    <a class="sn-item sn-sub2" href="NAS_transaction_detail_2.html">NAS Transaction Detail</a>
+    <a class="sn-item sn-sub" href="expense_pl_NAS_2.html">Expense P&amp;L</a>
+    <a class="sn-item sn-sub" href="sales_analysis_NAS_2.html">Sales Analysis</a>
+    <a class="sn-item sn-sub" href="nas_pl_summary_2.html">NAS P&amp;L Summary (Ref)</a>
+    <a class="sn-item sn-sub is-selected" href="nas_pl_point_to_point.html" aria-current="page">NAS P&amp;L Point to Point</a>
+    <a class="sn-item sn-bu" href="Rs_Dashboord_3_v3.html">RS Dashboard</a>
+    <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
+    <div class="sn-divider"></div>
+  </nav>
+
+  <!-- Main Content Area -->
+  <main class="main">
+
+    <!-- Title Bar -->
+    <div class="titlebar">
+      <nav class="breadcrumb pf-bc" id="pf-breadcrumb"></nav>
+      <div class="title-row">
+        <div>
+          <div class="page-title">
+            NAS P&amp;L Point to Point
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Polaris Context bar (filters), rendered by polaris_header.js -->
+    <div class="ctx" id="pf-context"></div>
+
+    <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
+    <div class="ai-alerts">
+      <div class="ai-alert critical" title="Retention YoY is -2.3% in 2Q26 and forecast -1.2% in 3Q26, an improvement from -6.4% at the 2Q24 low. Forecast turns positive (+1.2%) in 4Q26; this depends on renewal pipeline conversion.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">!</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">Retention Still Negative YoY — Recovery Expected 4Q26</div>
+            <div class="ai-alert-text">Retention YoY is -2.3% in 2Q26 and forecast -1.2% in 3Q26, an improvement from -6.4% at the 2Q24 low. Forecast turns positive (+1.2%) in 4Q26; this depends on renewal pipeline conversion.</div>
+            <div class="ai-alert-source">AI Insight · Retention trend &amp; renewal pipeline</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+
+      <div class="ai-alert moderate" title="Retention YoY slipped from -1.2% (4Q25) to -3.2% (1Q26) before recovering to -2.3% in 2Q26. Two straight quarters of improvement are needed before calling the trend structural.">
+        <div class="ai-alert-content">
+          <div class="ai-alert-icon">~</div>
+          <div class="ai-alert-body">
+            <div class="ai-alert-title">2025 Gains Partly Reversed in 1Q26</div>
+            <div class="ai-alert-text">Retention YoY slipped from -1.2% (4Q25) to -3.2% (1Q26) before recovering to -2.3% in 2Q26. Two straight quarters of improvement are needed before calling the trend structural.</div>
+            <div class="ai-alert-source">AI Insight · Quarterly retention actuals &amp; forecast</div>
+          </div>
+        </div>
+        <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
+      </div>
+    </div>
+
+
+    <!-- Headline KPI strip: cards rendered by polaris_components.js from nas_dashboard_2.data.js -->
+    <div class="headline-kpi-bar">
+      <div class="hkpi-top-row">
+        <div class="hkpi-bar-title">
+          <span>Headline KPIs</span>
+          
+        </div>
+      </div>
+      <div class="kpis kpis-5 kpis-6" id="headline-kpis" data-cmp="pva" data-fmt="both"></div>
+    </div>
+
+    <!-- MAIN TWO-COLUMN VIEW -->
+    <div id="cockpit-container">
+      <div class="epm-layout-grid">
+        <div class="left-col">
+          <div id="mount-timeview"></div>
+        </div>
+        <div class="right-col">
+          <div class="charts-row" id="mount-charts"></div>
+        </div>
+      </div>
+    </div>
+
+    
+
+  </main>
+</div>
+
+<!-- Site Footer -->
+<footer class="site-footer">
+  <div><b>ADP Project Polaris</b> · National Account Services (NAS) Executive Dashboard · September Close Review</div>
+</footer>
+
+<!-- Standard Tooltip Container -->
+<div class="tip" id="tip"></div>
+
+<script src="nas_pl_point_to_point.data.js"></script>
+<script src="polaris_components.js"></script>
+<script>Polaris.mount(window.NAS_DATA);</script>
+<script src="polaris_charts.js"></script><script>PolarisCharts.mount("nas","mount-charts");</script>
+<script>window.RS_PANEL_BU = 'NAS';</script>
+<script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
+<script src="rs_close_panel.js"></script>
+<script>window.RS_TABLE_TOOLS = { card: '#wp-pl3-box' };</script>
+<script src="rs_table_tools.js"></script>
+<script src="wp_periods.js"></script>
+<script src="wp_sort.js"></script>
+<script src="polaris_header.js"></script>
+<script src="polaris_persona.js"></script>
+<script src="row_info.js" defer></script>
+<script src="col_hover.js" defer></script>
+</body>
+</html>
