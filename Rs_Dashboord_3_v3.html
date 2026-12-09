@@ -533,7 +533,8 @@
 <div class="shell">
 
   <!-- Sidebar Navigation -->
-  <nav class="sidebar side-nav" aria-label="Navigation">
+  <!-- SIDE MENU (commented out for now; remove these comment markers to restore)
+<nav class="sidebar side-nav" aria-label="Navigation">
     <div class="sn-title">Close Review &middot; September</div>
     <div class="sn-divider"></div>
     <div class="sn-section">Corporate</div>
@@ -549,6 +550,7 @@
     <a class="sn-item sn-bu" href="rs_temp_discuss.html">RS Temp Discuss</a>
     <div class="sn-divider"></div>
   </nav>
+-->
 
   <!-- Main Content Area -->
   <main class="main">
@@ -1675,7 +1677,7 @@
       var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8">' +
         '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>P&amp;L by time view</x:Name></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->' +
         '<style>table{border-collapse:collapse}th,td{border:1px solid #938c85;font-family:Arial,sans-serif;font-size:11pt}th{background:#f7f6f4;font-weight:bold;text-align:center}</style></head><body>' +
-        '<table><thead>' + head1 + headB + head2 + '</thead><tbody>' + body + '</tbody></table><script src="col_hover.js" defer></script>
+<script src="kpi_tip_delay.js"></script>
 </body></html>';
       var blob = new Blob(['\ufeff', html], { type: 'application/vnd.ms-excel;charset=utf-8' });
       var url = URL.createObjectURL(blob), a = document.createElement('a');
