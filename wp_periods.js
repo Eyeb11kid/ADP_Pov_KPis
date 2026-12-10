@@ -24,8 +24,7 @@
   if (!P.length) return;
 
   var on = {};
-  on[P[0][0]] = true; // Month on load
-  P.forEach(function (p) { if (p[0] === '2') on['2'] = true; }); // and QTD, when the page carries it
+  on[P[0][0]] = true; // Month only on load
   var PKEY = 'polaris.periods'; // shared by every linked page, so the Month / QTD / YTD / FY choice follows you
   try {
     var saved = (sessionStorage.getItem(PKEY) || '').split(',').filter(function (k) { return P.some(function (p) { return p[0] === k; }); });

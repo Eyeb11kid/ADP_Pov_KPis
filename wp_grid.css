@@ -237,3 +237,6 @@ td.yoy-neu::before, td.yoy-neu.fav::before, td.yoy-neu.unf::before, td.yoy-neu.n
 /* column hover (col_hover.js): the pointed-at column is tinted top to bottom */
 .wp-grid td.ch, .wp-grid th.ch { background: var(--surface-accent) !important; }
 .wp-grid tr.xk-total td.ch, .wp-grid tr.xk-sect td.ch { background: var(--surface-accent) !important; }
+
+/* Bold-only row (no fill, no keylines): Total Expenses */
+.wp-grid tr.xk-tbold td, .wp-grid tr.xk-tbold td.fav, .wp-grid tr.xk-tbold td.unf, .wp-grid tr.xk-tbold td .wp-lab { font-weight: 700; }
