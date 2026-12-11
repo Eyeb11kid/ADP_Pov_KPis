@@ -129,9 +129,9 @@
         return (ORDER.indexOf(colKey(g.cols[x])) - ORDER.indexOf(colKey(g.cols[y]))) || (x - y);
       });
     });
-    var r1 = '<th rowspan="3"><span class="wp-varlbl">Variance vs Plan / Fcst<br><span>Favorable / (Unfavorable)</span></span></th><th rowspan="3" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>', rb = '', r2 = '';
+    var r1 = '<th rowspan="2"><span class="wp-varlbl">Variance<br><span>Favorable / (Unfavorable)</span></span></th><th rowspan="2" class="wp-cc" title="Row commentary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg></th>', rb = '', r2 = '';
     d.groups.forEach(function (g, i) {
-      var n = i + 1, keys = perm[i].map(function (k) { return colKey(g.cols[k]); });
+      var n = (g.n || i + 1), keys = perm[i].map(function (k) { return colKey(g.cols[k]); });
       r1 += '<th colspan="' + g.cols.length + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '">' +
         '<span class="wp-gt-t"' + (g.title ? ' title="' + attr(g.title) + '"' : '') + '>' + g.label + '</span></th>';
       var nAct = keys.filter(function (k) { return k === 'act'; }).length;
@@ -162,7 +162,7 @@
         var nAct = keys.filter(function (k) { return k === 'act'; }).length;
         var nCmp = keys.filter(function (k) { return k === 'plan' || k === 'fcst' || k === 'py'; }).length;
         perm[gi].forEach(function (k, p) {
-          var c = r.cells[off + k], col = g.cols[k], key = keys[p], cls = 'g' + (gi + 1);
+          var c = r.cells[off + k], col = g.cols[k], key = keys[p], cls = 'g' + (g.n || gi + 1);
           if (key === 'act') cls += ' gk';
           if (key === 'plan') cls += ' gp';
           if (key === 'vpl_d' || key === 'vpl_p') cls += ' gv';
@@ -177,7 +177,7 @@
       return '<tr class="xr ' + r.kind + ' xl' + r.lvl + (r.hidden ? ' xh' : '') + (r.nu ? ' xnu' : '') + '" data-id="' + r.id + '" data-parent="' + r.parent + '"><td><span class="wp-lab">' +
         ctl + r.label + '</span></td><td class="wp-cc"></td>' + tds + '</tr>';
     }).join('');
-    var t = '<table class="wp-grid" id="wp-pl3-table"><thead><tr>' + r1 + '</tr><tr class="wp-band-row">' + rb + '</tr><tr class="wp-col-row">' + r2 + '</tr></thead><tbody>' + body + '</tbody></table>';
+    var t = '<table class="wp-grid" id="wp-pl3-table"><thead><tr>' + r1 + '</tr><tr class="wp-col-row">' + r2 + '</tr></thead><tbody>' + body + '</tbody></table>';
     return '<div class="wp-card" id="wp-pl3-box"><div class="wp-card-hdr"><span class="wp-card-title">' + d.title + '</span><span class="wp-card-sub"></span>' +
       '<button type="button" class="wp-link" id="wpPl3Download" title="Download the full table (all columns and rows expanded) as an Excel file">Download .xls</button>' +
       '<button type="button" class="wp-link" id="wpPl3ToggleAll">Expand / Collapse All</button></div>' +

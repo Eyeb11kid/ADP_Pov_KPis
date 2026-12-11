@@ -8,8 +8,11 @@
   'use strict';
   var fy = document.querySelector('.app-subbar .fy-btn');
   if (!fy || document.getElementById('forecastVersion')) return;
+  /* Working / Published forecast toggle is for the CFO pages only; RS and NAS pages do not show it */
+  var buAttr = document.body.getAttribute('data-pf-bu');
+  if (buAttr === 'RS' || buAttr === 'NAS') return;
 
-  var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast', 'WrkFcst'], ['PF', 'Published Forecast', 'PubFcst']]; /* [value, tooltip, button label] */
+  var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast', 'Working Forecast'], ['PF', 'Forecast', 'Forecast']]; /* [value, tooltip, button label] */
   var cur = 'WF';
   try { var qf = /[?&]fv=(WF|PF)\b/.exec(location.search); if (qf) sessionStorage.setItem(KEY, qf[1]); } catch (e) {}
   try { var s = sessionStorage.getItem(KEY); if (s === 'WF' || s === 'PF') cur = s; } catch (e) {}
@@ -60,7 +63,7 @@
     return td.getAttribute('data-fc0');
   }
   function restore(td) {
-    if (td.hasAttribute('data-fc0')) { put(td, td.getAttribute('data-fc0')); var keep = ['cx', 'cv', 'cv-fc'].filter(function (k) { return td.classList.contains(k); }); td.className = td.getAttribute('data-fc0c').replace(/(^|\s)(cx|cv|cv-fc)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim(); keep.forEach(function (k) { td.classList.add(k); }); }
+    if (td.hasAttribute('data-fc0')) { put(td, td.getAttribute('data-fc0')); var keep = ['cx', 'cv', 'cv-fc', 'cf', 'cf-stub'].filter(function (k) { return td.classList.contains(k); }); td.className = td.getAttribute('data-fc0c').replace(/(^|\s)(cx|cv|cv-fc)(?=\s|$)/g, ' ').replace(/\s+/g, ' ').trim(); keep.forEach(function (k) { td.classList.add(k); }); }
     if (td.hasAttribute('data-fc0p')) { td.setAttribute('data-vpct', td.getAttribute('data-fc0p')); }
   }
   function factor(r, c) { var h = Math.sin((r + 1) * 12.9898 + (c + 1) * 78.233) * 43758.5453; h -= Math.floor(h); return 1 + 0.004 + 0.012 * h; }
@@ -75,7 +78,7 @@
     if (tbl.hasAttribute('data-static')) return;
     var leaf = tbl.querySelector('thead tr.wp-col-row'); if (!leaf) return;
     var ths = Array.prototype.slice.call(leaf.children), PF = cur === 'PF';
-    var label = PF ? 'Published Fcst' : 'Working Fcst', vs = PF ? 'PF' : 'WF';
+    var label = PF ? 'Fcst' : 'Working Fcst', vs = PF ? 'PF' : 'WF';
     var fcols = [];
     ths.forEach(function (th, i) {
       var t = (th.textContent || '').trim();
@@ -83,8 +86,8 @@
         th.setAttribute('data-fc', '1');
         if ((th.textContent || '').trim() !== label) setLabel(th, label);
         fcols.push(i);
-      } else if (/^Var (\$|%) vs (FC|WF|PF)$/.test(t)) {
-        var nl = 'Var ' + /^Var (\$|%)/.exec(t)[1] + ' vs ' + vs;
+      } else if (/^Var (\$|%) vs (FC|WF|PF)$|^Var (Forecast|Working Fcst)$/.test(t)) {
+        var nl = PF ? 'Var Forecast' : 'Var Working Fcst';
         if (t !== nl) setLabel(th, nl);
       }
     });

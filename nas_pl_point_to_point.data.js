@@ -1,200 +1,10 @@
 /* NAS P&L Point to Point (copy of the NAS dashboard table, laid out per the P&L Point to Point reference). Illustrative figures: drill-down rows are placeholder splits of the NAS values; no calculations in the page. */
 window.NAS_DATA = {
   "wpDownloadName": "NAS_PL_Point_to_Point",
-  "kpis": [
-    {
-      "id": "hkpi-rev",
-      "href": "revenue_analysis_NAS_2.html",
-      "link": "Revenue Analysis",
-      "tip": "<b>Revenue</b><br><b>How it's calculated</b><br>Recurring service revenue + Setup revenue + Other revenue. Var = Actual − Plan; Var % = Var ÷ Plan; YoY = (Actual ÷ same month last year) − 1",
-      "val": "$107.3M",
-      "planVal": "$103.7M",
-      "label": "Revenue",
-      "var": [
-        "+$3.6M / +3.4%",
-        "fav"
-      ],
-      "plan": "$103.7M",
-      "yoy": [
-        "+5.9%",
-        "fav"
-      ],
-      "yoyPlan": [
-        "+3.7%",
-        "fav"
-      ]
-    },
-    {
-      "id": "hkpi-noi",
-      "href": "expense_pl_NAS_2.html",
-      "link": "Expense P&amp;L",
-      "tip": "<b>NOI (EBIT)</b><br><b>How it's calculated</b><br>Total revenue − (Field expense + NDE + Shared service allocations). Margin = NOI ÷ Total revenue; margin Var in bps",
-      "val": "$25.0M",
-      "planVal": "$21.9M",
-      "label": "NOI",
-      "var": [
-        "+$3.1M / +14.3%",
-        "fav"
-      ],
-      "plan": "$21.9M",
-      "yoyPlan": [
-        "+150 bps",
-        "fav"
-      ]
-    },
-    {
-      "id": "hkpi-sales",
-      "href": "sales_analysis_NAS_2.html",
-      "link": "Sales Analysis",
-      "tip": "<b>Sales (Bookings)</b><br><b>How it's calculated</b><br>Sum of the five NAS sales channels. Var = Actual − Plan; Var % = Var ÷ Plan",
-      "val": "$16.6M",
-      "planVal": "$16.1M",
-      "label": "Sales",
-      "var": [
-        "+$0.5M / +3.3%",
-        "fav"
-      ],
-      "plan": "$16.1M",
-      "yoy": [
-        "+4.1%",
-        "fav"
-      ],
-      "yoyPlan": [
-        "+2.5%",
-        "fav"
-      ]
-    },
-    {
-      "id": "hkpi-ret",
-      "href": "revenue_analysis_NAS_2.html#retention",
-      "link": "Retention",
-      "tip": "<b>Retention %</b><br><b>How it's calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %",
-      "val": "92.4%",
-      "planVal": "92.0%",
-      "label": "Retention %",
-      "var": [
-        "+40 bps",
-        "fav"
-      ],
-      "plan": "92.0%",
-      "yoy": [
-        "+20 bps",
-        "fav"
-      ],
-      "yoyPlan": [
-        "+10 bps",
-        "fav"
-      ]
-    },
-    {
-      "id": "hkpi-clients",
-      "href": "revenue_analysis_NAS_2.html#sec-summary",
-      "attrs": "data-pf-unsupported=\"product\"",
-      "link": "Revenue Analysis",
-      "tip": "<b>Clients</b><br><b>How it's calculated</b><br>Average of month-start and month-end active clients. Var = Actual − Plan",
-      "val": "61.5K",
-      "planVal": "61.2K",
-      "label": "Clients",
-      "var": [
-        "+300 / +0.5%",
-        "fav"
-      ],
-      "plan": "61,200",
-      "yoy": [
-        "+2.1%",
-        "fav"
-      ],
-      "yoyPlan": [
-        "+1.6%",
-        "fav"
-      ]
-    },
-    {
-      "id": "hkpi-hc",
-      "attrs": "data-pf-unsupported=\"product\"",
-      "tip": "<b>FTEs</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable",
-      "val": "860",
-      "planVal": "850",
-      "label": "FTEs",
-      "var": [
-        "+10 / +1.2% higher",
-        "neu up"
-      ],
-      "plan": "850",
-      "yoy": [
-        "+2.4% higher",
-        "neu up"
-      ],
-      "yoyPlan": [
-        "+1.5% higher",
-        "neu up"
-      ]
-    }
-  ],
   "timeView": {
     "title": "P&L POINT TO POINT VIEW",
-    "tag": "DRAFT",
     "tools": "$K USD · Actual vs Plan and Forecast · positive variance = favorable; unfavorable shown in ( ) or with a minus sign",
-    "groups": [
-      {
-        "label": "Month (Sep)",
-        "cols": [
-          "Actual",
-          "Plan",
-          "Var $",
-          "Var %",
-          "Fcst",
-          "Var $",
-          "Var %",
-          "YoY %"
-        ]
-      },
-      {
-        "label": "QTD",
-        "cols": [
-          "Actual",
-          "Plan",
-          "Var $",
-          "Var %",
-          "YoY %"
-        ]
-      },
-      {
-        "label": "YTD",
-        "cols": [
-          "Actual",
-          "Plan",
-          "Var $",
-          "Var %",
-          "% of FY plan achieved",
-          "YoY %"
-        ]
-      },
-      {
-        "label": "ROY",
-        "title": "Rest of year (FY less YTD)",
-        "cols": [
-          "Fcst",
-          "Plan",
-          "Var $",
-          "Var %",
-          "Still to deliver (FY plan - YTD)",
-          "Growth needed vs YTD run-rate",
-          "YoY %"
-        ]
-      },
-      {
-        "label": "FY",
-        "title": "Full year (latest forecast vs plan)",
-        "cols": [
-          "Fcst",
-          "Plan",
-          "Var $",
-          "Var %",
-          "YoY %"
-        ]
-      }
-    ],
+    "tag": "DRAFT",
     "rows": [
       {
         "label": "Revenue (Total ADP Revenue)",
@@ -282,11 +92,10 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "cls": "summary-row",
-        "style": "background:#edf2f7;"
+        "style": "background:#edf2f7;",
+        "cls": "summary-row"
       },
       {
-        "label": "Processing revenue",
         "cells": [
           "92,993.3",
           "90,310.8",
@@ -371,6 +180,7 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
+        "label": "Processing revenue",
         "indent": 1
       },
       {
@@ -462,6 +272,7 @@ window.NAS_DATA = {
         "indent": 1
       },
       {
+        "indent": 2,
         "label": "Project services",
         "cells": [
           "5,543.8",
@@ -546,11 +357,9 @@ window.NAS_DATA = {
             "+9.9%",
             "fav"
           ]
-        ],
-        "indent": 2
+        ]
       },
       {
-        "label": "Setup",
         "cells": [
           "3,040.2",
           "2,861.3",
@@ -635,9 +444,11 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
+        "label": "Setup",
         "indent": 2
       },
       {
+        "indent": 2,
         "label": "W2 revenue",
         "cells": [
           "2,056.6",
@@ -722,8 +533,7 @@ window.NAS_DATA = {
             "+8.3%",
             "fav"
           ]
-        ],
-        "indent": 2
+        ]
       },
       {
         "label": "ERC and maintenance",
@@ -814,7 +624,7 @@ window.NAS_DATA = {
         "indent": 2
       },
       {
-        "label": "Supply and other",
+        "indent": 2,
         "cells": [
           "715.3",
           "625.9",
@@ -899,9 +709,11 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "indent": 2
+        "label": "Supply and other"
       },
       {
+        "style": "background:#edf2f7;",
+        "cls": "summary-row",
         "label": "Sales (income summary)",
         "cells": [
           "16,631.5",
@@ -986,12 +798,9 @@ window.NAS_DATA = {
             "+4.7%",
             "fav"
           ]
-        ],
-        "cls": "summary-row",
-        "style": "background:#edf2f7;"
+        ]
       },
       {
-        "label": "Channel sales (all NAS)",
         "cells": [
           "16,631.5",
           "16,095.0",
@@ -1076,9 +885,11 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
+        "label": "Channel sales (all NAS)",
         "indent": 1
       },
       {
+        "indent": 1,
         "label": "NDE % of sales*",
         "cells": [
           "38.0%",
@@ -1145,8 +956,7 @@ window.NAS_DATA = {
             "−34 bps",
             "fav"
           ]
-        ],
-        "indent": 1
+        ]
       },
       {
         "label": "No-start % of sales*",
@@ -1219,7 +1029,6 @@ window.NAS_DATA = {
         "indent": 1
       },
       {
-        "label": "No-starts",
         "cells": [
           "1,081.0",
           "1,207.1",
@@ -1304,6 +1113,7 @@ window.NAS_DATA = {
             "unf"
           ]
         ],
+        "label": "No-starts",
         "indent": 1
       },
       {
@@ -1394,7 +1204,6 @@ window.NAS_DATA = {
         ]
       },
       {
-        "label": "Losses",
         "cells": [
           "(8,762.8)",
           "(8,941.7)",
@@ -1478,7 +1287,8 @@ window.NAS_DATA = {
             "+4.3%",
             "fav"
           ]
-        ]
+        ],
+        "label": "Losses"
       },
       {
         "label": "Net new business",
@@ -1811,7 +1621,6 @@ window.NAS_DATA = {
         ]
       },
       {
-        "label": "Revenue per FTE*",
         "cells": [
           "$126.3K",
           "$122.1K",
@@ -1895,10 +1704,10 @@ window.NAS_DATA = {
             "+5.4%",
             "fav"
           ]
-        ]
+        ],
+        "label": "Revenue per FTE*"
       },
       {
-        "label": "Processing revenue per client*",
         "cells": [
           "$1,512",
           "$1,475",
@@ -1982,522 +1791,75 @@ window.NAS_DATA = {
             "+6.7%",
             "fav"
           ]
-        ]
+        ],
+        "label": "Processing revenue per client*"
       }
-    ]
-  },
-  "rst": {
-    "title": "REVENUE, STARTS, STOPS AND RETENTION",
-    "tools": "$K · Sep Act, Plan, Var, QTD, YTD, ROY (FY less YTD), FY",
-    "cols": [
-      "Line Item",
-      "Sep Act",
-      "Plan",
-      "Var",
-      "QTD",
-      "YTD",
-      "ROY",
-      "FY"
     ],
-    "rows": [
-      {
-        "group": "Revenue"
-      },
-      {
-        "label": "Total revenue",
-        "cls": "summary-row",
-        "style": null,
-        "indent": null,
-        "cells": [
-          "107,300.0",
-          "103,723.3",
-          [
-            "+3,576.7 / +3.4%",
-            "fav"
-          ],
-          "317,608.0",
-          "317,608.0",
-          "924,174.9",
-          "1,241,782.9"
-        ]
-      },
-      {
-        "label": "Recurring service revenue",
-        "cls": "summary-row",
-        "style": "background:#f8fafc;",
-        "indent": 1,
-        "cells": [
-          "87,628.3",
-          "84,588.2",
-          [
-            "+3,040.2 / +3.6%",
-            "fav"
-          ],
-          "259,379.9",
-          "259,379.9",
-          "753,680.6",
-          "1,013,060.4"
-        ]
-      },
-      {
-        "label": "Payroll processing",
-        "cls": null,
-        "style": null,
-        "indent": 2,
-        "cells": [
-          "54,723.0",
-          "52,666.4",
-          [
-            "+2,056.6 / +3.9%",
-            "fav"
-          ],
-          "161,980.1",
-          "161,980.1",
-          "469,257.8",
-          "631,237.9"
-        ]
-      },
-      {
-        "label": "HCM and benefits administration",
-        "cls": null,
-        "style": null,
-        "indent": 2,
-        "cells": [
-          "32,905.3",
-          "31,921.8",
-          [
-            "+983.6 / +3.1%",
-            "fav"
-          ],
-          "97,399.8",
-          "97,399.8",
-          "284,422.8",
-          "381,822.6"
-        ]
-      },
-      {
-        "label": "Implementation and setup revenue",
-        "cls": null,
-        "style": null,
-        "indent": 1,
-        "cells": [
-          "11,445.3",
-          "10,640.6",
-          [
-            "+804.8 / +7.6%",
-            "fav"
-          ],
-          "33,878.2",
-          "33,878.2",
-          "94,807.6",
-          "128,685.8"
-        ]
-      },
-      {
-        "label": "Other revenue (interest, pass-through)",
-        "cls": null,
-        "style": null,
-        "indent": 1,
-        "cells": [
-          "8,226.3",
-          "8,494.6",
-          [
-            "(268.3) / −3.2%",
-            "unf"
-          ],
-          "24,349.9",
-          "24,349.9",
-          "75,686.7",
-          "100,036.7"
-        ]
-      },
-      {
-        "group": "Sales, starts, losses and retention"
-      },
-      {
-        "label": "Sales dollars",
-        "cls": "summary-row",
-        "style": null,
-        "indent": null,
-        "cells": [
-          "16,631.5",
-          "16,095.0",
-          [
-            "+536.5 / +3.3%",
-            "fav"
-          ],
-          "49,229.2",
-          "49,229.2",
-          "143,406.5",
-          "192,635.7"
-        ]
-      },
-      {
-        "label": "Sales by channel: Direct",
-        "cls": null,
-        "style": null,
-        "indent": 1,
-        "cells": [
-          "10,461.8",
-          "10,282.9",
-          [
-            "+178.8 / +1.7%",
-            "fav"
-          ],
-          "30,966.8",
-          "30,966.8",
-          "91,620.8",
-          "122,587.6"
-        ]
-      },
-      {
-        "label": "Sales by channel: Partner / Broker",
-        "cls": null,
-        "style": null,
-        "indent": 1,
-        "cells": [
-          "4,023.8",
-          "3,755.5",
-          [
-            "+268.3 / +7.1%",
-            "fav"
-          ],
-          "11,910.3",
-          "11,910.3",
-          "33,461.5",
-          "45,371.8"
-        ]
-      },
-      {
-        "label": "Sales by channel: Digital",
-        "cls": null,
-        "style": null,
-        "indent": 1,
-        "cells": [
-          "2,146.0",
-          "2,056.6",
-          [
-            "+89.4 / +4.3%",
-            "fav"
-          ],
-          "6,352.2",
-          "6,352.2",
-          "18,324.2",
-          "24,676.3"
-        ]
-      },
-      {
-        "label": "Start dollars",
-        "cls": null,
-        "style": null,
-        "indent": null,
-        "cells": [
-          "13,591.3",
-          "13,054.8",
-          [
-            "+536.5 / +4.1%",
-            "fav"
-          ],
-          "40,230.3",
-          "40,230.3",
-          "116,318.6",
-          "156,548.9"
-        ]
-      },
-      {
-        "label": "Loss dollars",
-        "cls": null,
-        "style": null,
-        "indent": null,
-        "cells": [
-          "(8,762.8)",
-          "(8,584.0)",
-          [
-            "(178.8) / −2.1%",
-            "unf"
-          ],
-          "(25,938.0)",
-          "(25,938.0)",
-          "(76,483.4)",
-          "(102,421.4)"
-        ]
-      },
-      {
-        "label": "Net new business (Starts - Losses)",
-        "cls": "summary-row",
-        "style": "background:#f0fdf4;",
-        "indent": null,
-        "cells": [
-          "4,828.5",
-          "4,470.8",
-          [
-            "+357.7 / +8.0%",
-            "fav"
-          ],
-          "14,292.4",
-          "14,292.4",
-          "39,835.1",
-          "54,127.5"
-        ]
-      },
-      {
-        "label": "Retention % (annualized)",
-        "cells": [
-          "92.4%",
-          "92.0%",
-          [
-            "+40 bps",
-            "fav"
-          ],
-          "92.4%",
-          "-",
-          "-",
-          "-"
-        ]
-      },
-      {
-        "label": "Average clients (count)",
-        "cls": null,
-        "style": null,
-        "indent": null,
-        "cells": [
-          "61,500",
-          "61,200",
-          [
-            "+300 / +0.5%",
-            "fav"
-          ],
-          "61,500",
-          "-",
-          "-",
-          "-"
-        ]
-      },
-      {
-        "group": "Ratios"
-      },
-      {
-        "label": "NOI margin %",
-        "cells": [
-          "23.3%",
-          "21.1%",
-          [
-            "+220 bps",
-            "fav"
-          ],
-          "23.3%",
-          "-",
-          "-",
-          "-"
-        ]
-      },
-      {
-        "label": "Revenue per client ($)",
-        "cells": [
-          "$1,745",
-          "$1,694",
-          [
-            "+$50",
-            "fav"
-          ],
-          "$1,745",
-          "-",
-          "-",
-          "-"
-        ]
-      }
-    ]
-  },
-  "wpTimeView": {
-    "title": "P&amp;L POINT TO POINT VIEW ($K)",
     "groups": [
       {
         "label": "Month (Sep)",
         "cols": [
-          {
-            "t": "Actual",
-            "c": "gk"
-          },
-          {
-            "t": "Plan",
-            "c": "gp bs"
-          },
-          {
-            "t": "Fcst",
-            "tip": "Published or Working forecast, per the forecast selector"
-          },
-          {
-            "t": "Var $ vs PL",
-            "c": "gv bs",
-            "tip": "Variance to plan: Actual less Plan"
-          },
-          {
-            "t": "Var % vs PL",
-            "c": "gv gz",
-            "tip": "Variance to plan, %"
-          },
-          {
-            "t": "Var $ vs FC",
-            "tip": "Variance to forecast: Actual less Fcst"
-          },
-          {
-            "t": "Var % vs FC",
-            "tip": "Variance to forecast, %"
-          },
-          {
-            "t": "YoY $",
-            "tip": "Year over year, dollars: month actual less same period last year"
-          },
-          {
-            "t": "YoY %",
-            "c": "ge",
-            "tip": "Year over year, percent: month actual vs same period last year"
-          }
-        ],
-        "open": true
-      },
-      {
-        "label": "QTD",
-        "cols": [
-          {
-            "t": "Actual",
-            "c": "gk"
-          },
-          {
-            "t": "Plan",
-            "c": "gp bs"
-          },
-          {
-            "t": "Fcst",
-            "tip": "Published or Working forecast, per the forecast selector"
-          },
-          {
-            "t": "Var $ vs PL",
-            "c": "gv bs",
-            "tip": "Variance to plan: Actual less Plan"
-          },
-          {
-            "t": "Var % vs PL",
-            "c": "gv gz",
-            "tip": "Variance to plan, %"
-          },
-          {
-            "t": "Var $ vs FC",
-            "tip": "Variance to forecast: Actual less Fcst"
-          },
-          {
-            "t": "Var % vs FC",
-            "tip": "Variance to forecast, %"
-          },
-          {
-            "t": "YoY $",
-            "tip": "Year over year, dollars: quarter to date actual less same period last year"
-          },
-          {
-            "t": "YoY %",
-            "c": "ge",
-            "tip": "Year over year, percent: quarter to date actual vs same period last year"
-          }
+          "Actual",
+          "Plan",
+          "Var $",
+          "Var %",
+          "Fcst",
+          "Var $",
+          "Var %",
+          "YoY %"
         ]
       },
       {
-        "label": "YTD",
         "cols": [
-          {
-            "t": "Actual",
-            "c": "gk"
-          },
-          {
-            "t": "Plan",
-            "c": "gp bs"
-          },
-          {
-            "t": "Fcst",
-            "tip": "Published or Working forecast, per the forecast selector"
-          },
-          {
-            "t": "Var $ vs PL",
-            "c": "gv bs",
-            "tip": "Variance to plan: Actual less Plan"
-          },
-          {
-            "t": "Var % vs PL",
-            "c": "gv gz",
-            "tip": "Variance to plan, %"
-          },
-          {
-            "t": "Var $ vs FC",
-            "tip": "Variance to forecast: Actual less Fcst"
-          },
-          {
-            "t": "Var % vs FC",
-            "tip": "Variance to forecast, %"
-          },
-          {
-            "t": "YoY $",
-            "tip": "Year over year, dollars: year to date actual less same period last year"
-          },
-          {
-            "t": "YoY %",
-            "c": "ge",
-            "tip": "Year over year, percent: year to date actual vs same period last year"
-          }
-        ]
+          "Actual",
+          "Plan",
+          "Var $",
+          "Var %",
+          "YoY %"
+        ],
+        "label": "QTD"
       },
       {
-        "label": "FY",
         "cols": [
-          {
-            "t": "Fcst",
-            "c": "gk",
-            "tip": "Full-year outlook: YTD actual plus rest-of-year forecast"
-          },
-          {
-            "t": "Plan",
-            "c": "gp bs"
-          },
-          {
-            "t": "Fcst",
-            "tip": "Published or Working forecast, per the forecast selector"
-          },
-          {
-            "t": "Var $ vs PL",
-            "c": "gv bs",
-            "tip": "Variance to plan: Fcst less Plan"
-          },
-          {
-            "t": "Var % vs PL",
-            "c": "gv gz",
-            "tip": "Variance to plan, %"
-          },
-          {
-            "t": "Var $ vs FC",
-            "tip": "Variance to forecast: Fcst less Fcst"
-          },
-          {
-            "t": "Var % vs FC",
-            "tip": "Variance to forecast, %"
-          },
-          {
-            "t": "YoY $",
-            "tip": "Year over year, dollars: full year forecast less last year actual"
-          },
-          {
-            "t": "YoY %",
-            "c": "ge",
-            "tip": "Year over year, percent: full year forecast vs last year actual"
-          }
+          "Actual",
+          "Plan",
+          "Var $",
+          "Var %",
+          "% of FY plan achieved",
+          "YoY %"
         ],
-        "title": "Full year (latest forecast vs plan)"
+        "label": "YTD"
+      },
+      {
+        "cols": [
+          "Fcst",
+          "Plan",
+          "Var $",
+          "Var %",
+          "Still to deliver (FY plan - YTD)",
+          "Growth needed vs YTD run-rate",
+          "YoY %"
+        ],
+        "title": "Rest of year (FY less YTD)",
+        "label": "ROY"
+      },
+      {
+        "cols": [
+          "Fcst",
+          "Plan",
+          "Var $",
+          "Var %",
+          "YoY %"
+        ],
+        "title": "Full year (latest forecast vs plan)",
+        "label": "FY"
       }
-    ],
+    ]
+  },
+  "wpTimeView": {
     "rows": [
       {
-        "id": "iss",
         "parent": "",
-        "kind": "xk-bold",
-        "lvl": 0,
-        "label": "Income Summary Sales",
         "cells": [
           "18,419.6",
           "17,168.0",
@@ -2507,15 +1869,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+7.3%",
-            "fav"
-          ],
-          [
             "+629.2",
-            "fav"
-          ],
-          [
-            "+3.5%",
             "fav"
           ],
           [
@@ -2534,15 +1888,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+6.3%",
-            "fav"
-          ],
-          [
             "+1,591.7",
-            "fav"
-          ],
-          [
-            "+3.0%",
             "fav"
           ],
           [
@@ -2561,15 +1907,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+6.3%",
-            "fav"
-          ],
-          [
             "+1,591.7",
-            "fav"
-          ],
-          [
-            "+3.0%",
             "fav"
           ],
           [
@@ -2588,15 +1926,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+4.5%",
-            "fav"
-          ],
-          [
             "+4,564.3",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -2608,134 +1938,15 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "btn": true,
-        "open": true
-      },
-      {
-        "id": "nnb",
-        "parent": "iss",
-        "kind": "xk-parent",
-        "lvl": 1,
-        "label": "Net New Business",
-        "cells": [
-          "4,828.5",
-          "4,113.2",
-          "4,470.8",
-          [
-            "+715.3",
-            "fav"
-          ],
-          [
-            "+17.4%",
-            "fav"
-          ],
-          [
-            "+357.7",
-            "fav"
-          ],
-          [
-            "+8.0%",
-            "fav"
-          ],
-          [
-            "+386.5",
-            "fav"
-          ],
-          [
-            "+8.7%",
-            "fav"
-          ],
-          "14,292.4",
-          "12,339.5",
-          "13,511.2",
-          [
-            "+1,952.9",
-            "fav"
-          ],
-          [
-            "+15.8%",
-            "fav"
-          ],
-          [
-            "+781.2",
-            "fav"
-          ],
-          [
-            "+5.8%",
-            "fav"
-          ],
-          [
-            "+1,070.9",
-            "fav"
-          ],
-          [
-            "+8.1%",
-            "fav"
-          ],
-          "14,292.4",
-          "12,339.5",
-          "13,511.2",
-          [
-            "+1,952.9",
-            "fav"
-          ],
-          [
-            "+15.8%",
-            "fav"
-          ],
-          [
-            "+781.2",
-            "fav"
-          ],
-          [
-            "+5.8%",
-            "fav"
-          ],
-          [
-            "+1,070.9",
-            "fav"
-          ],
-          [
-            "+8.1%",
-            "fav"
-          ],
-          "54,529.9",
-          "49,358.0",
-          "52,461.1",
-          [
-            "+5,171.9",
-            "fav"
-          ],
-          [
-            "+10.5%",
-            "fav"
-          ],
-          [
-            "+2,068.8",
-            "fav"
-          ],
-          [
-            "+3.9%",
-            "fav"
-          ],
-          [
-            "+4,179.1",
-            "fav"
-          ],
-          [
-            "+8.3%",
-            "fav"
-          ]
-        ],
-        "btn": true,
-        "open": true
+        "label": "Income Summary Sales",
+        "lvl": 0,
+        "kind": "xk-tbold",
+        "id": "iss"
       },
       {
         "id": "starts",
-        "parent": "nnb",
         "kind": "xk-child",
-        "lvl": 2,
-        "label": "Starts Dollars",
+        "lvl": 0,
         "cells": [
           "13,591.3",
           "13,054.8",
@@ -2745,15 +1956,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+4.1%",
-            "fav"
-          ],
-          [
             "+268.3",
-            "fav"
-          ],
-          [
-            "+2.0%",
             "fav"
           ],
           [
@@ -2772,15 +1975,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.7%",
-            "fav"
-          ],
-          [
             "+426.3",
-            "fav"
-          ],
-          [
-            "+1.1%",
             "fav"
           ],
           [
@@ -2799,15 +1994,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.7%",
-            "fav"
-          ],
-          [
             "+426.3",
-            "fav"
-          ],
-          [
-            "+1.1%",
             "fav"
           ],
           [
@@ -2826,15 +2013,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.2%",
-            "fav"
-          ],
-          [
             "+1,392.0",
-            "fav"
-          ],
-          [
-            "+0.9%",
             "fav"
           ],
           [
@@ -2845,14 +2024,11 @@ window.NAS_DATA = {
             "+9.1%",
             "fav"
           ]
-        ]
+        ],
+        "label": "Starts Dollars",
+        "parent": ""
       },
       {
-        "id": "losses",
-        "parent": "nnb",
-        "kind": "xk-child",
-        "lvl": 2,
-        "label": "Loss Dollars",
         "cells": [
           "8,703.8",
           "8,493.2",
@@ -2862,15 +2038,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(126.3)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -2889,15 +2057,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+113.4",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -2916,15 +2076,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+113.4",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -2943,15 +2095,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+568.3",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -2962,13 +2106,99 @@ window.NAS_DATA = {
             "+7.9%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Loss Dollars",
+        "parent": "",
+        "kind": "xk-child",
+        "lvl": 0,
+        "id": "losses"
       },
       {
-        "id": "ret",
-        "parent": "iss",
-        "kind": "xk-child",
-        "lvl": 1,
+        "id": "nnb",
+        "parent": "",
+        "cells": [
+          "4,828.5",
+          "4,113.2",
+          "4,470.8",
+          [
+            "+715.3",
+            "fav"
+          ],
+          [
+            "+357.7",
+            "fav"
+          ],
+          [
+            "+386.5",
+            "fav"
+          ],
+          [
+            "+8.7%",
+            "fav"
+          ],
+          "14,292.4",
+          "12,339.5",
+          "13,511.2",
+          [
+            "+1,952.9",
+            "fav"
+          ],
+          [
+            "+781.2",
+            "fav"
+          ],
+          [
+            "+1,070.9",
+            "fav"
+          ],
+          [
+            "+8.1%",
+            "fav"
+          ],
+          "14,292.4",
+          "12,339.5",
+          "13,511.2",
+          [
+            "+1,952.9",
+            "fav"
+          ],
+          [
+            "+781.2",
+            "fav"
+          ],
+          [
+            "+1,070.9",
+            "fav"
+          ],
+          [
+            "+8.1%",
+            "fav"
+          ],
+          "54,529.9",
+          "49,358.0",
+          "52,461.1",
+          [
+            "+5,171.9",
+            "fav"
+          ],
+          [
+            "+2,068.8",
+            "fav"
+          ],
+          [
+            "+4,179.1",
+            "fav"
+          ],
+          [
+            "+8.3%",
+            "fav"
+          ]
+        ],
+        "label": "Net New Business",
+        "lvl": 0,
+        "kind": "xk-child"
+      },
+      {
         "label": "Retention %",
         "cells": [
           "91.4%",
@@ -2978,12 +2208,10 @@ window.NAS_DATA = {
             "+49 bps",
             "fav"
           ],
-          "-",
           [
             "+34 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+91 bps",
@@ -2996,12 +2224,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -3014,12 +2240,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -3032,26 +2256,25 @@ window.NAS_DATA = {
             "+12 bps",
             "fav"
           ],
-          "-",
           [
             "+8 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+88 bps",
             "fav"
           ]
         ],
-        "nu": true
-      },
-      {
-        "id": "rev",
         "parent": "",
         "kind": "xk-bold",
         "lvl": 0,
-        "label": "Revenue",
+        "nu": true,
+        "id": "ret"
+      },
+      {
+        "kind": "xk-bold",
+        "lvl": 0,
         "cells": [
           "107,300.0",
           "103,723.3",
@@ -3061,15 +2284,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.4%",
-            "fav"
-          ],
-          [
             "+1,788.3",
-            "fav"
-          ],
-          [
-            "+1.7%",
             "fav"
           ],
           [
@@ -3088,15 +2303,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+2,575.2",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -3115,15 +2322,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+2,575.2",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -3142,15 +2341,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.8%",
-            "fav"
-          ],
-          [
             "+9,013.2",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -3162,15 +2353,16 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
+        "label": "Revenue",
+        "parent": "",
+        "open": true,
         "btn": true,
-        "open": true
+        "id": "rev"
       },
       {
-        "id": "proc",
-        "parent": "rev",
-        "kind": "xk-child",
         "lvl": 1,
-        "label": "Proc Revenue",
+        "kind": "xk-child",
+        "parent": "rev",
         "cells": [
           "98,179.5",
           "94,906.8",
@@ -3180,15 +2372,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.4%",
-            "fav"
-          ],
-          [
             "+1,636.3",
-            "fav"
-          ],
-          [
-            "+1.7%",
             "fav"
           ],
           [
@@ -3207,15 +2391,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+2,356.3",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -3234,15 +2410,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+2,356.3",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -3261,15 +2429,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.8%",
-            "fav"
-          ],
-          [
             "+8,247.1",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -3280,14 +2440,15 @@ window.NAS_DATA = {
             "+6.3%",
             "fav"
           ]
-        ]
+        ],
+        "label": "Proc Revenue",
+        "id": "proc"
       },
       {
-        "id": "nproc",
-        "parent": "rev",
-        "kind": "xk-child",
         "lvl": 1,
-        "label": "Non Processing Revenue (total Rev minus Processing)",
+        "kind": "xk-child",
+        "parent": "rev",
+        "label": "Non Processing Revenue",
         "cells": [
           "9,120.5",
           "8,816.5",
@@ -3297,15 +2458,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.4%",
-            "fav"
-          ],
-          [
             "+152.0",
-            "fav"
-          ],
-          [
-            "+1.7%",
             "fav"
           ],
           [
@@ -3324,15 +2477,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+218.9",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -3351,15 +2496,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+218.9",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -3378,15 +2515,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.8%",
-            "fav"
-          ],
-          [
             "+766.1",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -3397,13 +2526,13 @@ window.NAS_DATA = {
             "+6.3%",
             "fav"
           ]
-        ]
+        ],
+        "id": "nproc"
       },
       {
-        "id": "bexp",
-        "parent": "",
-        "kind": "xk-ital",
         "lvl": 1,
+        "kind": "xk-ital",
+        "parent": "",
         "label": "Base Expense",
         "cells": [
           "51,557.6",
@@ -3414,15 +2543,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(748.4)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -3441,15 +2562,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+671.9",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3468,15 +2581,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+671.9",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3495,15 +2600,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+3,366.2",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -3515,15 +2612,15 @@ window.NAS_DATA = {
             "unf"
           ]
         ],
+        "open": true,
         "btn": true,
-        "open": true
+        "id": "bexp"
       },
       {
         "id": "bemp",
-        "parent": "bexp",
-        "kind": "xk-child",
         "lvl": 2,
-        "label": "Employee Related Field Op Exp",
+        "kind": "xk-child",
+        "parent": "bexp",
         "cells": [
           "36,090.3",
           "35,217.2",
@@ -3533,15 +2630,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(523.9)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -3560,15 +2649,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+470.3",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3587,15 +2668,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+470.3",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3614,15 +2687,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+2,356.3",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -3633,14 +2698,14 @@ window.NAS_DATA = {
             "+7.9%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Employee Related Field Op Exp"
       },
       {
         "id": "bnon",
-        "parent": "bexp",
-        "kind": "xk-child",
         "lvl": 2,
-        "label": "Non Employee Related Field Op Exp",
+        "kind": "xk-child",
+        "parent": "bexp",
         "cells": [
           "15,467.3",
           "15,093.1",
@@ -3650,15 +2715,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(224.5)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -3677,15 +2734,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+201.6",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3704,15 +2753,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+201.6",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3731,15 +2772,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+1,009.9",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -3750,14 +2783,16 @@ window.NAS_DATA = {
             "+7.9%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Non Employee Field Op Exp"
       },
       {
+        "btn": true,
         "id": "iexp",
-        "parent": "",
-        "kind": "xk-ital",
+        "open": true,
         "lvl": 1,
-        "label": "Implementation Expense",
+        "kind": "xk-ital",
+        "parent": "",
         "cells": [
           "3,880.7",
           "3,786.8",
@@ -3767,15 +2802,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(56.3)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -3794,15 +2821,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+50.6",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3821,15 +2840,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+50.6",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3848,15 +2859,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+253.4",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -3868,15 +2871,13 @@ window.NAS_DATA = {
             "unf"
           ]
         ],
-        "btn": true,
-        "open": true
+        "label": "Implementation Expense"
       },
       {
+        "lvl": 2,
+        "kind": "xk-child",
         "id": "iemp",
         "parent": "iexp",
-        "kind": "xk-child",
-        "lvl": 2,
-        "label": "Employee Related Field Op Exp",
         "cells": [
           "2,716.5",
           "2,650.8",
@@ -3886,15 +2887,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(39.4)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -3913,15 +2906,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+35.4",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3940,15 +2925,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+35.4",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -3967,15 +2944,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+177.4",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -3986,14 +2955,15 @@ window.NAS_DATA = {
             "+7.9%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Employee Related Field Op Exp"
       },
       {
         "id": "inon",
-        "parent": "iexp",
-        "kind": "xk-child",
         "lvl": 2,
-        "label": "Non Employee Related Field Op Exp",
+        "kind": "xk-child",
+        "parent": "iexp",
+        "label": "Non Employee Field Op Exp",
         "cells": [
           "1,164.2",
           "1,136.0",
@@ -4003,15 +2973,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(16.9)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -4030,15 +2992,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+15.2",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4057,15 +3011,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+15.2",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4084,15 +3030,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+76.0",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -4106,11 +3044,7 @@ window.NAS_DATA = {
         ]
       },
       {
-        "id": "fexp",
         "parent": "",
-        "kind": "xk-bold",
-        "lvl": 0,
-        "label": "Field Operating Expense",
         "cells": [
           "55,438.3",
           "54,097.1",
@@ -4120,15 +3054,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(804.7)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -4147,15 +3073,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+722.5",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4174,15 +3092,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+722.5",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4201,15 +3111,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+3,619.6",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -4221,15 +3123,14 @@ window.NAS_DATA = {
             "unf"
           ]
         ],
-        "btn": true,
-        "open": true
+        "label": "Field Operating Expense",
+        "lvl": 0,
+        "kind": "xk-bold",
+        "open": true,
+        "id": "fexp",
+        "btn": true
       },
       {
-        "id": "femp",
-        "parent": "fexp",
-        "kind": "xk-child",
-        "lvl": 1,
-        "label": "Employee Related Field Op Exp",
         "cells": [
           "38,806.8",
           "37,868.0",
@@ -4239,15 +3140,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(563.3)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -4266,15 +3159,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+505.7",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4293,15 +3178,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+505.7",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4320,15 +3197,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+2,533.7",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -4339,14 +3208,18 @@ window.NAS_DATA = {
             "+7.9%",
             "unf"
           ]
-        ]
-      },
-      {
-        "id": "fnon",
+        ],
+        "label": "Employee Related Field Op Exp",
         "parent": "fexp",
         "kind": "xk-child",
         "lvl": 1,
-        "label": "Non Employee Related Field Op Exp",
+        "id": "femp"
+      },
+      {
+        "lvl": 1,
+        "kind": "xk-child",
+        "id": "fnon",
+        "parent": "fexp",
         "cells": [
           "16,631.5",
           "16,229.1",
@@ -4356,15 +3229,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.5%",
-            "unf"
-          ],
-          [
             "(241.4)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -4383,15 +3248,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+216.8",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4410,15 +3267,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.1%",
-            "unf"
-          ],
-          [
             "+216.8",
-            "unf"
-          ],
-          [
-            "+0.4%",
             "unf"
           ],
           [
@@ -4437,15 +3286,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.4%",
-            "unf"
-          ],
-          [
             "+1,085.9",
-            "unf"
-          ],
-          [
-            "+0.6%",
             "unf"
           ],
           [
@@ -4456,14 +3297,11 @@ window.NAS_DATA = {
             "+7.9%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Non Employee Field Op Exp"
       },
       {
         "id": "fnoi",
-        "parent": "",
-        "kind": "xk-bold",
-        "lvl": 0,
-        "label": "Field Operating NOI",
         "cells": [
           "51,861.7",
           "49,626.3",
@@ -4473,15 +3311,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+4.5%",
-            "fav"
-          ],
-          [
             "+1,341.2",
-            "fav"
-          ],
-          [
-            "+2.7%",
             "fav"
           ],
           [
@@ -4500,15 +3330,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.1%",
-            "fav"
-          ],
-          [
             "+1,852.7",
-            "fav"
-          ],
-          [
-            "+1.2%",
             "fav"
           ],
           [
@@ -4527,15 +3349,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.1%",
-            "fav"
-          ],
-          [
             "+1,852.7",
-            "fav"
-          ],
-          [
-            "+1.2%",
             "fav"
           ],
           [
@@ -4554,15 +3368,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.3%",
-            "fav"
-          ],
-          [
             "+5,393.6",
-            "fav"
-          ],
-          [
-            "+0.9%",
             "fav"
           ],
           [
@@ -4573,11 +3379,13 @@ window.NAS_DATA = {
             "+5.0%",
             "fav"
           ]
-        ]
+        ],
+        "label": "Field Operating NOI",
+        "parent": "",
+        "kind": "xk-bold",
+        "lvl": 0
       },
       {
-        "id": "fnoim",
-        "parent": "",
         "kind": "xk-bold",
         "lvl": 0,
         "label": "Field Operating NOI Margin %",
@@ -4589,12 +3397,10 @@ window.NAS_DATA = {
             "+49 bps",
             "fav"
           ],
-          "-",
           [
             "+34 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+91 bps",
@@ -4607,12 +3413,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -4625,12 +3429,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -4643,26 +3445,22 @@ window.NAS_DATA = {
             "+12 bps",
             "fav"
           ],
-          "-",
           [
             "+8 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+88 bps",
             "fav"
           ]
         ],
-        "nu": true
+        "parent": "",
+        "nu": true,
+        "id": "fnoim"
       },
       {
         "id": "sh",
-        "parent": "",
-        "kind": "xk-ital",
-        "lvl": 0,
-        "label": "Allocations",
         "cells": [
           "19,671.7",
           "20,744.7",
@@ -4672,15 +3470,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+5.2%",
-            "fav"
-          ],
-          [
             "+643.8",
-            "fav"
-          ],
-          [
-            "+3.1%",
             "fav"
           ],
           [
@@ -4699,15 +3489,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+6.4%",
-            "fav"
-          ],
-          [
             "(1,602.4)",
-            "fav"
-          ],
-          [
-            "−2.7%",
             "fav"
           ],
           [
@@ -4726,15 +3508,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+6.4%",
-            "fav"
-          ],
-          [
             "(1,602.4)",
-            "fav"
-          ],
-          [
-            "−2.7%",
             "fav"
           ],
           [
@@ -4753,15 +3527,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.5%",
-            "fav"
-          ],
-          [
             "(3,533.8)",
-            "fav"
-          ],
-          [
-            "−1.5%",
             "fav"
           ],
           [
@@ -4772,11 +3538,14 @@ window.NAS_DATA = {
             "+2.7%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Allocations",
+        "parent": "",
+        "kind": "xk-ital",
+        "lvl": 0
       },
       {
         "id": "nde",
-        "parent": "",
         "kind": "xk-ital",
         "lvl": 0,
         "label": "NDE",
@@ -4789,15 +3558,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−2.6%",
-            "unf"
-          ],
-          [
             "(107.3)",
-            "unf"
-          ],
-          [
-            "−1.5%",
             "unf"
           ],
           [
@@ -4816,15 +3577,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.2%",
-            "unf"
-          ],
-          [
             "+100.2",
-            "unf"
-          ],
-          [
-            "+0.5%",
             "unf"
           ],
           [
@@ -4843,15 +3596,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.2%",
-            "unf"
-          ],
-          [
             "+100.2",
-            "unf"
-          ],
-          [
-            "+0.5%",
             "unf"
           ],
           [
@@ -4870,15 +3615,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−1.3%",
-            "unf"
-          ],
-          [
             "+422.0",
-            "unf"
-          ],
-          [
-            "+0.5%",
             "unf"
           ],
           [
@@ -4889,11 +3626,12 @@ window.NAS_DATA = {
             "+8.8%",
             "unf"
           ]
-        ]
+        ],
+        "parent": ""
       },
       {
         "id": "ndep",
-        "parent": "",
+        "nu": true,
         "kind": "xk-ital",
         "lvl": 0,
         "label": "NDE%",
@@ -4905,12 +3643,10 @@ window.NAS_DATA = {
             "+49 bps",
             "fav"
           ],
-          "-",
           [
             "+34 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+91 bps",
@@ -4923,12 +3659,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -4941,12 +3675,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -4959,26 +3691,22 @@ window.NAS_DATA = {
             "+12 bps",
             "fav"
           ],
-          "-",
           [
             "+8 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+88 bps",
             "fav"
           ]
         ],
-        "nu": true
+        "parent": ""
       },
       {
         "id": "tot",
-        "parent": "",
-        "kind": "xk-tbold",
+        "kind": "xk-ital",
         "lvl": 0,
-        "label": "Total Expenses",
         "cells": [
           "82,263.3",
           "81,816.3",
@@ -4988,15 +3716,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−0.5%",
-            "unf"
-          ],
-          [
             "(268.2)",
-            "unf"
-          ],
-          [
-            "−0.3%",
             "unf"
           ],
           [
@@ -5015,15 +3735,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+0.8%",
-            "fav"
-          ],
-          [
             "(779.7)",
-            "fav"
-          ],
-          [
-            "−0.3%",
             "fav"
           ],
           [
@@ -5042,15 +3754,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+0.8%",
-            "fav"
-          ],
-          [
             "(779.7)",
-            "fav"
-          ],
-          [
-            "−0.3%",
             "fav"
           ],
           [
@@ -5069,15 +3773,7 @@ window.NAS_DATA = {
             "unf"
           ],
           [
-            "−0.1%",
-            "unf"
-          ],
-          [
             "+507.9",
-            "unf"
-          ],
-          [
-            "+0.1%",
             "unf"
           ],
           [
@@ -5088,14 +3784,11 @@ window.NAS_DATA = {
             "+5.3%",
             "unf"
           ]
-        ]
+        ],
+        "label": "Total Expenses",
+        "parent": ""
       },
       {
-        "id": "noi",
-        "parent": "",
-        "kind": "xk-bold",
-        "lvl": 0,
-        "label": "NOI",
         "cells": [
           "25,036.7",
           "21,907.1",
@@ -5105,15 +3798,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+14.3%",
-            "fav"
-          ],
-          [
             "+1,877.8",
-            "fav"
-          ],
-          [
-            "+8.6%",
             "fav"
           ],
           [
@@ -5132,15 +3817,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+12.8%",
-            "fav"
-          ],
-          [
             "+3,354.9",
-            "fav"
-          ],
-          [
-            "+4.7%",
             "fav"
           ],
           [
@@ -5159,15 +3836,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+12.8%",
-            "fav"
-          ],
-          [
             "+3,354.9",
-            "fav"
-          ],
-          [
-            "+4.7%",
             "fav"
           ],
           [
@@ -5186,15 +3855,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+8.1%",
-            "fav"
-          ],
-          [
             "+8,505.3",
-            "fav"
-          ],
-          [
-            "+3.1%",
             "fav"
           ],
           [
@@ -5205,13 +3866,16 @@ window.NAS_DATA = {
             "+4.8%",
             "fav"
           ]
-        ]
+        ],
+        "label": "NOI",
+        "id": "noi",
+        "parent": "",
+        "kind": "xk-bold",
+        "lvl": 0
       },
       {
         "id": "noim",
-        "parent": "",
-        "kind": "xk-bold",
-        "lvl": 0,
+        "nu": true,
         "label": "NOI Margin %",
         "cells": [
           "23.3%",
@@ -5221,12 +3885,10 @@ window.NAS_DATA = {
             "+221 bps",
             "fav"
           ],
-          "-",
           [
             "+137 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+69 bps",
@@ -5239,12 +3901,10 @@ window.NAS_DATA = {
             "+198 bps",
             "fav"
           ],
-          "-",
           [
             "+80 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+68 bps",
@@ -5257,12 +3917,10 @@ window.NAS_DATA = {
             "+198 bps",
             "fav"
           ],
-          "-",
           [
             "+80 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+68 bps",
@@ -5275,35 +3933,27 @@ window.NAS_DATA = {
             "+100 bps",
             "fav"
           ],
-          "-",
           [
             "+40 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+67 bps",
             "fav"
           ]
         ],
-        "nu": true
+        "parent": "",
+        "kind": "xk-bold",
+        "lvl": 0
       },
       {
         "id": "hdr2",
-        "parent": "",
-        "kind": "xk-total",
         "lvl": 0,
-        "label": "Staffing Related <span class=\"wp-varlbl\"><span>· Variance: Higher / (Lower)</span></span>",
+        "kind": "xk-total",
+        "parent": "",
+        "label": "Staffing <span class=\"wp-varlbl\"><span>· Variance: Higher / (Lower)</span></span>",
         "cells": [
-          "",
-          "",
-          "",
-          "",
-          "",
-          "",
-          "",
-          "",
           "",
           "",
           "",
@@ -5335,11 +3985,8 @@ window.NAS_DATA = {
         ]
       },
       {
-        "id": "hc",
-        "parent": "",
         "kind": "xk-bold",
         "lvl": 0,
-        "label": "Headcount (Ending)",
         "cells": [
           "10,420",
           "10,084",
@@ -5349,15 +3996,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+224",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -5376,15 +4015,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+80",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5403,15 +4034,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+80",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5430,15 +4053,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+54",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -5450,16 +4065,17 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
+        "label": "Headcount (Ending)",
+        "parent": "",
         "btn": true,
+        "id": "hc",
         "open": true,
         "nu": true
       },
       {
         "id": "hcb",
+        "nu": true,
         "parent": "hc",
-        "kind": "xk-child",
-        "lvl": 1,
-        "label": "Headcount (Ending) Base",
         "cells": [
           "9,691",
           "9,378",
@@ -5469,15 +4085,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+208",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -5496,15 +4104,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+74",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5523,15 +4123,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+74",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5550,15 +4142,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+50",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -5570,14 +4154,16 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "label": "HC Base",
+        "lvl": 1,
+        "kind": "xk-child"
       },
       {
         "id": "hci",
-        "parent": "hc",
-        "kind": "xk-child",
+        "nu": true,
         "lvl": 1,
-        "label": "Headcount (Ending) Implementation",
+        "kind": "xk-child",
+        "parent": "hc",
         "cells": [
           "729",
           "706",
@@ -5587,15 +4173,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+16",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -5614,15 +4192,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+6",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5641,15 +4211,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+6",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5668,15 +4230,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+4",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -5688,14 +4242,13 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "label": "HC Implementation"
       },
       {
+        "nu": true,
+        "open": true,
         "id": "fte",
-        "parent": "",
-        "kind": "xk-bold",
-        "lvl": 0,
-        "label": "FTE's (Average)",
+        "btn": true,
         "cells": [
           "9,979",
           "9,657",
@@ -5705,15 +4258,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+215",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -5732,15 +4277,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+76",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5759,15 +4296,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+76",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5786,15 +4315,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+52",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -5806,16 +4327,15 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "btn": true,
-        "open": true,
-        "nu": true
+        "label": "FTE's (Average)",
+        "parent": "",
+        "kind": "xk-bold",
+        "lvl": 0
       },
       {
-        "id": "fteb",
-        "parent": "fte",
-        "kind": "xk-child",
         "lvl": 1,
-        "label": "FTE's (Average) Base",
+        "kind": "xk-child",
+        "parent": "fte",
         "cells": [
           "9,280",
           "8,981",
@@ -5825,15 +4345,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+200",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -5852,15 +4364,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+71",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5879,15 +4383,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+71",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5906,15 +4402,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+48",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -5926,14 +4414,15 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "label": "FTE's Base",
+        "nu": true,
+        "id": "fteb"
       },
       {
-        "id": "ftei",
-        "parent": "fte",
-        "kind": "xk-child",
         "lvl": 1,
-        "label": "FTE's (Average) Implementation",
+        "kind": "xk-child",
+        "parent": "fte",
+        "label": "FTE's Implementation",
         "cells": [
           "699",
           "676",
@@ -5943,15 +4432,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+15",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -5970,15 +4451,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+5",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -5997,15 +4470,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+5",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6024,15 +4489,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+4",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -6044,11 +4501,14 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "nu": true,
+        "id": "ftei"
       },
       {
+        "btn": true,
         "id": "offfte",
-        "parent": "",
+        "open": true,
+        "nu": true,
         "kind": "xk-bold",
         "lvl": 0,
         "label": "FTE's Offshore (Average)",
@@ -6061,15 +4521,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+73",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -6088,15 +4540,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+12",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6115,15 +4559,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+12",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6142,15 +4578,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+4",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -6162,16 +4590,13 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "btn": true,
-        "open": true,
-        "nu": true
+        "parent": ""
       },
       {
-        "id": "fftb",
-        "parent": "offfte",
-        "kind": "xk-child",
         "lvl": 1,
-        "label": "FTE's Offshore (Average) Base",
+        "kind": "xk-child",
+        "parent": "offfte",
+        "label": "FTE's Offshore Base",
         "cells": [
           "2,413",
           "2,291",
@@ -6181,15 +4606,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+68",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -6208,15 +4625,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+11",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6235,15 +4644,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+11",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6262,15 +4663,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+4",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -6282,14 +4675,16 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
+        "id": "fftb",
         "nu": true
       },
       {
         "id": "ffti",
-        "parent": "offfte",
-        "kind": "xk-child",
+        "nu": true,
         "lvl": 1,
-        "label": "FTE's Offshore (Average) Implementation",
+        "kind": "xk-child",
+        "parent": "offfte",
+        "label": "FTE's Offshore Implementation",
         "cells": [
           "182",
           "172",
@@ -6299,15 +4694,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+5",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -6326,15 +4713,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+1",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6353,15 +4732,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+1",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6380,15 +4751,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+0",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -6399,12 +4762,9 @@ window.NAS_DATA = {
             "+4.7%",
             "fav"
           ]
-        ],
-        "nu": true
+        ]
       },
       {
-        "id": "off",
-        "parent": "",
         "kind": "xk-ital",
         "lvl": 0,
         "label": "% Offshore",
@@ -6416,12 +4776,10 @@ window.NAS_DATA = {
             "+49 bps",
             "fav"
           ],
-          "-",
           [
             "+34 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+91 bps",
@@ -6434,12 +4792,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -6452,12 +4808,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -6470,25 +4824,25 @@ window.NAS_DATA = {
             "+12 bps",
             "fav"
           ],
-          "-",
           [
             "+8 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+88 bps",
             "fav"
           ]
         ],
-        "btn": true,
+        "parent": "",
         "open": true,
-        "nu": true
+        "nu": true,
+        "btn": true,
+        "id": "off"
       },
       {
+        "nu": true,
         "id": "offb",
-        "parent": "off",
         "kind": "xk-child",
         "lvl": 1,
         "label": "% Offshore Base",
@@ -6500,12 +4854,10 @@ window.NAS_DATA = {
             "+49 bps",
             "fav"
           ],
-          "-",
           [
             "+34 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+91 bps",
@@ -6518,12 +4870,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -6536,12 +4886,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -6554,25 +4902,20 @@ window.NAS_DATA = {
             "+12 bps",
             "fav"
           ],
-          "-",
           [
             "+8 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+88 bps",
             "fav"
           ]
         ],
-        "nu": true
+        "parent": "off"
       },
       {
-        "id": "offi",
         "parent": "off",
-        "kind": "xk-child",
-        "lvl": 1,
         "label": "% Offshore Implementation",
         "cells": [
           "26.0%",
@@ -6582,12 +4925,10 @@ window.NAS_DATA = {
             "+49 bps",
             "fav"
           ],
-          "-",
           [
             "+34 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+91 bps",
@@ -6600,12 +4941,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -6618,12 +4957,10 @@ window.NAS_DATA = {
             "+36 bps",
             "fav"
           ],
-          "-",
           [
             "+16 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+94 bps",
@@ -6636,26 +4973,64 @@ window.NAS_DATA = {
             "+12 bps",
             "fav"
           ],
-          "-",
           [
             "+8 bps",
             "fav"
           ],
-          "-",
           "-",
           [
             "+88 bps",
             "fav"
           ]
         ],
-        "nu": true
+        "lvl": 1,
+        "kind": "xk-child",
+        "nu": true,
+        "id": "offi"
       },
       {
-        "id": "cli",
+        "id": "hdr3",
         "parent": "",
+        "kind": "xk-total",
+        "lvl": 0,
+        "label": "Other Metrics",
+        "cells": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "nu": true,
+        "id": "cli",
         "kind": "xk-bold",
         "lvl": 0,
-        "label": "Clients (000's) Avg",
+        "label": "Clients (Average)",
         "cells": [
           "780.0",
           "754.9",
@@ -6665,15 +5040,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.3%",
-            "fav"
-          ],
-          [
             "+16.8",
-            "fav"
-          ],
-          [
-            "+2.2%",
             "fav"
           ],
           [
@@ -6692,15 +5059,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+6.0",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6719,15 +5078,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.0%",
-            "fav"
-          ],
-          [
             "+6.0",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6746,15 +5097,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.3%",
-            "fav"
-          ],
-          [
             "+4.1",
-            "fav"
-          ],
-          [
-            "+0.5%",
             "fav"
           ],
           [
@@ -6766,14 +5109,13 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "parent": ""
       },
       {
         "id": "rpc",
-        "parent": "",
+        "nu": true,
         "kind": "xk-ital",
         "lvl": 0,
-        "label": "Revenue per Client",
         "cells": [
           "137.6",
           "133.0",
@@ -6783,15 +5125,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.4%",
-            "fav"
-          ],
-          [
             "+2.3",
-            "fav"
-          ],
-          [
-            "+1.7%",
             "fav"
           ],
           [
@@ -6810,15 +5144,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+1.1",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6837,15 +5163,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+1.1",
-            "fav"
-          ],
-          [
-            "+0.8%",
             "fav"
           ],
           [
@@ -6864,15 +5182,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.8%",
-            "fav"
-          ],
-          [
             "+1.0",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -6884,14 +5194,15 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "label": "Revenue per Client (000's)",
+        "parent": ""
       },
       {
+        "nu": true,
         "id": "rpf",
-        "parent": "",
-        "kind": "xk-ital",
         "lvl": 0,
-        "label": "Revenue per FTE",
+        "kind": "xk-ital",
+        "parent": "",
         "cells": [
           "10.8",
           "10.5",
@@ -6901,15 +5212,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+3.4%",
-            "fav"
-          ],
-          [
             "+0.2",
-            "fav"
-          ],
-          [
-            "+1.7%",
             "fav"
           ],
           [
@@ -6928,15 +5231,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+0.1",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -6955,15 +5250,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+2.1%",
-            "fav"
-          ],
-          [
             "+0.1",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -6982,15 +5269,7 @@ window.NAS_DATA = {
             "fav"
           ],
           [
-            "+1.8%",
-            "fav"
-          ],
-          [
             "+0.1",
-            "fav"
-          ],
-          [
-            "+0.7%",
             "fav"
           ],
           [
@@ -7002,104 +5281,329 @@ window.NAS_DATA = {
             "fav"
           ]
         ],
-        "nu": true
+        "label": "Revenue per FTE (000's)"
       }
-    ]
+    ],
+    "groups": [
+      {
+        "label": "Month (Sep)",
+        "cols": [
+          {
+            "t": "Actual",
+            "c": "gk"
+          },
+          {
+            "c": "gp bs",
+            "t": "Plan"
+          },
+          {
+            "t": "Fcst",
+            "tip": "Published or Working forecast, per the forecast selector"
+          },
+          {
+            "c": "gv bs",
+            "t": "Var Plan",
+            "tip": "Variance to plan: Actual less Plan"
+          },
+          {
+            "t": "Var Forecast",
+            "tip": "Variance to forecast: Actual less Fcst"
+          },
+          {
+            "tip": "Year over year, dollars: month actual less same period last year",
+            "t": "YoY $"
+          },
+          {
+            "tip": "Year over year, percent: month actual vs same period last year",
+            "c": "ge",
+            "t": "YoY %"
+          }
+        ],
+        "open": true
+      },
+      {
+        "label": "QTD",
+        "cols": [
+          {
+            "c": "gk",
+            "t": "Actual"
+          },
+          {
+            "t": "Plan",
+            "c": "gp bs"
+          },
+          {
+            "t": "Fcst",
+            "tip": "Published or Working forecast, per the forecast selector"
+          },
+          {
+            "t": "Var Plan",
+            "c": "gv bs",
+            "tip": "Variance to plan: Actual less Plan"
+          },
+          {
+            "tip": "Variance to forecast: Actual less Fcst",
+            "t": "Var Forecast"
+          },
+          {
+            "tip": "Year over year, dollars: quarter to date actual less same period last year",
+            "t": "YoY $"
+          },
+          {
+            "tip": "Year over year, percent: quarter to date actual vs same period last year",
+            "c": "ge",
+            "t": "YoY %"
+          }
+        ]
+      },
+      {
+        "cols": [
+          {
+            "t": "Actual",
+            "c": "gk"
+          },
+          {
+            "t": "Plan",
+            "c": "gp bs"
+          },
+          {
+            "tip": "Published or Working forecast, per the forecast selector",
+            "t": "Fcst"
+          },
+          {
+            "t": "Var Plan",
+            "c": "gv bs",
+            "tip": "Variance to plan: Actual less Plan"
+          },
+          {
+            "t": "Var Forecast",
+            "tip": "Variance to forecast: Actual less Fcst"
+          },
+          {
+            "t": "YoY $",
+            "tip": "Year over year, dollars: year to date actual less same period last year"
+          },
+          {
+            "c": "ge",
+            "t": "YoY %",
+            "tip": "Year over year, percent: year to date actual vs same period last year"
+          }
+        ],
+        "label": "YTD"
+      },
+      {
+        "cols": [
+          {
+            "tip": "Full-year outlook: YTD actual plus rest-of-year forecast",
+            "c": "gk",
+            "t": "Fcst"
+          },
+          {
+            "c": "gp bs",
+            "t": "Plan"
+          },
+          {
+            "t": "Fcst",
+            "tip": "Published or Working forecast, per the forecast selector"
+          },
+          {
+            "tip": "Variance to plan: Fcst less Plan",
+            "c": "gv bs",
+            "t": "Var Plan"
+          },
+          {
+            "t": "Var Forecast",
+            "tip": "Variance to forecast: Fcst less Fcst"
+          },
+          {
+            "t": "YoY $",
+            "tip": "Year over year, dollars: full year forecast less last year actual"
+          },
+          {
+            "t": "YoY %",
+            "c": "ge",
+            "tip": "Year over year, percent: full year forecast vs last year actual"
+          }
+        ],
+        "n": 5,
+        "title": "Full year (latest forecast vs plan)",
+        "label": "FY"
+      }
+    ],
+    "title": "P&amp;L POINT TO POINT VIEW ($K)"
   },
+  "kpis": [
+    {
+      "plan": "$103.7M",
+      "planVal": "$103.7M",
+      "label": "Revenue",
+      "tip": "<b>Revenue</b><br><b>How it's calculated</b><br>Recurring service revenue + Setup revenue + Other revenue. Var = Actual − Plan; Var % = Var ÷ Plan; YoY = (Actual ÷ same month last year) − 1",
+      "id": "hkpi-rev",
+      "var": [
+        "+$3.6M / +3.4%",
+        "fav"
+      ],
+      "href": "revenue_analysis_NAS_2.html",
+      "val": "$107.3M",
+      "yoy": [
+        "+5.9%",
+        "fav"
+      ],
+      "link": "Revenue Analysis",
+      "yoyPlan": [
+        "+3.7%",
+        "fav"
+      ]
+    },
+    {
+      "tip": "<b>NOI (EBIT)</b><br><b>How it's calculated</b><br>Total revenue − (Field expense + NDE + Shared service allocations). Margin = NOI ÷ Total revenue; margin Var in bps",
+      "var": [
+        "+$3.1M / +14.3%",
+        "fav"
+      ],
+      "yoyPlan": [
+        "+150 bps",
+        "fav"
+      ],
+      "link": "Expense Analysis",
+      "id": "hkpi-noi",
+      "planVal": "$21.9M",
+      "plan": "$21.9M",
+      "href": "expense_pl_NAS_2.html",
+      "label": "NOI",
+      "val": "$25.0M"
+    },
+    {
+      "val": "$16.6M",
+      "href": "sales_analysis_NAS_2.html",
+      "yoyPlan": [
+        "+2.5%",
+        "fav"
+      ],
+      "link": "Sales Analysis",
+      "yoy": [
+        "+4.1%",
+        "fav"
+      ],
+      "label": "Sales",
+      "planVal": "$16.1M",
+      "plan": "$16.1M",
+      "var": [
+        "+$0.5M / +3.3%",
+        "fav"
+      ],
+      "id": "hkpi-sales",
+      "tip": "<b>Sales (Bookings)</b><br><b>How it's calculated</b><br>Sum of the five NAS sales channels. Var = Actual − Plan; Var % = Var ÷ Plan"
+    },
+    {
+      "label": "Retention %",
+      "planVal": "92.0%",
+      "plan": "92.0%",
+      "var": [
+        "+40 bps",
+        "fav"
+      ],
+      "id": "hkpi-ret",
+      "tip": "<b>Retention %</b><br><b>How it's calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %",
+      "val": "92.4%",
+      "href": "sales_analysis_NAS_2.html",
+      "yoyPlan": [
+        "+10 bps",
+        "fav"
+      ],
+      "link": "Loss Analysis",
+      "yoy": [
+        "+20 bps",
+        "fav"
+      ]
+    },
+    {
+      "plan": "61,200",
+      "planVal": "61.2K",
+      "val": "61.5K",
+      "attrs": "data-pf-unsupported=\"product\"",
+      "label": "Clients",
+      "yoy": [
+        "+2.1%",
+        "fav"
+      ],
+      "tip": "<b>Clients</b><br><b>How it's calculated</b><br>Average of month-start and month-end active clients. Var = Actual − Plan",
+      "id": "hkpi-clients",
+      "var": [
+        "+300 / +0.5%",
+        "fav"
+      ],
+      "yoyPlan": [
+        "+1.6%",
+        "fav"
+      ]
+    },
+    {
+      "var": [
+        "+10 / +1.2% higher",
+        "neu up"
+      ],
+      "yoyPlan": [
+        "+1.5% higher",
+        "neu up"
+      ],
+      "id": "hkpi-hc",
+      "tip": "<b>FTEs</b><br><b>How it's calculated</b><br>Ending headcount at month end; Average FTE = average of month-start and month-end FTEs. Shown as higher / lower than plan, not favorable / unfavorable",
+      "yoy": [
+        "+2.4% higher",
+        "neu up"
+      ],
+      "attrs": "data-pf-unsupported=\"product\"",
+      "label": "FTEs",
+      "val": "860",
+      "planVal": "850",
+      "plan": "850"
+    }
+  ],
   "charts": {
     "bridge": {
-      "title": "Field NOI <span class=\"t-sub\">· Plan to Actual</span>",
       "sub": "$M · September close · axis starts at $48M",
+      "title": "Field NOI <span class=\"t-sub\">· Plan to Actual</span>",
       "axis": {
         "min": 48,
-        "max": 56,
-        "step": 2
+        "step": 2,
+        "max": 56
       },
-      "aria": "Waterfall: Field NOI plan 49.6 million, revenue plus 3.6, field expense minus 1.3, actual 51.9 million",
       "steps": [
         {
-          "label": "Plan",
           "type": "total",
+          "tip": "<b>Plan Field NOI</b><br>$49.6M ($49,626.3K)",
+          "label": "Plan",
           "v": 49.6,
-          "text": "49.6",
-          "tip": "<b>Plan Field NOI</b><br>$49.6M ($49,626.3K)"
+          "text": "49.6"
         },
         {
-          "label": "Revenue",
+          "text": "▲ +3.6",
+          "tip": "<b>Revenue vs plan</b><br>+$3.6M / +3.4% favorable (+$3,576.7K)",
+          "pct": "+3.4%",
           "type": "delta",
           "v": 3.6,
-          "text": "▲ +3.6",
-          "pct": "+3.4%",
-          "tip": "<b>Revenue vs plan</b><br>+$3.6M / +3.4% favorable (+$3,576.7K)"
+          "label": "Revenue"
         },
         {
-          "label": "Field expense",
           "type": "delta",
+          "pct": "−2.5%",
+          "tip": "<b>Field expense vs plan</b><br>($1.3M) / −2.5% unfavorable, $1,341.3K",
           "v": -1.3,
           "text": "▼ (1.3)",
-          "pct": "−2.5%",
-          "tip": "<b>Field expense vs plan</b><br>($1.3M) / −2.5% unfavorable, $1,341.3K"
+          "label": "Field expense"
         },
         {
-          "label": "Actual",
-          "type": "total",
           "v": 51.9,
           "text": "51.9",
+          "label": "Actual",
+          "type": "total",
           "tip": "<b>Actual Field NOI</b><br>$51.9M ($51,861.7K) · +$2.2M / +4.5% favorable vs plan"
         }
-      ]
-    },
-    "mix": {
-      "title": "Revenue Mix <span class=\"t-sub\">· By Category</span>",
-      "sub": "$M · September actual vs plan",
-      "axis": {
-        "min": 0,
-        "max": 100,
-        "step": 25
-      },
-      "aria": "Revenue by category, actual vs plan: recurring service 87.6 vs 84.6, implementation and setup 11.4 vs 10.6, other 8.2 vs 8.5 million",
-      "cats": [
-        {
-          "label": [
-            "Recurring service",
-            "revenue"
-          ],
-          "act": 87.6,
-          "plan": 84.6,
-          "tipA": "<b>Recurring service revenue · Actual</b><br>$87.6M ($87,628.3K) · 81.7% of revenue",
-          "tipP": "<b>Recurring service revenue · Plan</b><br>$84.6M ($84,588.2K)"
-        },
-        {
-          "label": [
-            "Implementation",
-            "and setup"
-          ],
-          "act": 11.4,
-          "plan": 10.6,
-          "tipA": "<b>Implementation and setup · Actual</b><br>$11.4M ($11,445.3K) · 10.7% of revenue",
-          "tipP": "<b>Implementation and setup · Plan</b><br>$10.6M ($10,640.6K)"
-        },
-        {
-          "label": [
-            "Other",
-            "interest, pass-through"
-          ],
-          "act": 8.2,
-          "plan": 8.5,
-          "tipA": "<b>Other · Actual</b><br>$8.2M ($8,226.3K) · 7.7% of revenue",
-          "tipP": "<b>Other · Plan</b><br>$8.5M ($8,494.6K)"
-        }
-      ]
+      ],
+      "aria": "Waterfall: Field NOI plan 49.6 million, revenue plus 3.6, field expense minus 1.3, actual 51.9 million"
     },
     "trend": {
-      "title": "Monthly Revenue Trend <span class=\"t-sub\">· YoY Growth</span>",
-      "sub": "% YoY · July–June fiscal year · actual through September close, forecast Oct–Jun",
-      "axis": {
-        "min": 2,
-        "max": 8,
-        "step": 2
-      },
-      "aria": "Year-over-year revenue growth, July to June: actual rises from 4.8 percent in July to 5.9 percent in September; forecast and plan continue through June",
       "months": [
         "Jul",
         "Aug",
@@ -7114,6 +5618,7 @@ window.NAS_DATA = {
         "May",
         "Jun"
       ],
+      "title": "Monthly Revenue Trend <span class=\"t-sub\">· YoY Growth</span>",
       "actual": [
         4.8,
         5.3,
@@ -7143,7 +5648,380 @@ window.NAS_DATA = {
         4,
         4,
         4
-      ]
+      ],
+      "aria": "Year-over-year revenue growth, July to June: actual rises from 4.8 percent in July to 5.9 percent in September; forecast and plan continue through June",
+      "axis": {
+        "max": 8,
+        "step": 2,
+        "min": 2
+      },
+      "sub": "% YoY · July–June fiscal year · actual through September close, forecast Oct–Jun"
+    },
+    "mix": {
+      "title": "Revenue Mix <span class=\"t-sub\">· By Category</span>",
+      "axis": {
+        "max": 100,
+        "step": 25,
+        "min": 0
+      },
+      "aria": "Revenue by category, actual vs plan: recurring service 87.6 vs 84.6, implementation and setup 11.4 vs 10.6, other 8.2 vs 8.5 million",
+      "cats": [
+        {
+          "label": [
+            "Recurring service",
+            "revenue"
+          ],
+          "act": 87.6,
+          "tipP": "<b>Recurring service revenue · Plan</b><br>$84.6M ($84,588.2K)",
+          "tipA": "<b>Recurring service revenue · Actual</b><br>$87.6M ($87,628.3K) · 81.7% of revenue",
+          "plan": 84.6
+        },
+        {
+          "tipP": "<b>Implementation and setup · Plan</b><br>$10.6M ($10,640.6K)",
+          "label": [
+            "Implementation",
+            "and setup"
+          ],
+          "act": 11.4,
+          "plan": 10.6,
+          "tipA": "<b>Implementation and setup · Actual</b><br>$11.4M ($11,445.3K) · 10.7% of revenue"
+        },
+        {
+          "label": [
+            "Other",
+            "interest, pass-through"
+          ],
+          "act": 8.2,
+          "tipP": "<b>Other · Plan</b><br>$8.5M ($8,494.6K)",
+          "tipA": "<b>Other · Actual</b><br>$8.2M ($8,226.3K) · 7.7% of revenue",
+          "plan": 8.5
+        }
+      ],
+      "sub": "$M · September actual vs plan"
     }
+  },
+  "rst": {
+    "cols": [
+      "Line Item",
+      "Sep Act",
+      "Plan",
+      "Var",
+      "QTD",
+      "YTD",
+      "ROY",
+      "FY"
+    ],
+    "tools": "$K · Sep Act, Plan, Var, QTD, YTD, ROY (FY less YTD), FY",
+    "rows": [
+      {
+        "group": "Revenue"
+      },
+      {
+        "label": "Total revenue",
+        "cells": [
+          "107,300.0",
+          "103,723.3",
+          [
+            "+3,576.7 / +3.4%",
+            "fav"
+          ],
+          "317,608.0",
+          "317,608.0",
+          "924,174.9",
+          "1,241,782.9"
+        ],
+        "indent": null,
+        "style": null,
+        "cls": "summary-row"
+      },
+      {
+        "indent": 1,
+        "style": "background:#f8fafc;",
+        "cls": "summary-row",
+        "cells": [
+          "87,628.3",
+          "84,588.2",
+          [
+            "+3,040.2 / +3.6%",
+            "fav"
+          ],
+          "259,379.9",
+          "259,379.9",
+          "753,680.6",
+          "1,013,060.4"
+        ],
+        "label": "Recurring service revenue"
+      },
+      {
+        "cls": null,
+        "indent": 2,
+        "style": null,
+        "label": "Payroll processing",
+        "cells": [
+          "54,723.0",
+          "52,666.4",
+          [
+            "+2,056.6 / +3.9%",
+            "fav"
+          ],
+          "161,980.1",
+          "161,980.1",
+          "469,257.8",
+          "631,237.9"
+        ]
+      },
+      {
+        "cls": null,
+        "indent": 2,
+        "style": null,
+        "cells": [
+          "32,905.3",
+          "31,921.8",
+          [
+            "+983.6 / +3.1%",
+            "fav"
+          ],
+          "97,399.8",
+          "97,399.8",
+          "284,422.8",
+          "381,822.6"
+        ],
+        "label": "HCM and benefits administration"
+      },
+      {
+        "style": null,
+        "indent": 1,
+        "cls": null,
+        "cells": [
+          "11,445.3",
+          "10,640.6",
+          [
+            "+804.8 / +7.6%",
+            "fav"
+          ],
+          "33,878.2",
+          "33,878.2",
+          "94,807.6",
+          "128,685.8"
+        ],
+        "label": "Implementation and setup revenue"
+      },
+      {
+        "style": null,
+        "indent": 1,
+        "cls": null,
+        "label": "Other revenue (interest, pass-through)",
+        "cells": [
+          "8,226.3",
+          "8,494.6",
+          [
+            "(268.3) / −3.2%",
+            "unf"
+          ],
+          "24,349.9",
+          "24,349.9",
+          "75,686.7",
+          "100,036.7"
+        ]
+      },
+      {
+        "group": "Sales, starts, losses and retention"
+      },
+      {
+        "cls": "summary-row",
+        "indent": null,
+        "style": null,
+        "cells": [
+          "16,631.5",
+          "16,095.0",
+          [
+            "+536.5 / +3.3%",
+            "fav"
+          ],
+          "49,229.2",
+          "49,229.2",
+          "143,406.5",
+          "192,635.7"
+        ],
+        "label": "Sales dollars"
+      },
+      {
+        "style": null,
+        "indent": 1,
+        "cls": null,
+        "cells": [
+          "10,461.8",
+          "10,282.9",
+          [
+            "+178.8 / +1.7%",
+            "fav"
+          ],
+          "30,966.8",
+          "30,966.8",
+          "91,620.8",
+          "122,587.6"
+        ],
+        "label": "Sales by channel: Direct"
+      },
+      {
+        "cells": [
+          "4,023.8",
+          "3,755.5",
+          [
+            "+268.3 / +7.1%",
+            "fav"
+          ],
+          "11,910.3",
+          "11,910.3",
+          "33,461.5",
+          "45,371.8"
+        ],
+        "label": "Sales by channel: Partner / Broker",
+        "cls": null,
+        "style": null,
+        "indent": 1
+      },
+      {
+        "cls": null,
+        "style": null,
+        "indent": 1,
+        "label": "Sales by channel: Digital",
+        "cells": [
+          "2,146.0",
+          "2,056.6",
+          [
+            "+89.4 / +4.3%",
+            "fav"
+          ],
+          "6,352.2",
+          "6,352.2",
+          "18,324.2",
+          "24,676.3"
+        ]
+      },
+      {
+        "style": null,
+        "indent": null,
+        "cls": null,
+        "cells": [
+          "13,591.3",
+          "13,054.8",
+          [
+            "+536.5 / +4.1%",
+            "fav"
+          ],
+          "40,230.3",
+          "40,230.3",
+          "116,318.6",
+          "156,548.9"
+        ],
+        "label": "Start dollars"
+      },
+      {
+        "label": "Loss dollars",
+        "cells": [
+          "(8,762.8)",
+          "(8,584.0)",
+          [
+            "(178.8) / −2.1%",
+            "unf"
+          ],
+          "(25,938.0)",
+          "(25,938.0)",
+          "(76,483.4)",
+          "(102,421.4)"
+        ],
+        "cls": null,
+        "style": null,
+        "indent": null
+      },
+      {
+        "cls": "summary-row",
+        "style": "background:#f0fdf4;",
+        "indent": null,
+        "cells": [
+          "4,828.5",
+          "4,470.8",
+          [
+            "+357.7 / +8.0%",
+            "fav"
+          ],
+          "14,292.4",
+          "14,292.4",
+          "39,835.1",
+          "54,127.5"
+        ],
+        "label": "Net new business (Starts - Losses)"
+      },
+      {
+        "label": "Retention % (annualized)",
+        "cells": [
+          "92.4%",
+          "92.0%",
+          [
+            "+40 bps",
+            "fav"
+          ],
+          "92.4%",
+          "-",
+          "-",
+          "-"
+        ]
+      },
+      {
+        "style": null,
+        "indent": null,
+        "cls": null,
+        "cells": [
+          "61,500",
+          "61,200",
+          [
+            "+300 / +0.5%",
+            "fav"
+          ],
+          "61,500",
+          "-",
+          "-",
+          "-"
+        ],
+        "label": "Average clients (count)"
+      },
+      {
+        "group": "Ratios"
+      },
+      {
+        "label": "NOI margin %",
+        "cells": [
+          "23.3%",
+          "21.1%",
+          [
+            "+220 bps",
+            "fav"
+          ],
+          "23.3%",
+          "-",
+          "-",
+          "-"
+        ]
+      },
+      {
+        "cells": [
+          "$1,745",
+          "$1,694",
+          [
+            "+$50",
+            "fav"
+          ],
+          "$1,745",
+          "-",
+          "-",
+          "-"
+        ],
+        "label": "Revenue per client ($)"
+      }
+    ],
+    "title": "REVENUE, STARTS, STOPS AND RETENTION"
   }
-};
+}
+
+;

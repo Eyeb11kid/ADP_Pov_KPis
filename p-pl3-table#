@@ -1,0 +1,1 @@
+  var d=fr.contentDocument,w=fr.contentWindow; var t=d.querySelector(''); var out=[];

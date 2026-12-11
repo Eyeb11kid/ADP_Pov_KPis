@@ -45,6 +45,7 @@
 <link rel="stylesheet" href="rs_close_panel.css">
 <script src="yoy_neutral.js" defer></script>
 <script src="forecast_toggle.js" defer></script>
+<script src="plan_fcst_fold.js" defer></script>
 <script src="compare_toggle.js" defer></script>
 <script src="cell_comments.js" defer></script>
 <script src="row_info.js" defer></script>
@@ -155,10 +156,6 @@
 
           <!-- On-page filters; the header Product filter above also applies -->
           <div class="sa-controls" role="group" aria-label="Sales Analysis filters">
-            <div class="sa-field">
-              <label for="sa-channel">Channel</label>
-              <select id="sa-channel"></select>
-            </div>
             <span class="sa-filt-note" id="sa-filt-note" aria-live="polite"></span>
           </div>
 
@@ -176,7 +173,7 @@
           </div>
 
 
-          <div class="exp-an-foot">Sample figures. Channel lines are from Sales by Channel (Revenue Analysis); the product split and the QTD, YTD, ROY, FY, forecast and prior-year columns are illustrative, and every product split sums to its channel&rsquo;s total. The total here is the sum of the seven channel lines (23,440.0); the Sales Channel tab on Revenue Analysis shows 23,439.9 because of rounding. Sales credit goes to the selling channel; revenue stays with the BU that owns the product.</div>
+          <div class="exp-an-foot">Channel lines are from Sales by Channel (Revenue Analysis); every product split sums to its channel&rsquo;s total. The total here is the sum of the seven channel lines (23,440.0); the Sales Channel tab on Revenue Analysis shows 23,439.9 because of rounding. Sales credit goes to the selling channel; revenue stays with the BU that owns the product.</div>
         </div>
 
       </div>
@@ -187,7 +184,7 @@
 
 <!-- Site Footer -->
 <footer class="site-footer">
-  <div><b>ADP Project Polaris</b> · RS Sales Analysis · September Close Review · Illustrative Figures for Internal Review</div>
+  <div><b>ADP Project Polaris</b> · RS Sales Analysis · September Close Review</div>
 </footer>
 
 <!-- Tooltip Container -->
@@ -212,7 +209,7 @@
   var ACT = [[31145, 25954, 15573, 7786, 22061, 7786, 6489, 6489, 6489], [10548, 7735, 3516, 1758, 4571, 2461, 1407, 1406, 1758], [3518, 5081, 3909, 2345, 1172, 782, 977, 586, 1173], [8278, 9030, 6020, 3010, 4139, 1882, 1881, 1505, 1881], [1566, 1007, 336, 559, 783, 447, 280, 224, 391], [1090, 838, 335, 335, 671, 335, 210, 168, 209], [629, 503, 251, 176, 377, 201, 126, 126, 126]];
   var PLAN = [[27159, 23538, 13172, 7197, 18276, 6926, 5601, 5828, 5545], [9721, 6649, 3303, 1480, 4132, 2159, 1284, 1221, 1558], [3175, 5011, 3454, 2225, 1080, 749, 891, 545, 1135], [8045, 7865, 5630, 2732, 3908, 1690, 1725, 1435, 1673], [1319, 911, 295, 511, 681, 397, 258, 192, 368], [964, 719, 299, 285, 581, 302, 176, 154, 173], [561, 467, 222, 159, 354, 176, 120, 108, 116]];
 
-  var selChannel = document.getElementById('sa-channel');
+  var selChannel = { value: '' }; // channel filter removed: always all channels
   var note = document.getElementById('sa-filt-note');
 
   function el(tag, cls, text) {
@@ -266,14 +263,14 @@
   /* ---------- table header: Line | comment | Month (Sep) | QTD | YTD | ROY | FY, same columns as the RS dashboard ---------- */
   var VPL = 'Variance to plan: Actual less Plan', VPF = 'Variance to plan: Fcst less Plan';
   var GROUPS = [
-    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
-    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
-    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Actual less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
-    { n: 5, t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 2], ['Variance', 6]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var $ vs PL', 'gv bs', 'Variance to plan: Fcst less Plan'], ['Var % vs PL', 'gv gz', 'Variance to plan, %'], ['Var $ vs FC', '', 'Variance to forecast: Fcst less Fcst'], ['Var % vs FC', '', 'Variance to forecast, %'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] }
+    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var Forecast', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var Forecast', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var Forecast', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { n: 5, t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Fcst less Plan'], ['Var Forecast', '', 'Variance to forecast: Fcst less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] }
   ];
   var CC_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg>';
   function headHtml(label) {
-    var r1 = '<th rowspan="3">' + label + '</th><th rowspan="3" class="wp-cc" title="Row commentary">' + CC_ICON + '</th>', r2 = '', r3 = '';
+    var r1 = '<th rowspan="2">' + label + '</th><th rowspan="2" class="wp-cc" title="Row commentary">' + CC_ICON + '</th>', r2 = '', r3 = '';
     GROUPS.forEach(function (g, i) {
       var n = g.n || i + 1;
       r1 += '<th colspan="' + g.cols.length + '" class="wp-grp" data-grp="' + n + '" data-cols="' + g.cols.length + '"><span class="wp-gt-t"' + (g.tip ? ' title="' + g.tip + '"' : '') + '>' + g.t + '</span></th>';
@@ -284,7 +281,7 @@
         r3 += '<th class="g' + n + (c[1] ? ' ' + c[1] : '') + '"' + (c[2] ? ' title="' + c[2] + '"' : '') + '>' + c[0] + '</th>';
       });
     });
-    return '<tr>' + r1 + '</tr><tr class="wp-band-row">' + r2 + '</tr><tr class="wp-col-row">' + r3 + '</tr>';
+    return '<tr>' + r1 + '</tr><tr class="wp-col-row">' + r3 + '</tr>';
   }
   function head(table, rowsHtml) {
     table.textContent = '';
@@ -295,15 +292,15 @@
 
   /* ---------- cell / row builders ---------- */
   function td(text, cls) { return el('td', cls || '', text); }
-  // the 36 period cells of a row, from its summed figures
+  // the 28 period cells of a row, from its summed figures
   function periodCells(tr, S) {
     function c(g, k, text, v) { tr.appendChild(td(text, 'g' + g + (k ? ' ' + k : '') + (v ? (v < 0 ? ' unf' : ' fav') : ''))); }
     // one period: Actual (Fcst for FY), Plan, Fcst, variance to plan $ and %, variance to forecast $ and %, YoY $ and %
     function per(g, s, fc) {
       var vp = s.a - s.p, vf = s.a - fc, vy = s.a - s.py;
       c(g, 'gk', amt(s.a)); c(g, 'gp bs', amt(s.p)); c(g, '', amt(fc));
-      c(g, 'gv bs', varAmt(vp), vp); c(g, 'gv gz', varPct(vp, s.p), vp);
-      c(g, '', varAmt(vf), vf); c(g, '', varPct(vf, fc), vf);
+      c(g, 'gv bs', varAmt(vp), vp);
+      c(g, '', varAmt(vf), vf);
       c(g, '', varAmt(vy), vy); c(g, 'ge', varPct(vy, s.py), vy);
     }
     function fcOf(s) { return Math.round(s.p + (s.a - s.p) * 0.6); } // placeholder forecast, 60% of the way from plan to actual
@@ -412,9 +409,6 @@
   }
 
   /* ---------- wiring ---------- */
-  selChannel.appendChild(el('option', '', 'All channels')).value = '';
-  CH.forEach(function (c, i) { var o = el('option', '', c.n); o.value = String(i); selChannel.appendChild(o); });
-  selChannel.addEventListener('change', render);
 
   // header Product filter changes re-cut every tab
   document.addEventListener('polaris:contextchange', render);
@@ -431,6 +425,8 @@ window.RS_TABLE_TOOLS = {
 <script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
 <script src="rs_close_panel.js"></script>
 <script src="wp_periods.js"></script>
+<script src="wp_table_layout.js"></script>
+<script src="wp_row_shade.js"></script>
 <script src="wp_sort.js"></script>
 <script src="polaris_header.js"></script>
 <script src="polaris_persona.js"></script>

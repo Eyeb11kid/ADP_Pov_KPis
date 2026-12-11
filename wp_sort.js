@@ -96,14 +96,15 @@
     collect();
     (labTh ? heads.concat([labTh]) : heads).forEach(function (h, k) {
       var i = h === labTh ? -2 : k;
-      if (h.classList.contains('wp-cc') || h.querySelector('button, a') || !h.textContent.trim()) return;
+      if (h.classList.contains('wp-cc') || h.querySelector('button:not(.wp-pf), a') || !h.textContent.trim()) return;
       var b = document.createElement('button'), ta = window.getComputedStyle(h).textAlign;
       b.type = 'button'; b.className = 'wp-sort';
       b.style.justifyContent = (ta === 'left' || ta === 'start') ? 'flex-start' : ta === 'center' ? 'center' : 'flex-end';
       b.setAttribute('aria-label', 'Sort by ' + h.textContent.trim());
-      while (h.firstChild) b.appendChild(h.firstChild);
+      var pf = h.querySelector('.wp-pf'); while (h.firstChild) { if (h.firstChild === pf) { pf.remove(); continue; } b.appendChild(h.firstChild); }
       b.insertAdjacentHTML('beforeend', '<svg class="wp-sort-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + UP + '"/></svg>');
       h.appendChild(b);
+      if (pf) h.appendChild(pf);
       h.setAttribute('aria-sort', 'none');
       b.addEventListener('click', function () {
         if (state.col !== i) { state.col = i; state.dir = 1; }

@@ -60,8 +60,8 @@
   function kind(th) {
     var t = (th.textContent || '').replace(/\s+/g, ' ').trim(), ti = th.getAttribute('title') || '';
     if (th.getAttribute('data-kind') === 'y') return 'y';
-    if (/vs (FC|WF|PF)\b/i.test(t) || /to forecast/i.test(ti)) return 'vf';
-    if (/vs PL\b|^vs Plan/i.test(t) || /to plan/i.test(ti)) return /Fcst less Plan/i.test(ti) ? 'vpf' : 'vp';
+    if (/vs (FC|WF|PF)\b|^Var (\$ )?(Forecast|Working)/i.test(t) || /to forecast/i.test(ti)) return 'vf';
+    if (/vs PL\b|^vs Plan|^Var (\$ )?Plan\b/i.test(t) || /to plan/i.test(ti)) return /Fcst less Plan/i.test(ti) ? 'vpf' : 'vp';
     if (/^Actual$/i.test(t)) return 'a';
     if (/^Plan$/i.test(t)) return 'p';
     if (/^Fcst$/i.test(t) || th.hasAttribute('data-fc')) return 'f';
@@ -115,6 +115,7 @@
         leafCells.forEach(function (x) { var c = tr.cells[x.col]; mark(c || null, hide[x.col]); if (c) c.classList.toggle('cv-fc', x.th.classList.contains('cv-fc')); });
       });
     });
+    if (window.PolarisFold) window.PolarisFold.apply(tbl, leafCells);
     /* spanning header cells: recount the visible columns they cover */
     h.cells.forEach(function (x) {
       if (x.th.parentNode === leaf || x.cs < 2) return;
@@ -122,7 +123,7 @@
       var vis = 0;
       for (var c = x.col; c < x.col + x.cs; c++) {
         var lc = leafCells.filter(function (l) { return l.col === c; })[0];
-        if (!lc || (!hide[c] && !lc.th.classList.contains('cx'))) vis++;
+        if (!lc || (!hide[c] && !lc.th.classList.contains('cx') && !lc.th.classList.contains('cf'))) vis++;
       }
       x.th.classList.toggle('cv', vis === 0);
       if (vis > 0) x.th.colSpan = vis;
@@ -153,13 +154,13 @@
     });
   }
 
-  /* Working / Published only matters when a Forecast comparison (Act vs. Fcst) is selected; otherwise it is disabled. */
+  /* Working Forecast / Forecast only matters when a Forecast comparison (Act vs. Fcst) is selected; otherwise it is disabled. */
   function syncWf(list) {
     var wf = document.getElementById('forecastVersion'); if (!wf) return;
     var off = list.indexOf('AF') === -1;
     wf.classList.toggle('is-disabled', off);
     wf.setAttribute('aria-disabled', off ? 'true' : 'false');
-    wf.title = off ? 'Select Act vs. Fcst to choose Working or Published forecast' : '';
+    wf.title = off ? 'Select Act vs. Fcst to choose Working Forecast or Forecast' : '';
     Array.prototype.forEach.call(wf.querySelectorAll('button'), function (b) { b.disabled = off; });
   }
   function set(announce) {
@@ -177,6 +178,7 @@
   var busy = false, tm = null; /* busy guards against re-entry from our own DOM changes */
   function later() { clearTimeout(tm); tm = setTimeout(function () { busy = true; applyAll(); busy = false; }, 60); }
   document.addEventListener('cfo:periods', later);
+  document.addEventListener('polaris:foldchange', later);
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.wp-gt')) setTimeout(later, 30); });
   if (window.MutationObserver) new MutationObserver(function (ms) {
     if (busy) return;
@@ -266,12 +268,12 @@
   function div() { var d = document.createElement('span'); d.className = 'sb-div'; d.setAttribute('aria-hidden', 'true'); return d; }
   function order() {
     var wf = document.getElementById('forecastVersion'), per = document.getElementById('cfoPeriods') || document.getElementById('rsPeriod');
-    if (!wf || !per || wf.parentNode !== per.parentNode || document.querySelector('.app-subbar .sb-div')) return;
+    if (!per || (wf && wf.parentNode !== per.parentNode) || document.querySelector('.app-subbar .sb-div')) return;
     var cmp = document.getElementById('compareMode'), chip = document.getElementById('compareSmart');
-    per.style.marginLeft = '12px'; wf.style.marginLeft = '0'; wf.style.marginRight = '0';
+    per.style.marginLeft = '12px';
     var d1 = div(); per.insertAdjacentElement('afterend', d1);
-    d1.insertAdjacentElement('afterend', wf);
-    var last = wf;
+    var last = d1;
+    if (wf) { wf.style.marginLeft = '0'; wf.style.marginRight = '0'; d1.insertAdjacentElement('afterend', wf); last = wf; }
     if (cmp && cmp.parentNode === per.parentNode) {
       cmp.style.marginLeft = '0';
       var d2 = div(); last.insertAdjacentElement('afterend', d2); d2.insertAdjacentElement('afterend', cmp); last = cmp;
@@ -299,7 +301,7 @@
   function conv(t) {
     var m = NUM.exec(t); if (!m) return t;
     var x = parseFloat(m[2].replace(/,/g, '')) / 1000;
-    var s = x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    var s = x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     return m[1] + s + m[3];
   }
   function cardOf(tbl) { var n = tbl, i = 0; while (n && i++ < 5) { if (n.classList && n.classList.contains('wp-card')) return n; n = n.parentNode; } return tbl.parentNode; }
@@ -314,7 +316,7 @@
     bs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-u') === unit ? 'true' : 'false'); });
     Array.prototype.forEach.call(document.querySelectorAll('table.wp-grid'), function (tbl) {
       var card = cardOf(tbl), tn = titleNodes(card);
-      if (!tn.length) return;
+      if (!tn.length && !card.hasAttribute("data-unitscale")) return;
       tn.forEach(function (n) {
         if (n.__k0 == null) n.__k0 = n.nodeValue;
         n.nodeValue = unit === 'M' ? n.__k0.replace(/\(\$K\)/g, '($M)') : n.__k0;

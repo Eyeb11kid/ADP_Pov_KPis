@@ -303,7 +303,7 @@
       <div class="epm-box">
         <div class="epm-box-hdr">
           <span>TRANSACTIONS<span id="tableLineTag"></span></span>
-          <div class="tools"><span id="tableMatchLabel">Showing 24 of 24 journal records · sample data, whole dollars</span></div>
+          <div class="tools"><span id="tableMatchLabel">Showing 24 of 24 journal records · whole dollars</span></div>
         </div>
         <div style="overflow-x:auto;">
           <table class="epm-table" id="glTable">
@@ -932,7 +932,7 @@
     document.getElementById('statDebit').textContent = '$' + fmt(totalDebit);
     document.getElementById('statCredit').textContent = '$' + fmt(totalCredit);
     document.getElementById('statNet').textContent = net < 0 ? '($' + fmt(Math.abs(net)) + ')' : '$' + fmt(net);
-    document.getElementById('tableMatchLabel').textContent = 'Showing ' + visibleCount + ' of ' + rows.length + ' journal records \u00B7 sample data, whole dollars';
+    document.getElementById('tableMatchLabel').textContent = 'Showing ' + visibleCount + ' of ' + rows.length + ' journal records \u00B7 whole dollars';
     document.getElementById('glEmpty').hidden = visibleCount > 0;
     if (window.glRender) glRender(true);
   }

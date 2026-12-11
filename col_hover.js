@@ -17,7 +17,7 @@
     var tbl = c.closest('table'), tr = c.parentNode, i = c.cellIndex, inHead = tr.parentNode.tagName === 'THEAD';
     if (inHead && !tr.classList.contains('wp-col-row')) { clear(); return; }
     var idx = inHead ? i + 2 : i; if (idx < 2 || c.classList.contains('cx') || c.classList.contains('cv')) { clear(); return; }
-    if (tr.cells.length < (inHead ? 1 : 38) && !inHead) { clear(); return; }
+    if (tr.cells.length < (inHead ? 1 : 30) && !inHead) { clear(); return; }
     paint(tbl, idx, idx - 2);
   });
   document.addEventListener('mouseleave', clear);
