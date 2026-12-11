@@ -187,7 +187,7 @@
   }
   function withState(file, snap) { return file + '?' + toQuery(snap || state); }
   function persist() { var s = snapshot(); s.bu = CUR_BU; store(CONFIG.storageKey, s); }
-  function syncURL() { try { var ln = new URLSearchParams(location.search).get('line'); history.replaceState(null, '', location.pathname + '?' + toQuery(state) + (ln && /^[A-Za-z0-9_-]+$/.test(ln) ? '&line=' + ln : '')); } catch (e) { /* file:// restrictions */ } }
+  function syncURL() { try { var ln = new URLSearchParams(location.search).get('line'); history.replaceState(null, '', location.pathname + '?' + toQuery(state) + (ln && /^[A-Za-z0-9_-]+$/.test(ln) ? '&line=' + ln : '') + location.hash); } catch (e) { /* file:// restrictions */ } }
 
   /* ============================================================ shared UI plumbing */
   var live, tt, activePanel = null, loadTimer = null;
