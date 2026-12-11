@@ -317,7 +317,7 @@
     bs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-u') === unit ? 'true' : 'false'); });
     Array.prototype.forEach.call(document.querySelectorAll('table.wp-grid'), function (tbl) {
       var card = cardOf(tbl), tn = titleNodes(card);
-      if (!tn.length && !card.hasAttribute("data-unitscale")) return;
+      if (tbl.getAttribute('data-unitbase') === 'M' || (!tn.length && !card.hasAttribute("data-unitscale"))) return;
       tn.forEach(function (n) {
         if (n.__k0 == null) n.__k0 = n.nodeValue;
         n.nodeValue = unit === 'M' ? n.__k0.replace(/\(\$K\)/g, '($M)') : n.__k0;
@@ -330,6 +330,29 @@
             if (td.getAttribute('data-k0') == null) { if (td.children.length) return; td.setAttribute('data-k0', td.textContent); }
             var o = td.getAttribute('data-k0');
             td.textContent = unit === 'M' ? conv(o) : o;
+          });
+        });
+      });
+    });
+    /* Tables authored in $M (no ($K) title): $K view multiplies by 1000. Marked data-unitbase="M" or sit in a box whose header says ($M). */
+    Array.prototype.forEach.call(document.querySelectorAll('table'), function (tbl) {
+      var box = tbl.closest('.epm-box'), base = tbl.getAttribute('data-unitbase') === 'M';
+      if (!base && box && !tbl.classList.contains('wp-grid')) { var h = box.querySelector('.epm-box-hdr'); base = !!(h && /\(\$M\)/.test(h.textContent)) && !/\(\$K\)/.test(h.textContent); }
+      if (!base) return;
+      var scope = box || tbl.closest('.wp-card') || tbl.parentNode;
+      var w = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT, null), ns = [];
+      while (w.nextNode()) { var n = w.currentNode, v = n.__m0 != null ? n.__m0 : n.nodeValue; if (/\$M\b/.test(v) && (n.parentNode.closest('table') === tbl || !n.parentNode.closest('table'))) ns.push(n); }
+      ns.forEach(function (n) { if (n.__m0 == null) n.__m0 = n.nodeValue; n.nodeValue = unit === 'K' ? n.__m0.replace(/\$M\b/g, '$K') : n.__m0; });
+      Array.prototype.forEach.call(tbl.tBodies, function (tb) {
+        Array.prototype.forEach.call(tb.rows, function (tr) {
+          if (tr.classList.contains('xnu')) return;
+          Array.prototype.forEach.call(tr.cells, function (td, i) {
+            if (i < 1 || td.classList.contains('wp-cc')) return;
+            if (td.getAttribute('data-m0') == null) { if (td.children.length) return; td.setAttribute('data-m0', td.textContent); }
+            var o = td.getAttribute('data-m0'), m = NUM.exec(o);
+            if (!m || /%|bps/.test(o)) return;
+            var dec = (m[2].split('.')[1] || '').length;
+            td.textContent = unit === 'K' ? m[1] + (parseFloat(m[2].replace(/,/g, '')) * 1000).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3] : o;
           });
         });
       });
@@ -366,4 +389,25 @@
   }
   function go() { setTimeout(add, 50); setTimeout(add, 600); }
   if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+
+/* Extreme YoY / growth percentages (|x| >= 1,000%) are not meaningful (tiny prior-year base): show N/A instead.
+   Applies to YoY % table cells and KPI-card YoY lines; the original text is kept in data-na0. */
+(function () {
+  var LIMIT = 1000, busy = false, timer = null;
+  function big(t) { var m = /^[+(−-]?([\d,]+(?:\.\d+)?)%\)?$/.exec(t); return !!m && parseFloat(m[1].replace(/,/g, '')) >= LIMIT; }
+  function run() {
+    busy = true;
+    Array.prototype.forEach.call(document.querySelectorAll('td.ge, .kpi-row b span'), function (el) {
+      if (el.matches('.kpi-row b span') && !/YoY/.test(el.closest('.kpi-row').textContent)) return;
+      var o = el.getAttribute('data-na0'), t = el.textContent.trim();
+      if (o == null && el.children.length === 0 && big(t)) { el.setAttribute('data-na0', t); ['data-k0', 'data-m0'].forEach(function (a) { if (el.hasAttribute(a)) el.setAttribute(a, 'N/A'); }); el.textContent = 'N/A'; el.classList.remove('fav', 'unf'); el.classList.add('na'); el.title = 'Not meaningful: prior-year base too small (' + t + ')'; }
+    });
+    busy = false;
+  }
+  window.__naRun = run;
+  function later() { if (timer) return; timer = setTimeout(function () { timer = null; try { run(); } catch (e) { busy = false; } }, 150); }
+  if (window.MutationObserver) new MutationObserver(function () { if (!busy) later(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  window.addEventListener('load', later);
+  document.addEventListener('DOMContentLoaded', later);
 })();

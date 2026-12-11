@@ -37,6 +37,10 @@ window.NAS_DATA = {
         "fav"
       ],
       "plan": "$21.9M",
+      "yoy": [
+        "+5.0%",
+        "fav"
+      ],
       "yoyPlan": [
         "+150 bps",
         "fav"
@@ -66,7 +70,7 @@ window.NAS_DATA = {
     },
     {
       "id": "hkpi-ret",
-      "href": "sales_analysis_NAS_2.html",
+      "href": "revenue_analysis_NAS_2.html#tab-rev-h-loss",
       "link": "Loss Analysis",
       "tip": "<b>Retention %</b><br><b>How it's calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %",
       "val": "92.4%",

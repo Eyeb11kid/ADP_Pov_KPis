@@ -5469,6 +5469,10 @@ window.NAS_DATA = {
       "id": "hkpi-noi",
       "planVal": "$21.9M",
       "plan": "$21.9M",
+      "yoy": [
+        "+5.0%",
+        "fav"
+      ],
       "href": "expense_pl_NAS_2.html",
       "label": "NOI",
       "val": "$25.0M"
@@ -5506,7 +5510,7 @@ window.NAS_DATA = {
       "id": "hkpi-ret",
       "tip": "<b>Retention %</b><br><b>How it's calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %",
       "val": "92.4%",
-      "href": "sales_analysis_NAS_2.html",
+      "href": "revenue_analysis_NAS_2.html#tab-rev-h-loss",
       "yoyPlan": [
         "+10 bps",
         "fav"
