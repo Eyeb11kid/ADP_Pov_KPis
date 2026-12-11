@@ -457,7 +457,7 @@
 <link rel="stylesheet" href="rs_filter_select.css">
 <link rel="stylesheet" href="rs_close_panel.css">
 <script src="yoy_neutral.js" defer></script>
-<script>window.POLARIS_WF_SHORT = true; window.POLARIS_PERIOD_MONTH_ON_LOAD = true;</script>
+<script>window.POLARIS_WF_SHORT = true; window.POLARIS_PERIOD_MONTH_ON_LOAD = true; window.POLARIS_PERIODS_ON_LOAD = ["1", "3"];</script>
 <script src="forecast_toggle.js" defer></script>
 <script src="plan_fcst_fold.js" defer></script>
 <script src="compare_toggle.js" defer></script>
@@ -2553,7 +2553,7 @@ CFST:END -->
   // three Management P&L tables and adds one KPI row per selected period. At least one period stays on.
   (function initCfoPeriodToggle() {
     var fy = document.querySelector('.app-subbar .fy-btn'); if (!fy) return;
-    var P = [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['5', 'FY']], on = { '1': true }, PKEY = 'polaris.periods'; /* Month only on every load */
+    var P = [['1', 'Month'], ['2', 'QTD'], ['3', 'YTD'], ['5', 'FY']], on = { '1': true, '3': true }, PKEY = 'polaris.periods'; /* Month + YTD on every load */
     try { var sv = (sessionStorage.getItem(PKEY) || '').split(',').filter(function (k) { return P.some(function (p) { return p[0] === k; }); }); if (sv.length && !window.POLARIS_PERIOD_MONTH_ON_LOAD) { on = {}; sv.forEach(function (k) { on[k] = true; }); } } catch (e) {}
     var seg = document.createElement('div');
     seg.className = 'wp-seg'; seg.id = 'cfoPeriods'; seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Show periods (select one or more)');

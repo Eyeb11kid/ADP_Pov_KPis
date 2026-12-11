@@ -25,10 +25,11 @@
 
   var on = {};
   on[P[0][0]] = true; // Month only on load
+  if (window.POLARIS_PERIOD_MONTH_ON_LOAD) { on = {}; (window.POLARIS_PERIODS_ON_LOAD || [P[0][0]]).forEach(function (k) { if (avail[k]) on[k] = true; }); if (!Object.keys(on).length) on[P[0][0]] = true; }
   var PKEY = 'polaris.periods'; // shared by every linked page, so the Month / QTD / YTD / FY choice follows you
   try {
     var saved = (sessionStorage.getItem(PKEY) || '').split(',').filter(function (k) { return P.some(function (p) { return p[0] === k; }); });
-    if (saved.length) { on = {}; saved.forEach(function (k) { on[k] = true; }); }
+    if (saved.length && !window.POLARIS_PERIOD_MONTH_ON_LOAD) { on = {}; saved.forEach(function (k) { on[k] = true; }); }
   } catch (e) {}
 
   /* ---------- columns ---------- */
