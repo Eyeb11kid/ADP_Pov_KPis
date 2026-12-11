@@ -5306,7 +5306,7 @@ window.NAS_DATA = {
             "tip": "Variance to plan: Actual less Plan"
           },
           {
-            "t": "Var Forecast",
+            "t": "Var FC",
             "tip": "Variance to forecast: Actual less Fcst"
           },
           {
@@ -5343,7 +5343,7 @@ window.NAS_DATA = {
           },
           {
             "tip": "Variance to forecast: Actual less Fcst",
-            "t": "Var Forecast"
+            "t": "Var FC"
           },
           {
             "tip": "Year over year, dollars: quarter to date actual less same period last year",
@@ -5376,7 +5376,7 @@ window.NAS_DATA = {
             "tip": "Variance to plan: Actual less Plan"
           },
           {
-            "t": "Var Forecast",
+            "t": "Var FC",
             "tip": "Variance to forecast: Actual less Fcst"
           },
           {
@@ -5412,7 +5412,7 @@ window.NAS_DATA = {
             "t": "Var Plan"
           },
           {
-            "t": "Var Forecast",
+            "t": "Var FC",
             "tip": "Variance to forecast: Fcst less Fcst"
           },
           {

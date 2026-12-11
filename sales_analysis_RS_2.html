@@ -263,10 +263,10 @@
   /* ---------- table header: Line | comment | Month (Sep) | QTD | YTD | ROY | FY, same columns as the RS dashboard ---------- */
   var VPL = 'Variance to plan: Actual less Plan', VPF = 'Variance to plan: Fcst less Plan';
   var GROUPS = [
-    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var Forecast', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
-    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var Forecast', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
-    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var Forecast', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
-    { n: 5, t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Fcst less Plan'], ['Var Forecast', '', 'Variance to forecast: Fcst less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] }
+    { t: 'Month (Sep)', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var FC', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'QTD', tip: 'Quarter to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var FC', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { t: 'YTD', tip: 'Year to date', bands: [['Actual', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Actual', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Actual less Plan'], ['Var FC', '', 'Variance to forecast: Actual less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] },
+    { n: 5, t: 'FY', tip: 'Full year (latest forecast vs plan)', bands: [['Forecast', 1], ['Comparison', 2], ['Variance', 4]], cols: [['Fcst', 'gk'], ['Plan', 'gp bs'], ['Fcst', '', 'Published or Working forecast, per the forecast selector'], ['Var Plan', 'gv bs', 'Variance to plan: Fcst less Plan'], ['Var FC', '', 'Variance to forecast: Fcst less Fcst'], ['YoY $', '', 'Year over year, dollars'], ['YoY %', 'ge', 'Year over year, percent']] }
   ];
   var CC_ICON = '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="var(--text-secondary)" stroke-width="1.4" stroke-linejoin="round" style="vertical-align:middle;" aria-hidden="true"><path d="M2.5 2.5h11v8h-6.2L4 13.5v-3H2.5z"/></svg>';
   function headHtml(label) {
@@ -425,6 +425,7 @@ window.RS_TABLE_TOOLS = {
 <script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
 <script src="rs_close_panel.js"></script>
 <script src="wp_periods.js"></script>
+<script src="wp_plan_fcst_order.js"></script>
 <script src="wp_table_layout.js"></script>
 <script src="wp_row_shade.js"></script>
 <script src="wp_sort.js"></script>

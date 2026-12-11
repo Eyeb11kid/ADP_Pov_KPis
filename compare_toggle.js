@@ -18,7 +18,7 @@
   var KEY = 'polaris.compare';
   try { var qc = /[?&]cm=([A-Z,]+)/.exec(location.search), qy = /[?&]yoy=([01])/.exec(location.search); if (qc) sessionStorage.setItem(KEY, qc[1]); if (qy) sessionStorage.setItem(KEY + '.yoy', qy[1]); } catch (e) {}
   var M = [['AP', 'Act vs. Plan'], ['AF', 'Act vs. Fcst']]; /* Fcst vs. Plan (Plan to Forecast) removed from the header toggle */
-  var on = { AP: true, YY: true }; /* YY = YoY, switched from the YoY button in the Month / QTD / YTD / FY toggle */ /* several can be on at once; Act vs. Plan on at load */
+  var on = { AP: true, AF: true, YY: true }; /* YY = YoY, switched from the YoY button in the Month / QTD / YTD / FY toggle */ /* several can be on at once; Act vs. Plan on at load */
   try { var s = sessionStorage.getItem(KEY); if (s) { var o = {}; s.split(',').forEach(function (k) { if (/^(AP|AF)$/.test(k)) o[k] = true; }); if (Object.keys(o).length) on = o; } } catch (e) {}
 
   try { if (sessionStorage.getItem(KEY + '.yoy') === '0') on.YY = false; } catch (e) {}
@@ -60,7 +60,7 @@
   function kind(th) {
     var t = (th.textContent || '').replace(/\s+/g, ' ').trim(), ti = th.getAttribute('title') || '';
     if (th.getAttribute('data-kind') === 'y') return 'y';
-    if (/vs (FC|WF|PF)\b|^Var (\$ )?(Forecast|Working)/i.test(t) || /to forecast/i.test(ti)) return 'vf';
+    if (/vs (FC|WF|PF)\b|^Var (\$ )?(Forecast|FC|Working)/i.test(t) || /to forecast/i.test(ti)) return 'vf';
     if (/vs PL\b|^vs Plan|^Var (\$ )?Plan\b/i.test(t) || /to plan/i.test(ti)) return /Fcst less Plan/i.test(ti) ? 'vpf' : 'vp';
     if (/^Actual$/i.test(t)) return 'a';
     if (/^Plan$/i.test(t)) return 'p';
@@ -226,7 +226,7 @@
     var keep = !force && m === tag;
     if (!keep) {
       try { sessionStorage.removeItem(SM); } catch (e) {}
-      var yy = on.YY; on = c.st === 'active' ? { AP: true, AF: true } : { AP: true }; if (yy) on.YY = true;
+      var yy = on.YY; on = { AP: true, AF: true }; if (yy) on.YY = true;
     }
     if (c.st === 'active') document.documentElement.setAttribute('data-fcst-focus', ''); else document.documentElement.removeAttribute('data-fcst-focus');
     chip.setAttribute('data-st', c.st); chip.setAttribute('data-manual', keep ? '1' : '0');
@@ -276,7 +276,7 @@
     if (wf) { wf.style.marginLeft = '0'; wf.style.marginRight = '0'; d1.insertAdjacentElement('afterend', wf); last = wf; }
     if (cmp && cmp.parentNode === per.parentNode) {
       cmp.style.marginLeft = '0';
-      var d2 = div(); last.insertAdjacentElement('afterend', d2); d2.insertAdjacentElement('afterend', cmp); last = cmp;
+      if (wf) { var d2 = div(); last.insertAdjacentElement('afterend', d2); d2.insertAdjacentElement('afterend', cmp); } else { last.insertAdjacentElement('afterend', cmp); } /* no Working/Forecast toggle (RS, NAS): keep the single divider after the periods */ last = cmp;
       if (chip && chip.parentNode === per.parentNode) last.insertAdjacentElement('afterend', chip);
     }
   }
@@ -353,4 +353,16 @@
     for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.closest && t.closest('table')) { clearTimeout(tm); tm = setTimeout(paint, 80); return; } }
   }).observe(document.body, { childList: true, subtree: true });
   paint();
+})();
+
+/* Thin vertical divider between the $K / $M unit toggle and the comparison toggle (same style as the other sub-bar dividers). */
+(function () {
+  function add() {
+    var u = document.getElementById('unitMode'), c = document.getElementById('compareMode');
+    if (!u || !c || u.parentNode !== c.parentNode || document.getElementById('sbDivUnitCmp')) return;
+    var d = document.createElement('span'); d.id = 'sbDivUnitCmp'; d.className = 'sb-div'; d.setAttribute('aria-hidden', 'true');
+    c.parentNode.insertBefore(d, c);
+  }
+  function go() { setTimeout(add, 50); setTimeout(add, 600); }
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
 })();

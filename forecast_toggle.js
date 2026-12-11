@@ -12,7 +12,7 @@
   var buAttr = document.body.getAttribute('data-pf-bu');
   if (buAttr === 'RS' || buAttr === 'NAS') return;
 
-  var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast', 'Working Forecast'], ['PF', 'Forecast', 'Forecast']]; /* [value, tooltip, button label] */
+  var KEY = 'polaris.forecast', V = [['WF', 'Working Forecast', window.POLARIS_WF_SHORT ? 'Working' : 'Working Forecast'], ['PF', 'Forecast', 'Forecast']]; /* [value, tooltip, button label] */
   var cur = 'WF';
   try { var qf = /[?&]fv=(WF|PF)\b/.exec(location.search); if (qf) sessionStorage.setItem(KEY, qf[1]); } catch (e) {}
   try { var s = sessionStorage.getItem(KEY); if (s === 'WF' || s === 'PF') cur = s; } catch (e) {}
@@ -86,8 +86,8 @@
         th.setAttribute('data-fc', '1');
         if ((th.textContent || '').trim() !== label) setLabel(th, label);
         fcols.push(i);
-      } else if (/^Var (\$|%) vs (FC|WF|PF)$|^Var (Forecast|Working Fcst)$/.test(t)) {
-        var nl = PF ? 'Var Forecast' : 'Var Working Fcst';
+      } else if (/^Var (\$|%) vs (FC|WF|PF)$|^Var (Forecast|FC|Working Fcst)$/.test(t)) {
+        var nl = PF ? 'Var FC' : 'Var Working Fcst';
         if (t !== nl) setLabel(th, nl);
       }
     });
