@@ -131,7 +131,7 @@
   /* Drill-in context (arrives from a revenue line on RS Revenue Analysis 2) */
   .empty-row td { text-align: center; color: #544e4a; padding: 18px; white-space: normal; }
 
-  /* GL grid: pinned first column, sticky header + filter row, badges, 20-row pages */
+  /* GL grid: sticky header + filter row, badges, 20-row pages */
   .gl-scroll { overflow: auto; max-height: 520px; position: relative; border-top: 1px solid var(--border); }
   #glTable { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
   #glTable thead th { position: sticky !important; z-index: 3; background: var(--surface-alt, #f7f6f4); cursor: default; }
@@ -142,10 +142,6 @@
   #glTable thead tr.gl-heads th[aria-sort="ascending"]::after { content: "\25B2"; opacity: 1; }
   #glTable thead tr.gl-heads th[aria-sort="descending"]::after { content: "\25BC"; opacity: 1; }
   #glTable thead tr.gl-heads th:hover { color: var(--action-active, #324fa5); }
-  #glTable th:first-child, #glTable td:first-child { position: sticky !important; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--border, #e3dfda); }
-  #glTable thead th:first-child { z-index: 5; }
-  #glTable tbody td:first-child { background: var(--surface, #fff); }
-  #glTable tbody tr:hover td:first-child { background: var(--surface-alt, #f7f6f4); }
   #glTable td { background: var(--surface, #fff); }
   #glTable tr.gl-pg { display: none; }
   .gl-sel { width: 100%; min-width: 86px; height: 26px; font: inherit; font-size: 12px; color: var(--text-primary); background: var(--surface, #fff); border: 1px solid var(--border-strong, #b8b0a8); border-radius: 4px; padding: 0 4px; }

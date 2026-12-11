@@ -131,6 +131,29 @@
   .empty-row td { text-align: center; color: #544e4a; padding: 18px; white-space: normal; }
   .tag-alloc { background: #ede9fe; color: #5b21b6; }
   .tag-exp { background: #fee2e2; color: #991b1b; }
+
+  /* GL grid: sticky header + filter row, badges, 20-row pages */
+  .gl-scroll { overflow: auto; max-height: 520px; position: relative; border-top: 1px solid var(--border); }
+  #glTable { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+  #glTable thead th { position: sticky !important; z-index: 3; background: var(--surface-alt, #f7f6f4); cursor: default; }
+  #glTable thead tr.gl-heads th { top: 0; height: 34px; cursor: pointer; user-select: none; padding-right: 20px; border-bottom: 0; }
+  #glTable thead tr.gl-filters th { top: 34px; height: 36px; padding: 0 6px; border-bottom: 1px solid var(--text-quaternary, #938c85); }
+  #glTable thead tr.gl-heads th::after { content: "\2195"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 12px; opacity: 0; }
+  #glTable thead tr.gl-heads th:hover::after { opacity: .45; }
+  #glTable thead tr.gl-heads th[aria-sort="ascending"]::after { content: "\25B2"; opacity: 1; }
+  #glTable thead tr.gl-heads th[aria-sort="descending"]::after { content: "\25BC"; opacity: 1; }
+  #glTable thead tr.gl-heads th:hover { color: var(--action-active, #324fa5); }
+  #glTable td { background: var(--surface, #fff); }
+  #glTable tr.gl-pg { display: none; }
+  .gl-sel { width: 100%; min-width: 86px; height: 26px; font: inherit; font-size: 12px; color: var(--text-primary); background: var(--surface, #fff); border: 1px solid var(--border-strong, #b8b0a8); border-radius: 4px; padding: 0 4px; }
+  .gl-sel.on { border-color: var(--action, #476bc3); background: var(--surface-info, #e8effa); font-weight: 600; }
+  .gl-sel:focus-visible { outline: 2px solid var(--action, #476bc3); outline-offset: 1px; }
+  .gl-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 18px; }
+  .gb-blue { background: #dbeafe; color: #1e40af; } .gb-teal { background: #ccfbf1; color: #115e59; } .gb-indigo { background: #e0e7ff; color: #3730a3; }
+  .gb-sky { background: #e0f2fe; color: #075985; } .gb-gray { background: #f2f0ed; color: #475569; } .gb-amber { background: #fef3c7; color: #92400e; }
+  .gb-green { background: #dcfce7; color: #166534; } .gb-red { background: #fee2e2; color: #991b1b; }
+  .gl-dash { color: var(--text-tertiary, #938c85); }
+  .search-input { min-width: 340px; } #glClear:disabled { opacity: .5; cursor: default; }
 </style>
 <link rel="stylesheet" href="figma_tokens.css">
 <link rel="stylesheet" href="site_footer.css">
@@ -219,12 +242,12 @@
 
     <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
     <div class="ai-alerts">
-      <div class="ai-alert moderate" title="The 24 journal lines show $131.9K of credits and $112.5K of debits, a net $19.4K credit. Revenue billings are posted against expenses, allocations and adjustments.">
+      <div class="ai-alert moderate" title="The 60 journal lines show $214.7K of credits and $213.8K of debits, a net $0.9K credit. Revenue billings are posted against expenses, allocations and adjustments.">
         <div class="ai-alert-content">
           <div class="ai-alert-icon">~</div>
           <div class="ai-alert-body">
-            <div class="ai-alert-title">Credits Exceed Debits by $19.4K</div>
-            <div class="ai-alert-text">The 24 journal lines show $131.9K of credits and $112.5K of debits, a net $19.4K credit. Revenue billings are posted against expenses, allocations and adjustments.</div>
+            <div class="ai-alert-title">Credits Exceed Debits by $0.9K</div>
+            <div class="ai-alert-text">The 60 journal lines show $214.7K of credits and $213.8K of debits, a net $0.9K credit. Revenue billings are posted against expenses, allocations and adjustments.</div>
             <div class="ai-alert-source">AI Insight · Journal lines · NAS Transaction Detail</div>
           </div>
         </div>
@@ -247,30 +270,8 @@
     <!-- Interactive Search & Control Bar -->
     <div class="ctrl-bar">
       <div class="ctrl-left">
-        <input type="text" id="glSearch" class="search-input" placeholder="Search by Invoice #, Journal Name, Account (e.g. 61101, INV-NAS-26001)..." oninput="filterTable()">
-        <select id="catSelect" class="filter-select" onchange="filterTable()">
-          <option value="all">All GL Categories</option>
-          <option value="REV-PROC">REV-PROC (Payroll processing revenue)</option>
-          <option value="REV-IMPL">REV-IMPL (Implementation and setup revenue)</option>
-          <option value="REV-PROJ">REV-PROJ (Project services revenue)</option>
-          <option value="SVC-EMP">SVC-EMP (Service (base) employee expense)</option>
-          <option value="SVC-NE">SVC-NE (Service (base) non-employee expense)</option>
-          <option value="IMP-EMP">IMP-EMP (Implementation employee expense)</option>
-          <option value="IMP-NE">IMP-NE (Implementation non-employee expense)</option>
-          <option value="NDE">NDE (NDE)</option>
-          <option value="RD">RD (R&amp;D allocation)</option>
-          <option value="PM">PM (Product management allocation)</option>
-          <option value="GETS">GETS (GETS allocation)</option>
-          <option value="OTH">OTH (Other shared services)</option>
-          <option value="BD">BD (Bad debt)</option>
-        </select>
-        <select id="jeSelect" class="filter-select" onchange="filterTable()">
-          <option value="all">All JE Categories</option>
-          <option value="Revenue Recognition">Revenue Recognition</option>
-          <option value="Manual Adjustment">Manual Adjustment</option>
-          <option value="Accrual Reverse">Accrual Reverse</option>
-          <option value="Allocation">Allocation</option>
-        </select>
+        <input type="search" id="glSearch" class="search-input" placeholder="Search all columns (e.g. 61101, US01, REV-PROC, 4101)..." aria-label="Search all columns">
+        <button type="button" class="btn" id="glClear" disabled>Clear filters</button>
       </div>
     </div>
 
@@ -280,22 +281,22 @@
       <div class="metric-strip">
         <div class="m-card">
           <div class="m-label">Total Journal Lines</div>
-          <div class="m-val" id="statCount">24 Lines</div>
+          <div class="m-val" id="statCount">60 Lines</div>
         </div>
         <div class="m-card">
           <div class="m-label">Total Debits</div>
-          <div class="m-val" id="statDebit">$112,501.95</div>
+          <div class="m-val" id="statDebit">$213,767.41</div>
           <div class="m-sub" style="color:#544e4a;">Expenses, Allocations &amp; Adjustments</div>
         </div>
         <div class="m-card">
           <div class="m-label">Total Credits</div>
-          <div class="m-val" id="statCredit">$131,899.56</div>
+          <div class="m-val" id="statCredit">$214,708.57</div>
           <div class="m-sub">Earned Revenue Billings</div>
         </div>
         <div class="m-card">
           <div class="m-label">Net Posted (Dr less Cr)</div>
-          <div class="m-val" id="statNet">($19,397.61)</div>
-          <div class="m-sub" style="color:#544e4a;">Debit balance = net cost</div>
+          <div class="m-val" id="statNet">($941.16)</div>
+          <div class="m-sub" style="color:#544e4a;">Credit balance = net revenue</div>
         </div>
       </div>
 
@@ -303,541 +304,10 @@
       <div class="epm-box">
         <div class="epm-box-hdr">
           <span>TRANSACTIONS<span id="tableLineTag"></span></span>
-          <div class="tools"><span id="tableMatchLabel">Showing 24 of 24 journal records · whole dollars</span></div>
+          <div class="tools"><span id="tableMatchLabel">Showing 60 of 60 journal records</span></div>
         </div>
-        <div style="overflow-x:auto;">
-          <table class="epm-table" id="glTable">
-            <thead>
-              <tr>
-                <th>Period</th>
-                <th>Posted Date</th>
-                <th>Legal Entity</th>
-                <th>LOB</th>
-                <th>Dept</th>
-                <th>Account</th>
-                <th>Sub-Acct</th>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Account Description</th>
-                <th>Source</th>
-                <th>JE Category</th>
-                <th>Journal Name</th>
-                <th>JE Line</th>
-                <th>Journal Description</th>
-                <th>Document / Invoice</th>
-                <th class="num">Debit ($)</th>
-                <th class="num">Credit ($)</th>
-                <th class="num">Net ($)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-src="Subledger" data-cat="REV-PROC" data-je="Revenue Recognition">
-                <td>1 (FY27)</td>
-                <td>03-Jul-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40101</td>
-                <td>4101</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-asset">REV-PROC</span></td>
-                <td>ADP, LLC / NAS Payroll Processing</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run NAS Jul</td>
-                <td>41</td>
-                <td>Monthly payroll processing billing, national accounts</td>
-                <td><b>INV-NAS-26001</b></td>
-                <td class="num">0.00</td>
-                <td class="num">36,884.38</td>
-                <td class="num num-pos">(36,884.38)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="REV-PROC" data-je="Revenue Recognition">
-                <td>2 (FY27)</td>
-                <td>04-Aug-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40101</td>
-                <td>4101</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-asset">REV-PROC</span></td>
-                <td>ADP, LLC / NAS Payroll Processing</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run NAS Aug</td>
-                <td>44</td>
-                <td>Monthly payroll processing billing, national accounts</td>
-                <td><b>INV-NAS-26047</b></td>
-                <td class="num">0.00</td>
-                <td class="num">34,783.44</td>
-                <td class="num num-pos">(34,783.44)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="REV-PROC" data-je="Revenue Recognition">
-                <td>3 (FY27)</td>
-                <td>02-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40101</td>
-                <td>4101</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-asset">REV-PROC</span></td>
-                <td>ADP, LLC / NAS Payroll Processing</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run NAS Sep</td>
-                <td>46</td>
-                <td>Monthly payroll processing billing, national accounts</td>
-                <td><b>INV-NAS-26093</b></td>
-                <td class="num">0.00</td>
-                <td class="num">39,451.30</td>
-                <td class="num num-pos">(39,451.30)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="REV-IMPL" data-je="Revenue Recognition">
-                <td>2 (FY27)</td>
-                <td>19-Aug-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40201</td>
-                <td>4201</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-setup">REV-IMPL</span></td>
-                <td>ADP, LLC / NAS Implementation Revenue</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>Lyric Go-Live Revenue Aug</td>
-                <td>12</td>
-                <td>Lyric enterprise implementation milestone billing</td>
-                <td><b>INV-NAS-26061</b></td>
-                <td class="num">0.00</td>
-                <td class="num">11,087.67</td>
-                <td class="num num-pos">(11,087.67)</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="REV-IMPL" data-je="Manual Adjustment">
-                <td>3 (FY27)</td>
-                <td>24-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40201</td>
-                <td>4202</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-setup">REV-IMPL</span></td>
-                <td>ADP, LLC / NAS Implementation Revenue</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>NAS Setup Rev True-up</td>
-                <td>58</td>
-                <td>Month-end true-up, deferred setup fee correction</td>
-                <td><b>INV-NAS-26108</b></td>
-                <td class="num">1,654.21</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">1,654.21</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="REV-PROJ" data-je="Revenue Recognition">
-                <td>3 (FY27)</td>
-                <td>17-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40301</td>
-                <td>4301</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-dcio">REV-PROJ</span></td>
-                <td>ADP, LLC / NAS Project Services</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>Project Services Billing Sep</td>
-                <td>22</td>
-                <td>Consulting and customization hours billed</td>
-                <td><b>INV-NAS-26099</b></td>
-                <td class="num">0.00</td>
-                <td class="num">8,619.77</td>
-                <td class="num num-pos">(8,619.77)</td>
-              </tr>
-              <tr data-src="Routine" data-cat="REV-PROJ" data-je="Accrual Reverse">
-                <td>3 (FY27)</td>
-                <td>01-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>40301</td>
-                <td>4301</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-dcio">REV-PROJ</span></td>
-                <td>ADP, LLC / NAS Project Services</td>
-                <td>Routine</td>
-                <td>Accrual Reverse</td>
-                <td>Reverses NAS_PROJ_ACCR</td>
-                <td>3</td>
-                <td>Aug accrual reversal, project services</td>
-                <td><b>INV-NAS-26088</b></td>
-                <td class="num">2,861.33</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">2,861.33</td>
-              </tr>
-              <tr data-src="Routine" data-cat="SVC-EMP" data-je="Allocation">
-                <td>1 (FY27)</td>
-                <td>30-Jul-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>61101</td>
-                <td>6110</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-hd">SVC-EMP</span></td>
-                <td>ADP, LLC / NAS Service Salaries and Benefits</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>NAS Payroll Journal Jul</td>
-                <td>118</td>
-                <td>Service center salaries and benefits</td>
-                <td><b>PAY-NAS-2607</b></td>
-                <td class="num">16,471.09</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">16,471.09</td>
-              </tr>
-              <tr data-src="Routine" data-cat="SVC-EMP" data-je="Allocation">
-                <td>2 (FY27)</td>
-                <td>31-Aug-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>61101</td>
-                <td>6110</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-hd">SVC-EMP</span></td>
-                <td>ADP, LLC / NAS Service Salaries and Benefits</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>NAS Payroll Journal Aug</td>
-                <td>121</td>
-                <td>Service center salaries and benefits</td>
-                <td><b>PAY-NAS-2608</b></td>
-                <td class="num">16,904.31</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">16,904.31</td>
-              </tr>
-              <tr data-src="Routine" data-cat="SVC-EMP" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>61101</td>
-                <td>6110</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-hd">SVC-EMP</span></td>
-                <td>ADP, LLC / NAS Service Salaries and Benefits</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>NAS Payroll Journal Sep</td>
-                <td>124</td>
-                <td>Service center salaries and benefits</td>
-                <td><b>PAY-NAS-2609</b></td>
-                <td class="num">17,266.36</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">17,266.36</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="SVC-NE" data-je="Revenue Recognition">
-                <td>2 (FY27)</td>
-                <td>27-Aug-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>62101</td>
-                <td>6210</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-hd">SVC-NE</span></td>
-                <td>ADP, LLC / NAS Service Contractors and Hosting</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AP Voucher Run NAS Aug</td>
-                <td>75</td>
-                <td>Contractor and hosting invoices, service operations</td>
-                <td><b>AP-NAS-26312</b></td>
-                <td class="num">5,848.07</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">5,848.07</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="SVC-NE" data-je="Revenue Recognition">
-                <td>3 (FY27)</td>
-                <td>28-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>62101</td>
-                <td>6210</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-hd">SVC-NE</span></td>
-                <td>ADP, LLC / NAS Service Contractors and Hosting</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AP Voucher Run NAS Sep</td>
-                <td>79</td>
-                <td>Contractor and hosting invoices, service operations</td>
-                <td><b>AP-NAS-26388</b></td>
-                <td class="num">6,452.13</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">6,452.13</td>
-              </tr>
-              <tr data-src="Routine" data-cat="SVC-NE" data-je="Accrual Reverse">
-                <td>3 (FY27)</td>
-                <td>02-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>62101</td>
-                <td>6210</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-hd">SVC-NE</span></td>
-                <td>ADP, LLC / NAS Service Contractors and Hosting</td>
-                <td>Routine</td>
-                <td>Accrual Reverse</td>
-                <td>Reverses NAS_HOST_ACCR</td>
-                <td>5</td>
-                <td>Aug hosting accrual reversal</td>
-                <td><b>AP-NAS-26340</b></td>
-                <td class="num">0.00</td>
-                <td class="num">1,073.00</td>
-                <td class="num num-pos">(1,073.00)</td>
-              </tr>
-              <tr data-src="Routine" data-cat="IMP-EMP" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>61201</td>
-                <td>6120</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-hd">IMP-EMP</span></td>
-                <td>ADP, LLC / NAS Implementation Salaries</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>NAS Impl Payroll Journal Sep</td>
-                <td>131</td>
-                <td>Implementation team salaries and benefits</td>
-                <td><b>PAY-NAS-2609I</b></td>
-                <td class="num">7,260.63</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">7,260.63</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="IMP-NE" data-je="Manual Adjustment">
-                <td>1 (FY27)</td>
-                <td>21-Jul-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>62201</td>
-                <td>6220</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-hd">IMP-NE</span></td>
-                <td>ADP, LLC / NAS Implementation Travel and Contractors</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>NAS Impl Travel Reclass</td>
-                <td>33</td>
-                <td>Client site travel reclass to implementation</td>
-                <td><b>EXP-NAS-26071</b></td>
-                <td class="num">2,190.71</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">2,190.71</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="IMP-NE" data-je="Revenue Recognition">
-                <td>3 (FY27)</td>
-                <td>25-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>62201</td>
-                <td>6220</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-hd">IMP-NE</span></td>
-                <td>ADP, LLC / NAS Implementation Travel and Contractors</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AP Voucher Run NAS Impl Sep</td>
-                <td>82</td>
-                <td>Implementation contractor invoices</td>
-                <td><b>AP-NAS-26371</b></td>
-                <td class="num">2,750.01</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">2,750.01</td>
-              </tr>
-              <tr data-src="Routine" data-cat="NDE" data-je="Allocation">
-                <td>2 (FY27)</td>
-                <td>31-Aug-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>63101</td>
-                <td>6310</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-erisa">NDE</span></td>
-                <td>ADP, LLC / NAS NDE Expense</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>NAS NDE Allocation Aug</td>
-                <td>15</td>
-                <td>NDE monthly charge</td>
-                <td><b>ALC-NAS-2608N</b></td>
-                <td class="num">4,345.65</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">4,345.65</td>
-              </tr>
-              <tr data-src="Routine" data-cat="NDE" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>63101</td>
-                <td>6310</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-erisa">NDE</span></td>
-                <td>ADP, LLC / NAS NDE Expense</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>NAS NDE Allocation Sep</td>
-                <td>16</td>
-                <td>NDE monthly charge</td>
-                <td><b>ALC-NAS-2609N</b></td>
-                <td class="num">4,658.97</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">4,658.97</td>
-              </tr>
-              <tr data-src="Routine" data-cat="RD" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>71101</td>
-                <td>7110</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-alloc">RD</span></td>
-                <td>ADP, LLC / R&amp;D Allocation to NAS</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>Shared Svc Allocation Sep</td>
-                <td>201</td>
-                <td>R&amp;D allocation to NAS</td>
-                <td><b>ALC-NAS-2609R</b></td>
-                <td class="num">8,047.50</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">8,047.50</td>
-              </tr>
-              <tr data-src="Routine" data-cat="PM" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>71201</td>
-                <td>7120</td>
-                <td>LYR</td>
-                <td><span class="tag-cat tag-alloc">PM</span></td>
-                <td>ADP, LLC / Product Management Allocation to NAS</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>Shared Svc Allocation Sep</td>
-                <td>202</td>
-                <td>Product management allocation to NAS</td>
-                <td><b>ALC-NAS-2609P</b></td>
-                <td class="num">4,470.83</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">4,470.83</td>
-              </tr>
-              <tr data-src="Routine" data-cat="GETS" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>71301</td>
-                <td>7130</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-alloc">GETS</span></td>
-                <td>ADP, LLC / GETS Allocation to NAS</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>Shared Svc Allocation Sep</td>
-                <td>203</td>
-                <td>GETS allocation to NAS</td>
-                <td><b>ALC-NAS-2609G</b></td>
-                <td class="num">4,023.75</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">4,023.75</td>
-              </tr>
-              <tr data-src="Routine" data-cat="OTH" data-je="Allocation">
-                <td>3 (FY27)</td>
-                <td>30-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>71901</td>
-                <td>7190</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-alloc">OTH</span></td>
-                <td>ADP, LLC / Other Shared Service Allocation to NAS</td>
-                <td>Routine</td>
-                <td>Allocation</td>
-                <td>Shared Svc Allocation Sep</td>
-                <td>204</td>
-                <td>Other shared services allocation to NAS</td>
-                <td><b>ALC-NAS-2609O</b></td>
-                <td class="num">3,129.58</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">3,129.58</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="BD" data-je="Manual Adjustment">
-                <td>2 (FY27)</td>
-                <td>28-Aug-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>64101</td>
-                <td>6410</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-exp">BD</span></td>
-                <td>ADP, LLC / NAS Bad Debt Expense</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>NAS Bad Debt Reserve Aug</td>
-                <td>9</td>
-                <td>Allowance for doubtful accounts, aged receivables</td>
-                <td><b>RSV-NAS-2608</b></td>
-                <td class="num">1,126.65</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">1,126.65</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="BD" data-je="Manual Adjustment">
-                <td>3 (FY27)</td>
-                <td>29-Sep-26</td>
-                <td>US01</td>
-                <td>3100</td>
-                <td>0000</td>
-                <td>64101</td>
-                <td>6410</td>
-                <td>EV5</td>
-                <td><span class="tag-cat tag-exp">BD</span></td>
-                <td>ADP, LLC / NAS Bad Debt Expense</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>NAS Bad Debt Reserve Sep</td>
-                <td>11</td>
-                <td>Allowance for doubtful accounts, aged receivables</td>
-                <td><b>RSV-NAS-2609</b></td>
-                <td class="num">3,040.17</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">3,040.17</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="empty-row" id="glEmpty" hidden style="padding:18px;text-align:center;color:#544e4a;">No journal lines match the current line and filters.</div>
+        <div class="gl-scroll" id="glScroll" tabindex="0" role="region" aria-label="General ledger transactions (scrolls horizontally and vertically)">
+          <table class="epm-table" id="glTable"></table>
         </div>
       </div>
 
@@ -852,12 +322,9 @@
   <div><b>ADP Project Polaris</b> · NAS Level-3 Oracle GL Transaction Ledger · September Close Review</div>
 </footer>
 
-<script src="gl_table.js"></script>
+<script src="nas_gl_sample.js"></script>
 <script>
-  var currentSource = 'all';
-
-  /* Summary-line drill-in: ?line=<id> comes from the NAS REVENUE SUMMARY ($K) table on NAS Revenue Analysis 2.
-     Each line maps to the ledger's GL categories. Derived lines (NOI, margins, per-FTE) have no journal lines and are not linked. */
+  /* Line drill-in: ?line=<id> comes from the NAS Revenue Summary table on NAS Revenue Analysis. Lines map to the ledger's Category column. */
   var EXP = ['SVC-EMP', 'SVC-NE', 'IMP-EMP', 'IMP-NE', 'NDE', 'RD', 'PM', 'GETS', 'OTH', 'BD'];
   var LINES = {
     rev:      { label: 'Revenue (Total NAS Revenue)', cats: ['REV-PROC', 'REV-IMPL', 'REV-PROJ'] },
@@ -889,56 +356,9 @@
     lineCats = ln.cats;
     document.getElementById('tableLineTag').textContent = ' \u00B7 ' + ln.label;
   })();
-
-  function fmt(n) { return n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}); }
-
-  function filterTable() {
-    var query = document.getElementById('glSearch').value.toLowerCase().trim();
-    var cat = document.getElementById('catSelect').value;
-    var je = document.getElementById('jeSelect').value;
-    var rows = document.querySelectorAll('#glTable tbody tr');
-
-    var visibleCount = 0;
-    var totalDebit = 0;
-    var totalCredit = 0;
-
-    rows.forEach(function(r) {
-      var rowText = r.textContent.toLowerCase();
-      var rSrc = r.getAttribute('data-src');
-      var rCat = r.getAttribute('data-cat');
-      var rJe = r.getAttribute('data-je');
-
-      var matchQuery = !query || rowText.includes(query);
-      var matchSrc = currentSource === 'all' || rSrc === currentSource;
-      var matchCat = cat === 'all' || rCat === cat;
-      var matchJe = je === 'all' || rJe === je;
-      var matchLine = !lineCats || lineCats.indexOf(rCat) > -1;
-
-      if (matchQuery && matchSrc && matchCat && matchJe && matchLine) {
-        r.classList.remove('gl-f');
-        visibleCount++;
-        var cells = r.querySelectorAll('td.num');
-        if (cells.length >= 2) {
-          totalDebit += parseFloat(cells[0].textContent.replace(/,/g, '')) || 0;
-          totalCredit += parseFloat(cells[1].textContent.replace(/,/g, '')) || 0;
-        }
-      } else {
-        r.classList.add('gl-f');
-      }
-    });
-
-    var net = totalDebit - totalCredit;
-    document.getElementById('statCount').textContent = visibleCount + ' Lines';
-    document.getElementById('statDebit').textContent = '$' + fmt(totalDebit);
-    document.getElementById('statCredit').textContent = '$' + fmt(totalCredit);
-    document.getElementById('statNet').textContent = net < 0 ? '($' + fmt(Math.abs(net)) + ')' : '$' + fmt(net);
-    document.getElementById('tableMatchLabel').textContent = 'Showing ' + visibleCount + ' of ' + rows.length + ' journal records \u00B7 whole dollars';
-    document.getElementById('glEmpty').hidden = visibleCount > 0;
-    if (window.glRender) glRender(true);
-  }
-
-  if (lineCats) filterTable();
-
+  window.glLineCats = lineCats;
+  /* badge colours for the NAS category column (index 9) */
+  window.GL_BADGES = { 9: { 'REV-PROC': 'gb-sky', 'REV-IMPL': 'gb-green', 'REV-PROJ': 'gb-teal', 'SVC-EMP': 'gb-blue', 'SVC-NE': 'gb-indigo', 'IMP-EMP': 'gb-amber', 'IMP-NE': 'gb-amber', NDE: 'gb-red', RD: 'gb-gray', PM: 'gb-gray', GETS: 'gb-gray', OTH: 'gb-gray', BD: 'gb-red' }, 8: { Tech: 'gb-indigo', COS: 'gb-sky', Cons: 'gb-gray' }, 10: { REV: 'gb-green', ALC: 'gb-indigo', MJE: 'gb-red', ACCR: 'gb-amber' }, 11: { RVR: 'gb-amber' } };
 </script>
 <script>window.RS_PANEL_BU = 'NAS';</script>
 <script src="rs_close_panel.js"></script>
@@ -947,6 +367,7 @@ window.RS_TABLE_TOOLS = {
   card: '.epm-box', title: 'ORACLE GL NAS TRANSACTIONS LEDGER', file: 'NAS_Oracle_GL_Transactions_Sep2026'
 };
 </script>
+<script src="rs_gl_grid.js"></script>
 <script src="rs_table_tools.js"></script>
 <script src="polaris_header.js"></script>
 <script src="polaris_persona.js"></script>

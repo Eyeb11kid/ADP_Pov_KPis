@@ -1,5 +1,4 @@
-/* RS transaction detail: General Ledger grid.
-   - first column (Region) pinned on horizontal scroll
+/* RS transaction detail: General Ledger grid (shared by RS and NAS transaction detail).
    - header row + filter row sticky at the top of the scroll area, content flows under them
    - a select filter under every column header, plus one search box that matches every column
    - badges for Region, Product, Category, JRNL_Code and RVRSL_Code
@@ -8,7 +7,7 @@
    Rows hidden by a filter get class "gl-f" (the Excel export skips them); rows off the current page get "gl-pg". */
 (function () {
   'use strict';
-  var tbl = document.getElementById('glTable'), DATA = window.RS_GL_ROWS;
+  var tbl = document.getElementById('glTable'), DATA = window.GL_ROWS || window.RS_GL_ROWS || window.NAS_GL_ROWS;
   if (!tbl || !DATA) return;
   var PAGE = 20;
   var COLS = [
@@ -23,6 +22,8 @@
     10: { ACCR: 'gb-amber', MJE: 'gb-red', REV: 'gb-green', RCL: 'gb-indigo' },
     11: { RVR: 'gb-amber' }
   };
+  /* a page can add or replace badge colours per column: window.GL_BADGES = { 8: {...}, 9: {...} } */
+  if (window.GL_BADGES) Object.keys(window.GL_BADGES).forEach(function (k) { BADGE[k] = window.GL_BADGES[k]; });
   var state = { q: '', f: {}, page: 1, sort: -1, dir: 1 };
   var rows = DATA.map(function (r, i) { return { i: i, v: r.slice(), text: r.join(' ').toLowerCase() }; });
 

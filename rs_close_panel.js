@@ -1855,7 +1855,7 @@ window.getDefaultCommenter = function () {
     pubSeq.push({ section: true, pgroup: 'Q', text: pubPerDefault('Q'), collapsed: true, editing: false });
     pubSeq.push({ section: true, pgroup: 'Y', text: pubPerDefault('Y'), collapsed: true, editing: false });
 
-    var pubStart = false; try { pubStart = sessionStorage.getItem(PUB_KEY) === '1'; } catch (e) {} // closed by default on load; reopens when it was left open on the previous page
+    var pubStart = true; try { var sp = sessionStorage.getItem(PUB_KEY); if (sp !== null) pubStart = sp === '1'; } catch (e) {} // open by default on first load; after that the open / closed state is remembered page to page
     setPub(pubStart);
   })();
 
