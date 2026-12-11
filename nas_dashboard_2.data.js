@@ -70,8 +70,6 @@ window.NAS_DATA = {
     },
     {
       "id": "hkpi-ret",
-      "href": "revenue_analysis_NAS_2.html#tab-rev-h-loss",
-      "link": "Loss Analysis",
       "tip": "<b>Retention %</b><br><b>How it's calculated</b><br>1 − (Loss dollars ÷ opening revenue base). Var in bps = Actual % − Plan %",
       "val": "92.4%",
       "planVal": "92.0%",
