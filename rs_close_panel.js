@@ -1592,7 +1592,9 @@ window.getDefaultCommenter = function () {
     // On by default (a page can set window.RS_PANEL_CLOSABLE = false): a close icon in the panel header folds the whole panel into one floating AI button at the bottom right;
     // selecting that button slides the panel back in from the right.
     var pubFab = null, pubClose = null, pubAnim = null;
+    var PUB_KEY = 'polaris.closepanel.open'; /* panel open / closed is remembered from page to page (session) */
     function setPub(open, animate) {
+      try { sessionStorage.setItem(PUB_KEY, open ? '1' : '0'); } catch (e) {}
       if (pubAnim) { clearTimeout(pubAnim); pubAnim = null; pubPanel.classList.remove('pub-in', 'pub-out'); }
       var motion = animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       if (!open && animate && motion && !pubPanel.hidden) { // slide out, then hide
@@ -1614,8 +1616,8 @@ window.getDefaultCommenter = function () {
       pubPanel.querySelector('.pub-hdr-btns').appendChild(pubClose);
       pubFab = document.createElement('button');
       pubFab.type = 'button'; pubFab.className = 'pub-fab'; pubFab.id = 'pub-fab'; pubFab.hidden = true;
-      pubFab.setAttribute('aria-label', 'Open close commentary and Polaris Assistant'); pubFab.title = 'Close commentary and Polaris Assistant';
-      pubFab.innerHTML = '<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z"/></svg><span>Polaris Assistant</span>';
+      pubFab.setAttribute('aria-label', 'Open Polaris Close Assistant'); pubFab.title = 'Polaris Close Assistant';
+      pubFab.innerHTML = '<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M7.5 1.5a.5.5 0 0 1 .5.5v1.2a4.5 4.5 0 0 1 3.8 3.8h1.2a.5.5 0 0 1 0 1h-1.2A4.5 4.5 0 0 1 8 11.8v1.2a.5.5 0 0 1-1 0v-1.2A4.5 4.5 0 0 1 3.2 8H2a.5.5 0 0 1 0-1h1.2A4.5 4.5 0 0 1 7 3.2V2a.5.5 0 0 1 .5-.5z"/></svg><span>Polaris Close Assistant</span>';
       document.body.appendChild(pubFab);
       pubClose.addEventListener('click', function () { setPub(false, true); pubFab.focus(); });
       pubFab.addEventListener('click', function () { setPub(true, true); pubClose.focus(); });
@@ -1853,7 +1855,8 @@ window.getDefaultCommenter = function () {
     pubSeq.push({ section: true, pgroup: 'Q', text: pubPerDefault('Q'), collapsed: true, editing: false });
     pubSeq.push({ section: true, pgroup: 'Y', text: pubPerDefault('Y'), collapsed: true, editing: false });
 
-    setPub(true); // panel is open by default on load
+    var pubStart = false; try { pubStart = sessionStorage.getItem(PUB_KEY) === '1'; } catch (e) {} // closed by default on load; reopens when it was left open on the previous page
+    setPub(pubStart);
   })();
 
   // Initialize on page load

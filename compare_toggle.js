@@ -16,12 +16,13 @@
   if (!anchor || document.getElementById('compareMode')) return;
 
   var KEY = 'polaris.compare';
-  try { var qc = /[?&]cm=([A-Z,]+)/.exec(location.search), qy = /[?&]yoy=([01])/.exec(location.search); if (qc) sessionStorage.setItem(KEY, qc[1]); if (qy) sessionStorage.setItem(KEY + '.yoy', qy[1]); } catch (e) {}
+  try { var qc = /[?&]cm=([A-Z,]+)/.exec(location.search), qy = /[?&]yoy=([01])/.exec(location.search); if (qc) sessionStorage.setItem(KEY, qc[1]); sessionStorage.setItem(KEY + '.yoy', '1'); /* YoY is always on at page load */ } catch (e) {}
   var M = [['AP', 'Act vs. Plan'], ['AF', 'Act vs. Fcst']]; /* Fcst vs. Plan (Plan to Forecast) removed from the header toggle */
   var on = { AP: true, AF: true, YY: true }; /* YY = YoY, switched from the YoY button in the Month / QTD / YTD / FY toggle */ /* several can be on at once; Act vs. Plan on at load */
   try { var s = sessionStorage.getItem(KEY); if (s) { var o = {}; s.split(',').forEach(function (k) { if (/^(AP|AF)$/.test(k)) o[k] = true; }); if (Object.keys(o).length) on = o; } } catch (e) {}
 
-  try { if (sessionStorage.getItem(KEY + '.yoy') === '0') on.YY = false; } catch (e) {}
+  /* YoY always starts on: a saved "off" choice is not restored */
+  on.YY = true; /* the restore above replaces the whole object, so set YoY again */
   var yoyBtn = null;
   /* YoY button: added to the period toggle (Month | QTD | YTD | FY). It is not a period, so it has no data-p and the period scripts ignore it. */
   function addYoy() {
