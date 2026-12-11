@@ -130,6 +130,33 @@
   .nd { cursor: pointer; }
   /* Drill-in context (arrives from a revenue line on RS Revenue Analysis 2) */
   .empty-row td { text-align: center; color: #544e4a; padding: 18px; white-space: normal; }
+
+  /* GL grid: pinned first column, sticky header + filter row, badges, 20-row pages */
+  .gl-scroll { overflow: auto; max-height: 520px; position: relative; border-top: 1px solid var(--border); }
+  #glTable { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+  #glTable thead th { position: sticky !important; z-index: 3; background: var(--surface-alt, #f7f6f4); cursor: default; }
+  #glTable thead tr.gl-heads th { top: 0; height: 34px; cursor: pointer; user-select: none; padding-right: 20px; border-bottom: 0; }
+  #glTable thead tr.gl-filters th { top: 34px; height: 36px; padding: 0 6px; border-bottom: 1px solid var(--text-quaternary, #938c85); }
+  #glTable thead tr.gl-heads th::after { content: "\2195"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 12px; opacity: 0; }
+  #glTable thead tr.gl-heads th:hover::after { opacity: .45; }
+  #glTable thead tr.gl-heads th[aria-sort="ascending"]::after { content: "\25B2"; opacity: 1; }
+  #glTable thead tr.gl-heads th[aria-sort="descending"]::after { content: "\25BC"; opacity: 1; }
+  #glTable thead tr.gl-heads th:hover { color: var(--action-active, #324fa5); }
+  #glTable th:first-child, #glTable td:first-child { position: sticky !important; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--border, #e3dfda); }
+  #glTable thead th:first-child { z-index: 5; }
+  #glTable tbody td:first-child { background: var(--surface, #fff); }
+  #glTable tbody tr:hover td:first-child { background: var(--surface-alt, #f7f6f4); }
+  #glTable td { background: var(--surface, #fff); }
+  #glTable tr.gl-pg { display: none; }
+  .gl-sel { width: 100%; min-width: 86px; height: 26px; font: inherit; font-size: 12px; color: var(--text-primary); background: var(--surface, #fff); border: 1px solid var(--border-strong, #b8b0a8); border-radius: 4px; padding: 0 4px; }
+  .gl-sel.on { border-color: var(--action, #476bc3); background: var(--surface-info, #e8effa); font-weight: 600; }
+  .gl-sel:focus-visible { outline: 2px solid var(--action, #476bc3); outline-offset: 1px; }
+  .gl-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; line-height: 18px; }
+  .gb-blue { background: #dbeafe; color: #1e40af; } .gb-teal { background: #ccfbf1; color: #115e59; } .gb-indigo { background: #e0e7ff; color: #3730a3; }
+  .gb-sky { background: #e0f2fe; color: #075985; } .gb-gray { background: #f2f0ed; color: #475569; } .gb-amber { background: #fef3c7; color: #92400e; }
+  .gb-green { background: #dcfce7; color: #166534; } .gb-red { background: #fee2e2; color: #991b1b; }
+  .gl-dash { color: var(--text-tertiary, #938c85); }
+  .search-input { min-width: 340px; } #glClear:disabled { opacity: .5; cursor: default; }
 </style>
 <link rel="stylesheet" href="site_footer.css">
 <link rel="stylesheet" href="polaris_header.css">
@@ -215,23 +242,23 @@
 
     <!-- AI-Driven Insight Alerts — Waypoint Banner Alert style -->
     <div class="ai-alerts">
-      <div class="ai-alert moderate" title="The 20 journal lines carry $220.3K of credits against $19.0K of debits, a net posted credit of $201.3K. This is in line with earned revenue and billings being posted to revenue accounts.">
+      <div class="ai-alert moderate" title="The 60 sample journal lines carry $304.1K of credits against $181.2K of debits, a net posted credit of $122.9K. This is in line with earned revenue and billings being posted to revenue accounts.">
         <div class="ai-alert-content">
           <div class="ai-alert-icon">~</div>
           <div class="ai-alert-body">
             <div class="ai-alert-title">Credits Far Exceed Debits</div>
-            <div class="ai-alert-text">The 20 journal lines carry $220.3K of credits against $19.0K of debits, a net posted credit of $201.3K. This is in line with earned revenue and billings being posted to revenue accounts.</div>
+            <div class="ai-alert-text">The 60 sample journal lines carry $304.1K of credits against $181.2K of debits, a net posted credit of $122.9K. This is in line with earned revenue and billings being posted to revenue accounts.</div>
             <div class="ai-alert-source">AI Insight · Journal lines · Revenue Transaction Detail</div>
           </div>
         </div>
         <button class="ai-alert-close" aria-label="Dismiss" onclick="this.closest('.ai-alert').remove()">&#x2715;</button>
       </div>
-      <div class="ai-alert moderate" title="Several lines are Manual Adjustment or Accrual Reverse entries (for example AR-ERISA advisory true-ups). Confirm supporting documentation before close.">
+      <div class="ai-alert moderate" title="Several lines are manual journals (MJE), accrual journals (ACCR) or reclasses (RCL) with a reversal code. Confirm supporting documentation before close.">
         <div class="ai-alert-content">
           <div class="ai-alert-icon">~</div>
           <div class="ai-alert-body">
             <div class="ai-alert-title">Review Manual Adjustments and True-ups</div>
-            <div class="ai-alert-text">Several lines are Manual Adjustment or Accrual Reverse entries (for example AR-ERISA advisory true-ups). Confirm supporting documentation before close.</div>
+            <div class="ai-alert-text">Several lines are manual journals (MJE), accrual journals (ACCR) or reclasses (RCL) with a reversal code. Confirm supporting documentation before close.</div>
             <div class="ai-alert-source">AI Insight · JE category &amp; source analysis</div>
           </div>
         </div>
@@ -243,22 +270,8 @@
     <!-- Interactive Search & Control Bar -->
     <div class="ctrl-bar">
       <div class="ctrl-left">
-        <input type="text" id="glSearch" class="search-input" placeholder="Search by Invoice #, Journal Name, Account (e.g. 60101, INV-2300100)..." oninput="filterTable()">
-        <select id="catSelect" class="filter-select" onchange="filterTable()">
-          <option value="all">All Revenue Categories</option>
-          <option value="AR-ERISA">AR-ERISA (Advisory True-ups)</option>
-          <option value="ASSET">ASSET (Asset-Based Fees)</option>
-          <option value="HD">HD (Hard Dollar Participant Fees)</option>
-          <option value="SETUP">SETUP (Plan Setup Fees)</option>
-          <option value="DCIO">DCIO (Fund Partner Fees)</option>
-        </select>
-        <select id="jeSelect" class="filter-select" onchange="filterTable()">
-          <option value="all">All JE Categories</option>
-          <option value="Revenue Recognition">Revenue Recognition</option>
-          <option value="Manual Adjustment">Manual Adjustment</option>
-          <option value="Accrual Reverse">Accrual Reverse</option>
-          <option value="OTC_Credit_Reclass">OTC Credit Reclass</option>
-        </select>
+        <input type="search" id="glSearch" class="search-input" placeholder="Search all columns (e.g. 60101, US01, ACCR, 6104)..." aria-label="Search all columns">
+        <button type="button" class="btn" id="glClear" disabled>Clear filters</button>
       </div>
     </div>
 
@@ -293,455 +306,9 @@
           <span>TRANSACTIONS<span id="tableLineTag"></span></span>
           <div class="tools"><span id="tableMatchLabel">Showing 20 of 20 journal records</span></div>
         </div>
-        <div style="overflow-x:auto;">
-          <table class="epm-table" id="glTable">
-            <thead>
-              <tr>
-                <th>Period</th>
-                <th>Posted Date</th>
-                <th>Legal Entity</th>
-                <th>LOB</th>
-                <th>Dept</th>
-                <th>Account</th>
-                <th>Sub-Acct</th>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Account Description</th>
-                <th>Source</th>
-                <th>JE Category</th>
-                <th>Journal Name</th>
-                <th>JE Line</th>
-                <th>Journal Description</th>
-                <th>Document / Invoice</th>
-                <th class="num">Debit ($)</th>
-                <th class="num">Credit ($)</th>
-                <th class="num">Net ($)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr data-src="Routine" data-cat="AR-ERISA" data-je="Accrual Reverse">
-                <td>1 (FY23)</td>
-                <td>04-Oct-22</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6102</td>
-                <td>176</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Routine</td>
-                <td>Accrual Reverse Next Month</td>
-                <td>Reverses R01036MB_ERISA</td>
-                <td>10</td>
-                <td>Apr'23 EBA ACRL Mid Mkt Advisory Fee</td>
-                <td><b>INV-2300100</b></td>
-                <td class="num">0.00</td>
-                <td class="num">11,369.88</td>
-                <td class="num num-pos">(11,369.88)</td>
-              </tr>
-              <tr data-src="OTC_Receivables" data-cat="HD" data-je="OTC_Credit_Reclass">
-                <td>2 (FY23)</td>
-                <td>03-Nov-22</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60102</td>
-                <td>9900</td>
-                <td>11E</td>
-                <td><span class="tag-cat tag-hd">HD</span></td>
-                <td>ADP, LLC / Retirement Participant Fees</td>
-                <td>OTC_Receivables</td>
-                <td>OTC_Credit_Reclass</td>
-                <td>OTC_Receivables_Reclass</td>
-                <td>39</td>
-                <td>Journal Import Created - Participant Reclass</td>
-                <td><b>INV-2300137</b></td>
-                <td class="num">2,922.83</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">2,922.83</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="AR-ERISA" data-je="Manual Adjustment">
-                <td>3 (FY23)</td>
-                <td>02-Dec-22</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6103</td>
-                <td>177</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>RS Rev True-up Small Mkt</td>
-                <td>68</td>
-                <td>Month-end true-up Small Mkt Plan Sponsor</td>
-                <td><b>INV-2300174</b></td>
-                <td class="num">0.00</td>
-                <td class="num">8,100.69</td>
-                <td class="num num-pos">(8,100.69)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="ASSET" data-je="Revenue Recognition">
-                <td>4 (FY23)</td>
-                <td>05-Jan-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60110</td>
-                <td>5001</td>
-                <td>201</td>
-                <td><span class="tag-cat tag-asset">ASSET</span></td>
-                <td>ADP, LLC / Asset-Based Custodial Fee</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run AUM Jan</td>
-                <td>97</td>
-                <td>Monthly billing 401K Small Market Asset Basis</td>
-                <td><b>INV-2300211</b></td>
-                <td class="num">0.00</td>
-                <td class="num">41,205.52</td>
-                <td class="num num-pos">(41,205.52)</td>
-              </tr>
-              <tr data-src="Routine" data-cat="SETUP" data-je="Accrual Reverse">
-                <td>5 (FY23)</td>
-                <td>02-Feb-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60120</td>
-                <td>7001</td>
-                <td>310</td>
-                <td><span class="tag-cat tag-setup">SETUP</span></td>
-                <td>ADP, LLC / Plan Conversion &amp; Setup</td>
-                <td>Routine</td>
-                <td>Accrual Reverse Next Month</td>
-                <td>Reverses R01036MB_Setup</td>
-                <td>126</td>
-                <td>Apr'23 EBA ACRL Mid Mkt Conversion</td>
-                <td><b>INV-2300248</b></td>
-                <td class="num">1,369.86</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">1,369.86</td>
-              </tr>
-              <tr data-src="OTC_Receivables" data-cat="DCIO" data-je="OTC_Credit_Reclass">
-                <td>6 (FY23)</td>
-                <td>03-Mar-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60130</td>
-                <td>8001</td>
-                <td>405</td>
-                <td><span class="tag-cat tag-dcio">DCIO</span></td>
-                <td>ADP, LLC / Fund Manager Partner Fees</td>
-                <td>OTC_Receivables</td>
-                <td>OTC_Credit_Reclass</td>
-                <td>OTC_Receivables_DCIO</td>
-                <td>155</td>
-                <td>Journal Import Created - Partner Share</td>
-                <td><b>INV-2300285</b></td>
-                <td class="num">0.00</td>
-                <td class="num">2,110.28</td>
-                <td class="num num-pos">(2,110.28)</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="AR-ERISA" data-je="Manual Adjustment">
-                <td>7 (FY23)</td>
-                <td>04-Apr-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6102</td>
-                <td>176</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>RS Rev True-up Apr</td>
-                <td>184</td>
-                <td>Month-end true-up Small Mkt Participant</td>
-                <td><b>INV-2300322</b></td>
-                <td class="num">0.00</td>
-                <td class="num">18,082.21</td>
-                <td class="num num-pos">(18,082.21)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="HD" data-je="Revenue Recognition">
-                <td>8 (FY23)</td>
-                <td>03-May-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60102</td>
-                <td>9900</td>
-                <td>11E</td>
-                <td><span class="tag-cat tag-hd">HD</span></td>
-                <td>ADP, LLC / Retirement Participant Fees</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run HD May</td>
-                <td>213</td>
-                <td>Monthly billing 401K Small Market Base Fees</td>
-                <td><b>INV-2300359</b></td>
-                <td class="num">694.43</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">694.43</td>
-              </tr>
-              <tr data-src="Routine" data-cat="AR-ERISA" data-je="Accrual Reverse">
-                <td>9 (FY23)</td>
-                <td>02-Jun-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6103</td>
-                <td>177</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Routine</td>
-                <td>Accrual Reverse Next Month</td>
-                <td>Reverses R01036MB_ERISA</td>
-                <td>242</td>
-                <td>Apr'23 EBA ACRL Mid Mkt Accrual</td>
-                <td><b>INV-2300396</b></td>
-                <td class="num">0.00</td>
-                <td class="num">4,931.51</td>
-                <td class="num num-pos">(4,931.51)</td>
-              </tr>
-              <tr data-src="OTC_Receivables" data-cat="ASSET" data-je="OTC_Credit_Reclass">
-                <td>10 (FY23)</td>
-                <td>05-Jul-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60110</td>
-                <td>5001</td>
-                <td>201</td>
-                <td><span class="tag-cat tag-asset">ASSET</span></td>
-                <td>ADP, LLC / Asset-Based Custodial Fee</td>
-                <td>OTC_Receivables</td>
-                <td>OTC_Credit_Reclass</td>
-                <td>OTC_Receivables_AUM</td>
-                <td>271</td>
-                <td>Journal Import Created - Custodial Trueup</td>
-                <td><b>INV-2300433</b></td>
-                <td class="num">0.00</td>
-                <td class="num">28,539.30</td>
-                <td class="num num-pos">(28,539.30)</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="SETUP" data-je="Manual Adjustment">
-                <td>11 (FY23)</td>
-                <td>03-Aug-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60120</td>
-                <td>7001</td>
-                <td>310</td>
-                <td><span class="tag-cat tag-setup">SETUP</span></td>
-                <td>ADP, LLC / Plan Conversion &amp; Setup</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>RS Rev True-up Setup</td>
-                <td>300</td>
-                <td>Month-end true-up Small Mkt Implementation</td>
-                <td><b>INV-2300470</b></td>
-                <td class="num">8,949.78</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">8,949.78</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="DCIO" data-je="Revenue Recognition">
-                <td>12 (FY23)</td>
-                <td>05-Sep-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60130</td>
-                <td>8001</td>
-                <td>405</td>
-                <td><span class="tag-cat tag-dcio">DCIO</span></td>
-                <td>ADP, LLC / Fund Manager Partner Fees</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run DCIO Sep</td>
-                <td>329</td>
-                <td>Monthly billing 401K Small Partner Revenue</td>
-                <td><b>INV-2300507</b></td>
-                <td class="num">0.00</td>
-                <td class="num">1,164.38</td>
-                <td class="num num-pos">(1,164.38)</td>
-              </tr>
-              <tr data-src="Routine" data-cat="AR-ERISA" data-je="Accrual Reverse">
-                <td>1 (FY23)</td>
-                <td>04-Oct-22</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6102</td>
-                <td>176</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Routine</td>
-                <td>Accrual Reverse Next Month</td>
-                <td>Reverses R01036MB_Major</td>
-                <td>358</td>
-                <td>Apr'23 EBA ACRL Mid Mkt Major Advisory Run</td>
-                <td><b>INV-2300544</b></td>
-                <td class="num">0.00</td>
-                <td class="num">60,283.17</td>
-                <td class="num num-pos">(60,283.17)</td>
-              </tr>
-              <tr data-src="OTC_Receivables" data-cat="HD" data-je="OTC_Credit_Reclass">
-                <td>2 (FY23)</td>
-                <td>03-Nov-22</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60102</td>
-                <td>9900</td>
-                <td>11E</td>
-                <td><span class="tag-cat tag-hd">HD</span></td>
-                <td>ADP, LLC / Retirement Participant Fees</td>
-                <td>OTC_Receivables</td>
-                <td>OTC_Credit_Reclass</td>
-                <td>OTC_Receivables_Batch2</td>
-                <td>387</td>
-                <td>Journal Import Created - Batch Fee Adjustment</td>
-                <td><b>INV-2300581</b></td>
-                <td class="num">383.56</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">383.56</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="AR-ERISA" data-je="Manual Adjustment">
-                <td>3 (FY23)</td>
-                <td>02-Dec-22</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6103</td>
-                <td>177</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>RS Rev True-up Dec</td>
-                <td>416</td>
-                <td>Month-end true-up Small Mkt Plan Retainage</td>
-                <td><b>INV-2300618</b></td>
-                <td class="num">0.00</td>
-                <td class="num">6,703.93</td>
-                <td class="num num-pos">(6,703.93)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="ASSET" data-je="Revenue Recognition">
-                <td>4 (FY23)</td>
-                <td>05-Jan-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60110</td>
-                <td>5001</td>
-                <td>201</td>
-                <td><span class="tag-cat tag-asset">ASSET</span></td>
-                <td>ADP, LLC / Asset-Based Custodial Fee</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run AUM Mid</td>
-                <td>445</td>
-                <td>Monthly billing 401K Mid Market Asset Growth</td>
-                <td><b>INV-2300655</b></td>
-                <td class="num">0.00</td>
-                <td class="num">21,178.10</td>
-                <td class="num num-pos">(21,178.10)</td>
-              </tr>
-              <tr data-src="Routine" data-cat="SETUP" data-je="Accrual Reverse">
-                <td>5 (FY23)</td>
-                <td>02-Feb-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60120</td>
-                <td>7001</td>
-                <td>310</td>
-                <td><span class="tag-cat tag-setup">SETUP</span></td>
-                <td>ADP, LLC / Plan Conversion &amp; Setup</td>
-                <td>Routine</td>
-                <td>Accrual Reverse Next Month</td>
-                <td>Reverses R01036MB_Conv</td>
-                <td>474</td>
-                <td>Apr'23 EBA ACRL Mid Mkt Conversion Run</td>
-                <td><b>INV-2300692</b></td>
-                <td class="num">4,680.60</td>
-                <td class="num">0.00</td>
-                <td class="num num-neg">4,680.60</td>
-              </tr>
-              <tr data-src="OTC_Receivables" data-cat="DCIO" data-je="OTC_Credit_Reclass">
-                <td>6 (FY23)</td>
-                <td>03-Mar-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60130</td>
-                <td>8001</td>
-                <td>405</td>
-                <td><span class="tag-cat tag-dcio">DCIO</span></td>
-                <td>ADP, LLC / Fund Manager Partner Fees</td>
-                <td>OTC_Receivables</td>
-                <td>OTC_Credit_Reclass</td>
-                <td>OTC_Receivables_DCIO2</td>
-                <td>503</td>
-                <td>Journal Import Created - Partner Settlement</td>
-                <td><b>INV-2300729</b></td>
-                <td class="num">0.00</td>
-                <td class="num">894.98</td>
-                <td class="num num-pos">(894.98)</td>
-              </tr>
-              <tr data-src="Spreadsheet" data-cat="AR-ERISA" data-je="Manual Adjustment">
-                <td>7 (FY23)</td>
-                <td>04-Apr-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60101</td>
-                <td>6102</td>
-                <td>176</td>
-                <td><span class="tag-cat tag-erisa">AR-ERISA</span></td>
-                <td>ADP, LLC / Retirement Recordkeeping</td>
-                <td>Spreadsheet</td>
-                <td>Manual Adjustment</td>
-                <td>RS Rev True-up Apr Batch</td>
-                <td>532</td>
-                <td>Month-end true-up Small Mkt Plan Conversion</td>
-                <td><b>INV-2300766</b></td>
-                <td class="num">0.00</td>
-                <td class="num">13,205.49</td>
-                <td class="num num-pos">(13,205.49)</td>
-              </tr>
-              <tr data-src="Subledger" data-cat="HD" data-je="Revenue Recognition">
-                <td>8 (FY23)</td>
-                <td>03-May-23</td>
-                <td>US01</td>
-                <td>2260</td>
-                <td>0000</td>
-                <td>60102</td>
-                <td>9900</td>
-                <td>11E</td>
-                <td><span class="tag-cat tag-hd">HD</span></td>
-                <td>ADP, LLC / Retirement Participant Fees</td>
-                <td>Subledger</td>
-                <td>Revenue Recognition</td>
-                <td>AR Billing Run HD May2</td>
-                <td>561</td>
-                <td>Monthly billing 401K Small Base Fee Adjustment</td>
-                <td><b>INV-2300803</b></td>
-                <td class="num">0.00</td>
-                <td class="num">2,516.44</td>
-                <td class="num num-pos">(2,516.44)</td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="empty-row" id="glEmpty" hidden style="padding:18px;text-align:center;color:#544e4a;">No journal lines match the current line and filters.</div>
+        <div class="gl-scroll" id="glScroll" tabindex="0" role="region" aria-label="General ledger transactions (scrolls horizontally and vertically)">
+          <table class="epm-table" id="glTable"></table>
+        </div>
         </div>
       </div>
 
@@ -755,12 +322,9 @@
   <div><b>ADP Project Polaris</b> · Level-3 Oracle GL Transaction Ledger · September Close Review</div>
 </footer>
 
-<script src="gl_table.js"></script>
+<script src="rs_gl_sample.js"></script>
 <script>
-  var currentSource = 'all';
-
-  /* Revenue-line drill-in: ?line=<id> comes from RS Revenue Analysis 2. Lines map to the ledger's revenue categories.
-     Sample ledger: no rows exist for client funds interest (offset), so that line shows an empty result. */
+  /* Revenue-line drill-in: ?line=<id> comes from RS Revenue Analysis 2. Lines map to the ledger's Category column. */
   var LINES = {
     rev:     { label: 'Revenue (Total ADP Revenue, includes client funds interest)', cats: null },
     proc:    { label: 'Processing revenue', cats: ['ASSET', 'HD', 'AR-ERISA'] },
@@ -779,70 +343,14 @@
     lineCats = ln.cats;
     document.getElementById('tableLineTag').textContent = ' \u00B7 ' + ln.label;
   })();
-
-  function filterSource(src) {
-    currentSource = src;
-    var pills = document.querySelectorAll('.ef-pill');
-    pills.forEach(function(p) {
-      if (p.textContent.includes(src === 'all' ? 'All' : src)) p.classList.add('active');
-      else p.classList.remove('active');
-    });
-    filterTable();
-  }
-
-  function filterTable() {
-    var query = document.getElementById('glSearch').value.toLowerCase().trim();
-    var cat = document.getElementById('catSelect').value;
-    var je = document.getElementById('jeSelect').value;
-    var rows = document.querySelectorAll('#glTable tbody tr');
-    
-    var visibleCount = 0;
-    var totalDebit = 0;
-    var totalCredit = 0;
-
-    rows.forEach(function(r) {
-      var rowText = r.textContent.toLowerCase();
-      var rSrc = r.getAttribute('data-src');
-      var rCat = r.getAttribute('data-cat');
-      var rJe = r.getAttribute('data-je');
-
-      var matchQuery = !query || rowText.includes(query);
-      var matchSrc = currentSource === 'all' || rSrc === currentSource;
-      var matchCat = cat === 'all' || rCat === cat;
-      var matchJe = je === 'all' || rJe === je;
-      var matchLine = !lineCats || lineCats.indexOf(rCat) > -1;
-
-      if (matchQuery && matchSrc && matchCat && matchJe && matchLine) {
-        r.classList.remove('gl-f');
-        visibleCount++;
-        var cells = r.querySelectorAll('td.num');
-        if (cells.length >= 2) {
-          totalDebit += parseFloat(cells[0].textContent.replace(/,/g, '')) || 0;
-          totalCredit += parseFloat(cells[1].textContent.replace(/,/g, '')) || 0;
-        }
-      } else {
-        r.classList.add('gl-f');
-      }
-    });
-
-    var net = totalDebit - totalCredit;
-    document.getElementById('statCount').textContent = visibleCount + ' Lines';
-    document.getElementById('statDebit').textContent = '$' + totalDebit.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    document.getElementById('statCredit').textContent = '$' + totalCredit.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-    document.getElementById('statNet').textContent = '(' + '$' + Math.abs(net).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ')';
-    document.getElementById('tableMatchLabel').textContent = 'Showing ' + visibleCount + ' of ' + rows.length + ' journal records';
-    document.getElementById('glEmpty').hidden = visibleCount > 0;
-    if (window.glRender) glRender(true);
-  }
-
-  if (lineCats) filterTable();
-
+  window.glLineCats = lineCats;
 </script>
 <script>
 window.RS_TABLE_TOOLS = {
   card: '.epm-box', title: 'ORACLE GL REVENUE TRANSACTIONS LEDGER', file: 'RS_Oracle_GL_Transactions_Sep2026'
 };
 </script>
+<script src="rs_gl_grid.js"></script>
 <script src="rs_table_tools.js"></script>
 <script src="rs_close_panel.js"></script>
 <script src="polaris_header.js"></script>
