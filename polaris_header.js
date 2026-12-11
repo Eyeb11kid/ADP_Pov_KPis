@@ -661,7 +661,7 @@
   /* ============================================================ BREADCRUMBS */
   var trail = null, previewTrail = null;
   var KNOWN_FILES = (function () { var s = []; PAGES.forEach(function (p) { for (var k in p.file) s.push(p.file[k]); }); return s; })();
-  function crumbLabel(p) { return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Executive CFO Dashboard' : p.label; }
+  function crumbLabel(p) { if (p.code === 'P05' && CUR_BU === 'NAS') return 'Expense Detail'; return p.code === 'P03' ? CUR_BU + ' Dashboard' : p.code === 'P01' ? 'Executive CFO Dashboard' : p.label; }
   // Hierarchy: Corporate CFO (P01) > BU Dashboard (P03) > Revenue / Expense / Sales (P04, P05, P09) > Transaction Detail (P07)
   var PARENT = { P03: 'P01', P04: 'P03', P05: 'P03', P07: 'P04', P08: 'P03', P09: 'P03' };
   function pageByCode(c) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i].code === c) return PAGES[i]; return null; }

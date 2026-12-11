@@ -27,7 +27,7 @@ window.NAS_DATA = {
     {
       "id": "hkpi-noi",
       "href": "expense_pl_NAS_2.html",
-      "link": "Expense Analysis",
+      "link": "Expense Detail",
       "tip": "<b>NOI (EBIT)</b><br><b>How it's calculated</b><br>Total revenue − (Field expense + NDE + Shared service allocations). Margin = NOI ÷ Total revenue; margin Var in bps",
       "val": "$25.0M",
       "planVal": "$21.9M",

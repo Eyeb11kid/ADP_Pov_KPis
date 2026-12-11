@@ -5465,7 +5465,7 @@ window.NAS_DATA = {
         "+150 bps",
         "fav"
       ],
-      "link": "Expense Analysis",
+      "link": "Expense Detail",
       "id": "hkpi-noi",
       "planVal": "$21.9M",
       "plan": "$21.9M",
