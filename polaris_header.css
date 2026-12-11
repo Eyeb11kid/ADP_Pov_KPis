@@ -300,3 +300,6 @@ body.pf-fade main { transition: opacity .15s; opacity: .6; }
   .pdk-deck .ri-btn, .pdk-deck .sc-col-btn, .pdk-deck .wp-filter-btn, .pdk-deck .ai-alert-close, .pdk-deck .wp-sort, .pdk-deck .cm-bell { display: none !important; }
   .pdk-deck .ai-alert-text { -webkit-line-clamp: unset !important; display: block !important; }
 }
+
+/* "Refreshed:" label on two lines (label, then date and time) */
+.chrome .ds .ds-ref { display: inline-block; white-space: nowrap; line-height: 1.25; text-align: left; }

@@ -564,7 +564,7 @@
     ui.ds.appendChild(h('span', { class: 'pf-spin', 'aria-hidden': 'true' }));
     if (loading) { ui.ds.appendChild(h('span', { text: 'Refreshing data\u2026' })); }
     else {
-      ui.ds.appendChild(h('span', { class: 'ds-ref', text: 'Refreshed ' + DATA.refreshed }));
+      var rf = h('span', { class: 'ds-ref' }); rf.appendChild(document.createTextNode('Refreshed:')); rf.appendChild(document.createElement('br')); rf.appendChild(document.createTextNode(DATA.refreshed)); ui.ds.appendChild(rf);
     }
     ui.banner.hidden = ver === 'final';
   }

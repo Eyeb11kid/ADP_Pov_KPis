@@ -73,3 +73,16 @@ header.chrome .chrome-c { flex: 1 1 auto; display: flex; justify-content: center
 /* PDF button: right-aligned at the end of the second header bar */
 .app-subbar .subbar-r{flex:1 1 auto}
 .app-subbar .subbar-r .pf-pdf{margin-left:auto}
+
+/* Second header bar: one row only. When the controls do not fit, the bar scrolls left / right instead of wrapping or clipping. */
+.app-subbar { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.45) transparent; }
+.app-subbar::-webkit-scrollbar { height: 6px; }
+.app-subbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.45); border-radius: 3px; }
+.app-subbar::-webkit-scrollbar-track { background: transparent; }
+.app-subbar .subbar-l, .app-subbar .subbar-r { flex-wrap: nowrap; flex: none; min-width: max-content; }
+.app-subbar .subbar-r { flex: 1 0 auto; }
+.app-subbar .wp-seg, .app-subbar .fy-btn, .app-subbar .pf-pdf, .app-subbar .sb-div, .app-subbar #compareSmart { flex: none; white-space: nowrap; }
+
+/* "Cycle:" label on two lines (label, then the cycle name), matching the two-line "Refreshed:" label */
+header.chrome .chrome-r > span:not(.chrome-user):has(> b) { display: inline-block; white-space: nowrap; line-height: 1.25; text-align: left; }
+header.chrome .chrome-r > span:not(.chrome-user) > b { display: block; }
