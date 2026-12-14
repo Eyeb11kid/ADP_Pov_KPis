@@ -393,12 +393,9 @@
   #wp-pl3-table thead { position: relative; z-index: 25; isolation: isolate; }
   /* RS summary table: compact, left-aligned columns (each column shrinks to its content so neighbouring values sit close together). Delete this block to restore the full-width, right-aligned layout. */
   #wp-pl3-table { width: 100%; min-width: 0; }
-  #wp-pl3-table thead tr.wp-col-row th:not(:first-child):not(.wp-fill), #wp-pl3-table tbody td:not(:first-child):not(.wp-cc):not(.wp-fill) { width: 1%; }
   #wp-pl3-table tbody td:first-child, #wp-pl3-table thead tr:first-child th:first-child { width: 1%; min-width: 0; max-width: none; white-space: nowrap; }
   #wp-pl3-table .wp-cc { left: 0; }
-  #wp-pl3-table th.wp-fill, #wp-pl3-table td.wp-fill { width: 100%; min-width: 0; padding: 0; }
-  #wp-pl3-table thead th.wp-fill { background: var(--surface-alt); }
-  /* Row shading: every bold row (expand rows, totals, bold-only rows) gets the same gray across the whole table width; the empty fill column stays blank. */
+  /* Row shading: every bold row (expand rows, totals, bold-only rows) gets the same gray across the whole table width. */
   #wp-pl3-table tbody tr.xk-parent > td:not(.wp-fill), #wp-pl3-table tbody tr.xk-total > td:not(.wp-fill), #wp-pl3-table tbody tr.xk-tbold > td:not(.wp-fill), #wp-pl3-table tbody tr.xk-bold > td:not(.wp-fill), #wp-pl3-table tbody tr:has(.wp-xt) > td:not(.wp-fill) { background: var(--surface-alt); }
   #wp-pl3-table tbody tr.xk-parent:hover > td:not(.wp-fill), #wp-pl3-table tbody tr.xk-total:hover > td:not(.wp-fill), #wp-pl3-table tbody tr.xk-tbold:hover > td:not(.wp-fill), #wp-pl3-table tbody tr.xk-bold:hover > td:not(.wp-fill) { background: var(--surface-accent); }
   #wp-pl3-table tbody td.wp-fill { background: transparent !important; border: 0 !important; }
@@ -2009,13 +2006,6 @@
 <script>window.RS_PANEL_DISCUSS = true; window.RS_PANEL_DISCUSS_DIRECT = true;</script>
 <script src="rs_close_panel.js"></script>
 <script src="wp_periods.js"></script>
-<script>/* RS summary table: empty fill column on the right so the data columns sit next to the narrow label column */
-window.addEventListener('load', function () {
-  var t = document.getElementById('wp-pl3-table'); if (!t || t.querySelector('.wp-fill')) return;
-  var th = document.createElement('th'); th.className = 'wp-fill'; th.setAttribute('rowspan', t.tHead.rows.length); t.tHead.rows[0].appendChild(th);
-  Array.prototype.forEach.call(t.tBodies, function (b) { Array.prototype.forEach.call(b.rows, function (r) { var td = document.createElement('td'); td.className = 'wp-fill'; r.appendChild(td); }); });
-});
-</script>
 <script>/* RS summary table: pin the column headers just below the sticky blue header bar */
 (function () {
   function pin() {

@@ -1,6 +1,6 @@
 /* Shared table layout for .wp-grid tables inside .wp-card (same behaviour as the RS dashboard P&L Summary by Time View):
-   1. compact, centered data columns; the row-label column is as narrow as its text
-   2. an empty fill column on the right takes up the rest of the width
+   1. centered data columns; the row-label column is as narrow as its text
+   2. the data columns stretch to fill the full width of the table container (no empty space on the right)
    3. the row-label column stays pinned while the data scrolls sideways underneath it
    4. both header rows pin just below the blue bar while the page scrolls, and release when you scroll back up
    Tables opt out with data-nofit. Remove this script's <script> tag from a page to restore the old layout. */
@@ -17,11 +17,9 @@
     'table.wp-fit tbody td:first-child { z-index: 20; width: 1%; min-width: 0; max-width: none; white-space: nowrap; }',
     'table.wp-fit thead tr:first-child th:first-child { width: 1%; min-width: 0; max-width: none; white-space: nowrap; }',
     'table.wp-fit .wp-cc { left: 0; }',
-    'table.wp-fit thead tr.wp-col-row th:not(:first-child):not(.wp-fill), table.wp-fit tbody td:not(:first-child):not(.wp-cc):not(.wp-fill) { width: 1%; }',
     'table.wp-fit tbody td:not(:first-child):not(.wp-cc), table.wp-fit tbody td.fav, table.wp-fit tbody td.unf { text-align: center; }',
     'table.wp-fit thead th.wp-grp { text-align: center; }',
-    'table.wp-fit th.wp-fill, table.wp-fit td.wp-fill { width: 100%; min-width: 0; padding: 0; }',
-    'table.wp-fit thead th.wp-fill { background: var(--surface-alt); }',
+    'table.wp-fit .wp-fill { display: none; }',
     'table.wp-fit tbody tr.xk-parent > td:not(.wp-fill), table.wp-fit tbody tr.xk-total > td:not(.wp-fill), table.wp-fit tbody tr.xk-tbold > td:not(.wp-fill), table.wp-fit tbody tr.xk-bold > td:not(.wp-fill), table.wp-fit tbody tr:has(.wp-xt) > td:not(.wp-fill) { background: var(--surface-alt); }',
     'table.wp-fit tbody tr.xk-parent:hover > td:not(.wp-fill), table.wp-fit tbody tr.xk-total:hover > td:not(.wp-fill), table.wp-fit tbody tr.xk-tbold:hover > td:not(.wp-fill), table.wp-fit tbody tr.xk-bold:hover > td:not(.wp-fill) { background: var(--surface-accent); }',
     'table.wp-fit tbody td.wp-fill { background: transparent !important; border: 0 !important; }',
@@ -31,18 +29,9 @@
   var tables = [];
   function ok(t) { return t.tHead && t.tHead.rows.length >= 2 && !t.hasAttribute('data-nofit') && t.closest('.wp-card'); }
 
+  /* no empty filler column any more (the data columns stretch instead); remove any left over from an earlier version */
   function fill(t) {
-    if (!t.tHead) return;
-    var h = t.tHead.rows;
-    if (!h[0].querySelector('.wp-fill')) {
-      var th = document.createElement('th'); th.className = 'wp-fill'; th.setAttribute('rowspan', h.length); h[0].appendChild(th);
-    }
-    Array.prototype.forEach.call(t.tBodies, function (b) {
-      Array.prototype.forEach.call(b.rows, function (r) {
-        if (r.querySelector(':scope > .wp-fill') || r.cells.length < 3) return;
-        var td = document.createElement('td'); td.className = 'wp-fill'; r.appendChild(td);
-      });
-    });
+    Array.prototype.forEach.call(t.querySelectorAll('.wp-fill'), function (c) { c.remove(); });
   }
 
   var busy = false;
