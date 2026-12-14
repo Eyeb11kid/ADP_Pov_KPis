@@ -19,6 +19,7 @@
     'table.wp-fit .wp-cc { left: 0; }',
     'table.wp-fit tbody td:not(:first-child):not(.wp-cc), table.wp-fit tbody td.fav, table.wp-fit tbody td.unf { text-align: center; }',
     'table.wp-fit thead th.wp-grp { text-align: center; }',
+    'table.wp-fit thead th:not(:first-child), table.wp-fit thead tr:nth-child(2) th:not(:first-child) { text-align: center; }',
     'table.wp-fit .wp-fill { display: none; }',
     'table.wp-fit tbody tr.xk-parent > td:not(.wp-fill), table.wp-fit tbody tr.xk-total > td:not(.wp-fill), table.wp-fit tbody tr.xk-tbold > td:not(.wp-fill), table.wp-fit tbody tr.xk-bold > td:not(.wp-fill), table.wp-fit tbody tr:has(.wp-xt) > td:not(.wp-fill) { background: var(--surface-alt); }',
     'table.wp-fit tbody tr.xk-parent:hover > td:not(.wp-fill), table.wp-fit tbody tr.xk-total:hover > td:not(.wp-fill), table.wp-fit tbody tr.xk-tbold:hover > td:not(.wp-fill), table.wp-fit tbody tr.xk-bold:hover > td:not(.wp-fill) { background: var(--surface-accent); }',

@@ -86,8 +86,8 @@
         th.setAttribute('data-fc', '1');
         if ((th.textContent || '').trim() !== label) setLabel(th, label);
         fcols.push(i);
-      } else if (/^Var (\$|%) vs (FC|WF|PF)$|^Var (Forecast|FC|Working Fcst)$/.test(t)) {
-        var nl = PF ? 'Var FC' : 'Var Working Fcst';
+      } else if (/^Var (\$|%) vs (FC|WF|PF)$|^Var (Forecast|FC|Working Fcst|Wrk Fcst)$/.test(t)) {
+        var nl = PF ? 'Var FC' : 'Var Wrk Fcst';
         if (t !== nl) setLabel(th, nl);
       }
     });

@@ -26,7 +26,7 @@ Legend: [x] done in the prototype, [ ] still open. "Not mine" means it is someon
 - [x] India and Philippines under offshore average FTEs (RS).
 - [x] FTE mix: onshore (Traditional and 180P), overtime, offshore, and combined contingent / temp (RS).
 - [x] Expand button removed from Income Summary Sales and the flattened rows.
-- [x] Variance wording shortened to "Var Plan" and "Var Forecast" (CFO shows "Var Working Fcst" when Working Forecast is selected).
+- [x] Variance wording shortened to "Var Plan" and "Var Forecast" (CFO shows "Var Wrk Fcst" when Working Forecast is selected).
 - [x] Plan and Fcst columns grouped under a −/+ control.
 - [ ] Optional: toggle dollar vs percent columns. Not built (the percent-vs-plan columns were cut instead).
 - [x] Dollars in millions shown with one decimal.

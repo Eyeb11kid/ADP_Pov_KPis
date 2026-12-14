@@ -104,7 +104,7 @@
       var pf = h.querySelector('.wp-pf'); while (h.firstChild) { if (h.firstChild === pf) { pf.remove(); continue; } b.appendChild(h.firstChild); }
       b.insertAdjacentHTML('beforeend', '<svg class="wp-sort-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="' + UP + '"/></svg>');
       h.appendChild(b);
-      if (pf) h.appendChild(pf);
+      if (pf) h.insertBefore(pf, b); /* fold button stays to the left of the label */
       h.setAttribute('aria-sort', 'none');
       b.addEventListener('click', function () {
         if (state.col !== i) { state.col = i; state.dir = 1; }

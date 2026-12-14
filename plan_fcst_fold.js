@@ -14,12 +14,13 @@
     '.wp-grid th.cf-stub,.wp-grid td.cf-stub,.wp-grid thead tr.wp-col-row th.cf-stub{width:28px !important;min-width:28px !important;max-width:28px !important;padding-left:0;padding-right:0;font-size:0;color:transparent;overflow:hidden;text-align:center}',
     '.wp-grid th.cf-stub>:not(.wp-pf){display:none}',
     '.wp-grid td.cf-stub *{visibility:hidden}',
-    '.wp-pf{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;vertical-align:middle;cursor:pointer;',
+    '.wp-pf{all:unset;box-sizing:border-box;position:absolute;left:4px;top:50%;margin-top:-8px;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;cursor:pointer;',
     'background:var(--surface,#fff);border:1px solid var(--link,#476bc3);border-radius:2px;color:var(--link,#476bc3);font:700 13px/1 var(--font-family,inherit);flex:none}',
     '.wp-pf:hover{background:var(--surface-info,#eef2fb);border-color:var(--action-active,#2f4f9e);color:var(--action-active,#2f4f9e)}',
     '.wp-pf:focus-visible{outline:2px solid var(--action,#476bc3);outline-offset:1px}',
     '.wp-pf::before{content:"\\2212"}.wp-pf[aria-expanded="false"]::before{content:"+"}',
-    '.wp-grid th.cf-stub .wp-pf{margin-left:0}'
+    ':where(.wp-grid th:has(>.wp-pf)){position:relative}',
+    '.wp-grid th.cf-stub .wp-pf{position:static;margin:0}'
   ].join('');
   document.head.appendChild(st);
 
@@ -40,7 +41,7 @@
         try { sessionStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (x) {}
         document.dispatchEvent(new CustomEvent('polaris:foldchange', { detail: { collapsed: collapsed } }));
       });
-      th.appendChild(b);
+      th.insertBefore(b, th.firstChild); /* before the label, outside any sort button */
     }
     b.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
     b.setAttribute('aria-label', (collapsed ? 'Expand' : 'Collapse') + ' Plan and Forecast columns');
@@ -62,10 +63,11 @@
     });
     Object.keys(byG).forEach(function (g) {
       var cols = byG[g]; if (cols.length < 1) return;
-      cols.forEach(function (x) { button(x.th); });
-      if (!collapsed) return;
       var vis = cols.filter(function (x) { return !off(x.th); });
       var stub = vis[0];
+      /* one fold button per period group, to the left of the first visible Plan / Fcst label (it controls both columns) */
+      cols.forEach(function (x) { if (x === stub) button(x.th); else { var o = x.th.querySelector('.wp-pf'); if (o) o.remove(); } });
+      if (!collapsed) return;
       cols.forEach(function (x) {
         if (x === stub) { cells(x).forEach(function (c) { c.classList.add('cf-stub'); }); }
         else if (!off(x.th)) { cells(x).forEach(function (c) { c.classList.add('cf'); }); }

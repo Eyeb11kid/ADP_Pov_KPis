@@ -1,0 +1,12 @@
+/* Shared: every table column header is center-aligned. Only the row-label header (first cell of the first header row) stays left,
+   and text-only columns (.txt / .text-table) keep their left alignment. Remove this <link> from a page to restore its old header alignment. */
+table thead th { text-align: center !important; }
+table thead tr:first-child th:first-child { text-align: left !important; }
+table.text-table thead th, table thead th.txt { text-align: left !important; }
+
+/* Sortable headers: the label sits inside a .wp-sort button (a flex box), so text-align does not move it. Center the button's contents
+   and lift the sort arrow out of the flow so the hidden arrow no longer pushes the label off-centre. */
+table thead tr:not(:first-child) th > .wp-sort,
+table thead th:not(:first-child) > .wp-sort { justify-content: center !important; position: relative; text-align: center; }
+table thead th:not(:first-child) > .wp-sort .wp-sort-ic,
+table thead tr:not(:first-child) th > .wp-sort .wp-sort-ic { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; }

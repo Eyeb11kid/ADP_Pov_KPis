@@ -7,7 +7,7 @@
   function isPlan(th) { return th.classList.contains('gp') && /^Plan$/i.test(txt(th)); }
   function isFcst(th) { return !th.classList.contains('gk') && (th.hasAttribute('data-fc') || /^(Fcst|Working Fcst|Published Fcst)$/i.test(txt(th))); }
   function isVP(th) { return /^Var Plan$/i.test(txt(th)); }
-  function isVF(th) { return /^Var (Forecast|FC|Working Fcst)$/i.test(txt(th)); }
+  function isVF(th) { return /^Var (Forecast|FC|Working Fcst|Wrk Fcst)$/i.test(txt(th)); }
   function swapBs(a, b) { if (a.classList.contains('bs')) { a.classList.remove('bs'); b.classList.add('bs'); } }
   function run(tbl) {
     var head = tbl.tHead; if (!head) return;
