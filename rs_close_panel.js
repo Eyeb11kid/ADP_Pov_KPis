@@ -814,23 +814,23 @@ window.getDefaultCommenter = function () {
       }
 
       // RS Temp Discuss: put the whole thread (comment + replies) into the Close Commentary list, or refresh it there after new replies
-      if (DISC) {
-        var inClose = discAdded(c), locked = window.pubIsLocked && window.pubIsLocked();
-        var addBtn = mkEl('button', 'sc-link', inClose ? '\u2713 Update in close' : '+ Add to close');
-        addBtn.type = 'button';
-        addBtn.disabled = !!locked;
-        addBtn.title = locked ? 'The close commentary is approved and locked' : inClose ? 'Refresh this thread in the Close Commentary list' : 'Add this thread to the Close Commentary list';
-        addBtn.addEventListener('click', function () {
-          var entry = window.pubAddThread(c.closeEntry, c.rowLabel, discText(c));
-          if (!entry) return;
-          c.closeEntry = entry;
-          c.closedReplies = c.replies.length;
-          c.added = true;
-          renderModalList();
-          updateRowBadges();
-        });
-        acts.appendChild(addBtn);
-      }
+      // if (DISC) {
+        // var inClose = discAdded(c), locked = window.pubIsLocked && window.pubIsLocked();
+        // var addBtn = mkEl('button', 'sc-link', inClose ? '\u2713 Update in close' : '+ Add to close');
+        // addBtn.type = 'button';
+        // addBtn.disabled = !!locked;
+        // addBtn.title = locked ? 'The close commentary is approved and locked' : inClose ? 'Refresh this thread in the Close Commentary list' : 'Add this thread to the Close Commentary list';
+        // addBtn.addEventListener('click', function () {
+          // var entry = window.pubAddThread(c.closeEntry, c.rowLabel, discText(c));
+          // if (!entry) return;
+          // c.closeEntry = entry;
+          // c.closedReplies = c.replies.length;
+          // c.added = true;
+          // renderModalList();
+          // updateRowBadges();
+        // });
+        // acts.appendChild(addBtn);
+      // }
 
       // Resolve / Reopen controls
       if (c.resolved) {
@@ -901,19 +901,19 @@ window.getDefaultCommenter = function () {
             rActsRow.appendChild(rEdBtn);
 
             // any single reply can go to the Close Commentary on its own (a reply already inside the added thread shows as included)
-            var rInThread = discAdded(c) && c.replies.indexOf(r) < (c.closedReplies || 0);
-            var rIn = !!(r.closeEntry && window.pubHasEntry && window.pubHasEntry(r.closeEntry)), rLocked = window.pubIsLocked && window.pubIsLocked();
-            var rAdd = mkEl('button', 'sc-link', rInThread ? '\u2713 In close' : rIn ? '\u2713 Update in close' : '+ Add to close');
-            rAdd.type = 'button';
-            rAdd.disabled = rInThread || !!rLocked;
-            rAdd.title = rInThread ? 'Included with the thread in the Close Commentary list' : rLocked ? 'The close commentary is approved and locked' : rIn ? 'Refresh this reply in the Close Commentary list' : 'Add this reply to the Close Commentary list';
-            rAdd.addEventListener('click', function () {
-              var en = window.pubAddThread(r.closeEntry, c.rowLabel, rp.name + ': ' + r.text);
-              if (!en) return;
-              r.closeEntry = en;
-              renderModalList(); updateRowBadges();
-            });
-            rActsRow.appendChild(rAdd);
+            // var rInThread = discAdded(c) && c.replies.indexOf(r) < (c.closedReplies || 0);
+            // var rIn = !!(r.closeEntry && window.pubHasEntry && window.pubHasEntry(r.closeEntry)), rLocked = window.pubIsLocked && window.pubIsLocked();
+            // var rAdd = mkEl('button', 'sc-link', rInThread ? '\u2713 In close' : rIn ? '\u2713 Update in close' : '+ Add to close');
+            // rAdd.type = 'button';
+            // rAdd.disabled = rInThread || !!rLocked;
+            // rAdd.title = rInThread ? 'Included with the thread in the Close Commentary list' : rLocked ? 'The close commentary is approved and locked' : rIn ? 'Refresh this reply in the Close Commentary list' : 'Add this reply to the Close Commentary list';
+            // rAdd.addEventListener('click', function () {
+              // var en = window.pubAddThread(r.closeEntry, c.rowLabel, rp.name + ': ' + r.text);
+              // if (!en) return;
+              // r.closeEntry = en;
+              // renderModalList(); updateRowBadges();
+            // });
+            // rActsRow.appendChild(rAdd);
           }
 
           var rDelBtn = mkEl('button', 'sc-link sc-del', 'Delete');
@@ -2079,24 +2079,24 @@ window.getDefaultCommenter = function () {
       var actions = document.createElement('div');
       actions.className = 'ai-answer-actions';
       actions.innerHTML =
-        '<button type="button" class="rc-link btn-add-rc">Add to close</button>' +
+        // '<button type="button" class="rc-link btn-add-rc">Add to close</button>' +
         '<button type="button" class="rc-link btn-copy-answer">Copy</button>';
       actions.querySelector('.btn-copy-answer').addEventListener('click', function() {
         if (navigator.clipboard) navigator.clipboard.writeText(a);
         this.textContent = 'Copied ✓';
         var self = this; setTimeout(function() { self.textContent = 'Copy'; }, 2000);
       });
-      actions.querySelector('.btn-add-rc').addEventListener('click', function() {
-        if (this.disabled || !window.pubAddNote) return;
-        if (window.pubIsLocked && window.pubIsLocked()) { // approved close is locked
-          var lk = this; lk.textContent = 'Close is approved and locked';
-          setTimeout(function() { lk.textContent = 'Add to close'; }, 2500);
-          return;
-        }
-        window.pubAddNote(parseParagraphs(a).map(boldMarks).join('\n'));
-        this.textContent = 'Added to close ✓';
-        this.disabled = true;
-      });
+      // actions.querySelector('.btn-add-rc').addEventListener('click', function() {
+      //   if (this.disabled || !window.pubAddNote) return;
+      //   if (window.pubIsLocked && window.pubIsLocked()) { // approved close is locked
+      //     var lk = this; lk.textContent = 'Close is approved and locked';
+      //     setTimeout(function() { lk.textContent = 'Add to close'; }, 2500);
+      //     return;
+      //   }
+      //   window.pubAddNote(parseParagraphs(a).map(boldMarks).join('\n'));
+      //   this.textContent = 'Added to close ✓';
+      //   this.disabled = true;
+      // });
       answerBlock.appendChild(actions);
       scrollToBottom();
       setTimeout(function() { showFollowUps(actions); }, 300);

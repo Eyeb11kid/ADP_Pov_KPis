@@ -371,7 +371,7 @@
           removeFrom(arr, c); done();
         });
         if (inClose(c)) lk('In close ✓ · Remove', function () { if (pullFromClose(c)) done(); }, 'Remove this comment from the Close Commentary panel');
-        else lk('Add to close', function () { if (sendToClose(td, c)) done(); }, 'Add this comment to the Close Commentary panel');
+        // else lk('Add to close', function () { if (sendToClose(td, c)) done(); }, 'Add this comment to the Close Commentary panel');
         b.appendChild(ac);
       }
       it.appendChild(b); return it;
@@ -398,11 +398,12 @@
     /* new comment */
     var ft = el('div', 'cm-ft');
     var post = el('button', 'cm-post', 'Post'); post.type = 'button'; post.disabled = true;
-    var note;
-    var cp = composer('New comment… use @ to mention', function () { doPost(false); }, null, function () { post.disabled = note.disabled = !cp.ta.value.trim(); }); ft.appendChild(cp.wrap);
-    var row = el('div', 'cm-row'); note = el('button', 'cm-note', 'Add to Close Commentary'); note.type = 'button'; note.disabled = true;
-    note.title = 'Post this comment and add it to the Close Commentary panel';
-    note.addEventListener('click', function () { doPost(true); });
+    // var note;
+    var cp = composer('New comment… use @ to mention', function () { doPost(false); }, null, function () { post.disabled = !cp.ta.value.trim(); }); ft.appendChild(cp.wrap);
+    var row = el('div', 'cm-row');
+    // note = el('button', 'cm-note', 'Add to Close Commentary'); note.type = 'button'; note.disabled = true;
+    // note.title = 'Post this comment and add it to the Close Commentary panel';
+    // note.addEventListener('click', function () { doPost(true); });
     function doPost(toClose) {
       var t = cp.ta.value.trim(); if (!t) return; var w = who();
       var c = { id: Date.now() + Math.floor(Math.random() * 1000), name: w.name, role: w.role, text: t.slice(0, 2000), ts: nowStr(), resolved: false, replies: [], ref: info(td).rowL + ' \u00B7 ' + info(td).colL };
@@ -413,7 +414,7 @@
       var n = pop.querySelector('.cm-ft textarea'); if (n) n.focus();
     }
     post.addEventListener('click', function () { doPost(false); });
-    row.appendChild(note); row.appendChild(post); ft.appendChild(row); pop.appendChild(ft);
+    /* row.appendChild(note); */ row.appendChild(post); ft.appendChild(row); pop.appendChild(ft);
     if (!placed) place();
   }
   /* The popover is placed once, when it opens, and then stays exactly there (re-renders, scrolling and posting never move it).
